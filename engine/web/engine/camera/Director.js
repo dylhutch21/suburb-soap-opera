@@ -5,7 +5,8 @@ import * as THREE from "three";
 import { smooth, lerp, noise1 } from "../util/math.js";
 
 // dist chosen for a 9:16 frame: head ~ 45% (cu) / 30% (mcu) / 65% (xcu) of frame width
-const SHOT = { mcu: { dist: 3.1, fov: 30, side: 0.5, frame: 0.42 }, cu: { dist: 2.25, fov: 30, side: 0.42, frame: 0.36 }, xcu: { dist: 1.5, fov: 30, side: 0.3, frame: 0.3 } };
+const SHOT = { mcu: { dist: 3.1, fov: 30, side: 0.5, frame: 0.42 }, cu: { dist: 2.25, fov: 30, side: 0.42, frame: 0.36 }, xcu: { dist: 1.5, fov: 30, side: 0.3, frame: 0.3 },
+  full: { dist: 4.3, fov: 30, side: 0.12, frame: 0.32 } }; // whole body incl. legs
 const UP = new THREE.Vector3(0, 1, 0);
 
 export class Director {

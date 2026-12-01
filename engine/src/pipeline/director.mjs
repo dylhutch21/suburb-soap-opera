@@ -2,7 +2,7 @@
 // -> reaction shots in long pauses -> punch-in reaction on the final beat.
 const MIN_SHOT = 0.7;
 
-export function planShots(lines, duration, beatsMeta = []) {
+export function planShots(lines, duration, beatsMeta = [], actions = []) {
   const shots = [];
   const push = (s) => {
     s.start = Math.max(0, +s.start.toFixed(3));
@@ -17,7 +17,15 @@ export function planShots(lines, duration, beatsMeta = []) {
     shots.push(s);
   };
 
+  const pending = [...actions].sort((a, b) => a.start - b.start);
+  const flushActions = (before) => { // non-dialogue beats (e.g. a glitch) can request their own shot
+    while (pending.length && pending[0].start < before) {
+      const a = pending.shift();
+      if (a.shot) push({ start: a.start + a.shotDelay, type: a.shot, target: a.speaker, other: a.listener });
+    }
+  };
   lines.forEach((l, i) => {
+    flushActions(l.start);
     const meta = beatsMeta[i] || {};
     const cutIn = Math.max(0, l.start - 0.15);
     if (meta.shot) push({ start: cutIn, type: meta.shot, target: meta.shotTarget || l.speaker, other: l.listener });
@@ -35,6 +43,7 @@ export function planShots(lines, duration, beatsMeta = []) {
     }
   });
 
+  flushActions(Infinity);
   shots.forEach((s, i) => { s.end = +(i < shots.length - 1 ? shots[i + 1].start : duration).toFixed(3); });
   return shots;
 }

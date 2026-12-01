@@ -25,8 +25,9 @@ Rules marked **[checked]** are enforced by `src/pipeline/validate.mjs`: a script
 
 ## Length and pacing
 
-- **[checked]** Total speech must fit the duration: Kokoro speaks ~3 words per second, and at least 25% of the runtime stays free for pauses and reactions.
-  Word budgets (sweet spot – hard max): 15s ≈ 25–34, 30s ≈ 55–67, 60s ≈ 110–135.
+- **[checked]** Quick pacing: gaps between lines average **~0.5s** (never above 0.6s). Fill the duration with dialogue, not silence: the build fails if a script is too short for its length, and tells you how many words to add. Deliberate holds (`pauseFixed`, actions) are excluded.
+- **[checked]** Total speech must still fit: Kokoro speaks ~3 words per second.
+  Word budgets at quick pacing: 15s ≈ 30–34, 30s ≈ 65–72, 35s ≈ 75–82, 40s ≈ 88–95, 60s ≈ 135–145 (fewer if the script has held reactions or actions).
 - **[checked]** No single line over 16 words (it becomes a monologue and breaks the cutting rhythm).
 - Aim for 5 lines per 15s, 10–12 per 30s, 20–24 per 60s.
 - Short lines are funnier. Cut every word that doesn't serve the joke.
@@ -47,7 +48,8 @@ Every dialogue beat sets:
 - **[checked]** `gesture` (optional but recommended): one of `lean_in, shrug, point, wipe_mouth, hands_up, cross_arms, facepalm, explain, head_shake, nod, none`.
 - `listenerEmotion` (+ `listenerDelay` so the reaction lands after the line's key word, or `"end"` to react exactly as the line finishes), optionally `listenerGesture`.
 - Silent reaction holds: a held stare is often the funniest frame. Use `"reaction": true` with `"pauseAfter": 2.5, "pauseFixed": true` for an exact-length hold (fixed pauses are never stretched or squeezed to fit the duration). `shocked` holds don't blink.
-- **[checked]** `shot` (optional override): `wide, two, mcu, cu, xcu`. Normally leave it to the automatic director; use `mcu` for variety mid-sketch and `xcu` for the punchline.
+- **[checked]** Action beats (no `text`): `{ "speaker": "sandra", "action": "glitch", "freeze": 1.0, "glitch": 1.4, "settle": 0.45 }` makes the character deliberately "malfunction": a dead freeze (mouth stuck mid-word), then frame-rate limb vibration with the head snapped sideways and legs flung up, then a settle back to normal. Split the line around it (`pauseAfter: 0, pauseFixed: true` on the line before and on the action) so the dialogue resumes straight after. Use `"shot": "full", "shotDelay": 1.0` to cut wide as the malfunction starts so the legs are visible. **Opt-in only:** never write a malfunction into a script unless the brief for that video explicitly asks for one. Even then, use it once per video at most. Action time counts against the length budget.
+- **[checked]** `shot` (optional override): `wide, two, mcu, cu, xcu, full`. Normally leave it to the automatic director; use `mcu` for variety mid-sketch and `xcu` for the punchline.
 - Don't repeat the same gesture on consecutive lines from the same character.
 
 ## Example (15s)

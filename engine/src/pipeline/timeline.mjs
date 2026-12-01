@@ -9,6 +9,7 @@ import { planShots } from "./director.mjs";
 import { buildCaptions, toSRT } from "./captions.mjs";
 
 const LEAD_IN = 0.35, MIN_PAUSE = 0.12, MIN_TAIL = 0.7;
+export const MAX_STRETCHED_PAUSE = 0.6; // fitting never slows the back-and-forth beyond this
 
 export function loadEpisode(file) {
   const ep = JSON.parse(fs.readFileSync(file, "utf8"));
@@ -42,7 +43,8 @@ export async function buildTimeline(ep, { log = console.log } = {}) {
   const sr = clips.find(Boolean)?.sampleRate || 24000;
 
   // 2. lay out beats; fit to target duration by adjusting pauses / tail
-  const dur = (i) => (clips[i] ? clips[i].speech.end - clips[i].speech.start : ep.beats[i].hold || 1);
+  const actionDur = (b) => (b.action === "glitch" ? (b.freeze ?? 1) + (b.glitch ?? 1.3) + (b.settle ?? 0.45) : b.hold || 1);
+  const dur = (i) => (clips[i] ? clips[i].speech.end - clips[i].speech.start : actionDur(ep.beats[i]));
   const pauses = ep.beats.map((b) => b.pauseAfter ?? 0.3);
   const fixed = ep.beats.map((b) => !!b.pauseFixed); // exact holds: never stretched or squeezed
   const speechTotal = ep.beats.reduce((s, _, i) => s + dur(i), 0);
@@ -64,15 +66,23 @@ export async function buildTimeline(ep, { log = console.log } = {}) {
   tail += tailAdd; slack -= tailAdd;
   if (slack > 0 && pauses.length > 1) {
     const pw = pauses.slice(0, -1).reduce((s, p, i) => s + (fixed[i] ? 0 : p), 0) || 1;
-    for (let i = 0; i < pauses.length - 1; i++) if (!fixed[i]) pauses[i] += slack * (pauses[i] / pw);
-    pauseTotal += slack;
+    let used = 0;
+    for (let i = 0; i < pauses.length - 1; i++) {
+      if (fixed[i]) continue;
+      const add = Math.min(slack * (pauses[i] / pw), Math.max(0, MAX_STRETCHED_PAUSE - pauses[i]));
+      pauses[i] += add; used += add;
+    }
+    pauseTotal += used;
+    const left = slack - used;
+    if (left > 0.05) log(`  ! script is ~${left.toFixed(1)}s short of ${target}s at quick pacing; add ~${Math.ceil(left * 3)} words`);
+    tail += left;
   } else tail += slack;
   const duration = Math.max(target, +(LEAD_IN + speechTotal + pauseTotal + tail).toFixed(3));
 
   // 3. place clips, mix audio, build per-character tracks
   const mix = new Float32Array(Math.ceil(duration * sr));
-  const tracks = Object.fromEntries(castIds.map((id) => [id, { emotion: [], gesture: [], look: [], visemes: [], speaking: [], env: new Float32Array(Math.ceil(duration * ENV_RATE)) }]));
-  const lines = [];
+  const tracks = Object.fromEntries(castIds.map((id) => [id, { emotion: [], gesture: [], look: [], glitch: [], visemes: [], speaking: [], env: new Float32Array(Math.ceil(duration * ENV_RATE)) }]));
+  const lines = [], actions = [];
   let t = LEAD_IN;
   ep.beats.forEach((b, i) => {
     const c = clips[i], d = dur(i);
@@ -93,6 +103,10 @@ export async function buildTimeline(ep, { log = console.log } = {}) {
     }
     // performance directions
     const at = +t.toFixed(3);
+    if (b.action && speaker) {
+      if (b.action === "glitch") tracks[speaker].glitch.push({ t: at, freeze: b.freeze ?? 1, glitch: b.glitch ?? 1.3, settle: b.settle ?? 0.45, tilt: b.tilt ?? 0.75 });
+      actions.push({ index: i, action: b.action, speaker, listener, start: at, end: +(t + d).toFixed(3), shot: b.shot, shotDelay: b.shotDelay ?? 0 });
+    }
     if (speaker) {
       if (b.emotion) tracks[speaker].emotion.push({ t: at, v: b.emotion });
       if (b.gesture) tracks[speaker].gesture.push({ t: +(at + (b.gestureDelay ?? 0.05)).toFixed(3), name: b.gesture, hold: b.gestureHold ?? Math.max(0.6, d - 0.3) });
@@ -125,7 +139,7 @@ export async function buildTimeline(ep, { log = console.log } = {}) {
   const audioFile = path.join(outDir, "voice.wav");
   writeWav(audioFile, mix, sr);
 
-  const shots = planShots(lines, duration, ep.beats.filter((b) => b.text));
+  const shots = planShots(lines, duration, ep.beats.filter((b) => b.text), actions);
   const captions = buildCaptions(lines, ep.captions || {});
   fs.writeFileSync(path.join(outDir, "captions.srt"), toSRT(captions));
 

@@ -1,0 +1,48 @@
+{
+  "id": "ep005-landing-light",
+  "title": "The Landing Light",
+  "format": { "width": 1080, "height": 1920, "fps": 30, "duration": 35, "maxTail": 2.2 },
+  "environment": { "type": "livingRoom", "options": {} },
+  "cast": {
+    "martin": { "character": "martin", "seat": "armchair", "emotion": "neutral" },
+    "sandra": { "character": "sandra", "seat": "sofa",     "emotion": "neutral" }
+  },
+  "captions": { "maxWords": 3, "maxChars": 14, "censor": true },
+  "beats": [
+    { "speaker": "martin", "text": "Sandra. Why did you leave the landing light on?",
+      "emotion": "suspicious", "gesture": "lean_in", "listenerEmotion": "innocent", "pauseAfter": 0.3 },
+    { "speaker": "sandra", "text": "I was on the landing.",
+      "emotion": "innocent", "gesture": "shrug", "listenerEmotion": "deadpan", "pauseAfter": 0.3 },
+    { "speaker": "martin", "text": "That was two hours ago.",
+      "emotion": "deadpan", "gesture": "point", "listenerEmotion": "smug", "listenerDelay": 0.6, "pauseAfter": 0.3 },
+    { "speaker": "sandra", "text": "I might go back up.",
+      "emotion": "smug", "gesture": "explain", "listenerEmotion": "angry", "pauseAfter": 0.3 },
+    { "speaker": "martin", "text": "That costs forty pence a minute.",
+      "emotion": "angry", "gesture": "explain", "listenerEmotion": "suspicious", "listenerDelay": 0.8, "pauseAfter": 0.35 },
+    { "speaker": "sandra", "text": "Says who?",
+      "emotion": "suspicious", "gesture": "cross_arms", "gestureHold": 1.2, "listenerEmotion": "smug", "pauseAfter": 0.3 },
+    { "speaker": "martin", "text": "I did a spreadsheet.",
+      "emotion": "smug", "gesture": "nod", "listenerEmotion": "deadpan", "listenerDelay": 0.6, "pauseAfter": 0.35 },
+    { "speaker": "sandra", "text": "Martin, it's an energy saving bulb. It uses",
+      "emotion": "deadpan", "gesture": "lean_in", "listenerEmotion": "suspicious", "pauseAfter": 0, "pauseFixed": true },
+
+    { "speaker": "sandra", "action": "glitch", "freeze": 1.0, "glitch": 1.4, "settle": 0.45, "tilt": 0.75,
+      "shot": "full", "shotDelay": 1.0,
+      "listenerEmotion": "shocked", "listenerDelay": 0.5, "pauseAfter": 0, "pauseFixed": true },
+
+    { "speaker": "sandra", "text": "about a penny a year.",
+      "emotion": "deadpan", "listenerEmotion": "shocked", "listenerDelay": 0, "pauseAfter": 0.45 },
+    { "speaker": "martin", "text": "Please calm down Sandra, silly woman.",
+      "emotion": "smug", "gesture": "hands_up", "listenerEmotion": "angry", "listenerDelay": "end", "reaction": true,
+      "pauseAfter": 1.2, "pauseFixed": true },
+    { "speaker": "sandra", "text": "I'm fine. You put me on eco mode.",
+      "emotion": "deadpan", "gesture": "cross_arms", "gestureHold": 2.0, "listenerEmotion": "innocent", "listenerDelay": 0.9, "pauseAfter": 0.35 },
+    { "speaker": "martin", "text": "Only after eight.",
+      "emotion": "innocent", "gesture": "explain", "listenerEmotion": "deadpan", "listenerDelay": 0.5, "pauseAfter": 0.3 },
+    { "speaker": "sandra", "text": "It's half seven.",
+      "emotion": "deadpan", "gesture": "point", "listenerEmotion": "smug", "listenerDelay": 0.9, "pauseAfter": 0.4 },
+    { "speaker": "martin", "text": "Saves forty pence a minute.",
+      "emotion": "smug", "look": "camera", "gesture": "shrug", "gestureHold": 1.6, "shot": "xcu",
+      "listenerEmotion": "deadpan", "pauseAfter": 1.6 }
+  ]
+}

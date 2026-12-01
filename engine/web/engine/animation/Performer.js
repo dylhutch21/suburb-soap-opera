@@ -51,7 +51,8 @@ export class Performer {
 
   speakingAt(t) { return this.track.speaking.some((s) => t >= s.start - 0.05 && t <= s.end + 0.05); }
 
-  update(t) {
+  /** Pose + face for time t (pure; nothing applied). */
+  compute(t) {
     const face = this.faceAt(t);
     const talk = this.speakingAt(t) ? mouthAt(this.track, t) : { open: 0, width: 1, round: 0, amp: 0 };
 
@@ -110,6 +111,55 @@ export class Performer {
       round: talk.amp > 0 ? Math.max(talk.round, face.round || 0) : face.round || 0,
       smile: lerp(face.smile, face.smile * 0.4, clamp(talk.amp * 1.5)),
     };
-    this.char.apply(pose, faceOut);
+    return { pose, face: faceOut };
   }
+
+  update(t) {
+    const g = (this.track.glitch || []).find((e) => t >= e.t && t < e.t + e.freeze + e.glitch + e.settle);
+    const s = g ? glitchState(this, g, t) : this.compute(t);
+    this.char.apply(s.pose, s.face);
+  }
+}
+
+// ---- deliberate "animation malfunction" -------------------------------------
+// freeze: the whole character holds the exact state from the freeze moment (mouth stuck mid-word)
+// glitch: frame-rate jitter on every limb, head snapped to one side, legs flung into the air
+// settle: the jitter decays back into normal animation
+function lerpDeep(a, b, w) {
+  if (typeof a === "string" || typeof b === "string") return w < 0.5 ? a ?? b : b ?? a;
+  if ((a == null || typeof a === "number") && (b == null || typeof b === "number")) return lerp(a ?? 0, b ?? 0, w);
+  if (Array.isArray(a) || Array.isArray(b)) return [0, 1, 2].map((i) => lerp(a?.[i] ?? 0, b?.[i] ?? 0, w));
+  const out = {};
+  for (const k of new Set([...Object.keys(a || {}), ...Object.keys(b || {})])) out[k] = lerpDeep(a?.[k], b?.[k], w);
+  return out;
+}
+
+function glitchState(perf, g, t) {
+  const frozen = perf.compute(g.t);
+  frozen.face.lidUpper = perf.faceAt(g.t).lidUpper; // never freeze mid-blink
+  frozen.face.open = Math.max(frozen.face.open, 0.45); // stuck mid-word
+  if (t < g.t + g.freeze) return frozen;
+
+  const f = Math.floor(t * 30); // new random values every frame = vibration
+  const r = (k, ff = f) => { const x = Math.sin((ff * 12.9898 + k * 78.233 + perf.seed) * 0.731) * 43758.5453; return (x - Math.floor(x)) * 2 - 1; };
+  const tilt = g.tilt ?? 0.75;
+  const pose = {
+    ...frozen.pose,
+    headZ: tilt + r(1) * 0.12, headX: r(2) * 0.2, headY: frozen.pose.headY + r(3) * 0.25,
+    lean: -0.45 + r(4) * 0.06, twist: r(5) * 0.18, sway: r(6) * 0.1,
+    arms: Object.fromEntries([1, -1].map((s) => [s, { flex: 1.1 + r(10 + s) * 0.7, abd: 0.8 + r(20 + s) * 0.5, yaw: r(30 + s) * 0.5, bend: 0.5 + r(40 + s) * 0.7, lift: r(50 + s) * 0.03, reach: 1 }])),
+    legLift: 1, thighJit: { 1: r(60) * 0.18, [-1]: r(61) * 0.18 }, kick: { 1: r(62) * 0.3, [-1]: r(63) * 0.3 },
+    hipsOffset: [r(70) * 0.012, Math.abs(r(71)) * 0.015, r(72) * 0.012],
+  };
+  const f3 = Math.floor(f / 3); // eyes snap a little slower than the limbs
+  const face = {
+    ...frozen.face,
+    eyeYaw: r(80, f3) * 0.5, eyePitch: r(89, f3) * 0.3, lidUpper: r(81) > 0.3 ? 0.7 : 0, lidLower: 0,
+    open: Math.abs(r(82)) * 0.8, width: 1 + r(83) * 0.3, round: Math.abs(r(84)), smile: r(85),
+    brow: r(86), browInner: r(87), pupil: 1 + r(88) * 0.4,
+  };
+  const glitched = { pose, face };
+  const ts = t - (g.t + g.freeze + g.glitch);
+  if (ts < 0) return glitched;
+  return lerpDeep(glitched, perf.compute(t), smooth(ts / g.settle)); // settle back to normal
 }

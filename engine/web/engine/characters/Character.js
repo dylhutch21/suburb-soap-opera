@@ -271,6 +271,8 @@ export class Character {
    * face: { brow, browInner, browL, browR, lidUpper, lidLower, pupil, eyeYaw, eyePitch, open, width, round, smile, skew }
    */
   apply(pose, face) {
+    const ho = pose.hipsOffset || [0, 0, 0];
+    this.hips.position.set(ho[0], 0.07 + ho[1], ho[2]);
     this.spine.rotation.set(pose.lean || 0, pose.twist || 0, pose.sway || 0);
     this.head.rotation.set(pose.headX || 0, pose.headY || 0, pose.headZ || 0);
     this.neck.rotation.x = (pose.headX || 0) * 0.3;
@@ -284,8 +286,9 @@ export class Character {
       arm.shoulder.position.y = a.lift || 0;
       const leg = this.legs[side];
       const sit = pose.legs !== "stand";
-      leg.thigh.rotation.set(sit ? -Math.PI / 2 + 0.05 : 0, 0, sit ? side * 0.04 : 0);
-      leg.knee.rotation.x = sit ? Math.PI / 2 - 0.12 + (pose.kick?.[side] || 0) : 0;
+      const lift = pose.legLift || 0; // 1 = legs flung straight up into the air
+      leg.thigh.rotation.set(sit ? -Math.PI / 2 + 0.05 - lift * 1.1 - (pose.thighJit?.[side] || 0) : 0, 0, sit ? side * (0.04 + lift * 0.5) : 0); // lifted legs splay into a V
+      leg.knee.rotation.x = sit ? (Math.PI / 2 - 0.12) * (1 - lift * 0.85) + (pose.kick?.[side] || 0) : 0;
     }
     // face
     const er = this.eyeR;
