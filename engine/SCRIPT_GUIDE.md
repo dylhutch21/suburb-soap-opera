@@ -81,6 +81,12 @@ Every dialogue beat sets:
 - **During someone else's line**, direct him with `cast`: `"cast": { "brian": { "gesture": "meow", "delay": 0.9, "hold": 0.8, "emotion": "happy", "look": "martin" } }`.
 - By default he watches whoever is talking. Action time counts against the length budget like any held beat.
 
+## David (their son)
+
+- About 8, chaotic and blunt: he says the things his parents won't, usually to their faces. A gleeful little snitch.
+- Cast as `"david": { "character": "david", "seat": "sofaLeft" }` in the living room. He's child-sized (`scale` in his character file) and voiced by `bf_lily` pitched up (`pitch`).
+- With three people talking, give every beat a `"listener"` so reactions land on the right person. Whoever isn't in the exchange watches the speaker automatically.
+
 ## Example line
 
 ```json

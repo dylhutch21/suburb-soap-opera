@@ -22,6 +22,14 @@ export function loadEpisode(file) {
   return ep;
 }
 
+/** Resample a clip by factor p (>1 = higher and quicker). Linear interpolation is plenty for speech. */
+function repitch(a, p) {
+  if (p === 1) return a;
+  const src = a.samples, n = Math.floor(src.length / p), out = new Float32Array(n);
+  for (let k = 0; k < n; k++) { const x = k * p, i = Math.floor(x), f = x - i; out[k] = src[i] * (1 - f) + (src[i + 1] ?? src[i]) * f; }
+  return { ...a, samples: out };
+}
+
 export async function buildTimeline(ep, { log = console.log } = {}) {
   const outDir = path.join(paths.build, ep.id);
   fs.mkdirSync(outDir, { recursive: true });
@@ -32,13 +40,17 @@ export async function buildTimeline(ep, { log = console.log } = {}) {
 
   // 1. voice + align every dialogue beat
   // "say" (optional) is a phonetic respelling for the voice; captions always show "text"
-  await prewarm(ep.beats.filter((b) => b.text).map((b) => ({ text: b.say ?? b.text, voice: ep.cast[b.speaker].voice, speed: b.speed ?? ep.cast[b.speaker].speed ?? 1 })));
+  // "pitch" (character spec) raises the voice without changing tempo: synthesise slower, then play back faster.
+  // e.g. David (a kid) is a British voice at pitch 1.15. The voice keeps its natural delivery speed.
+  const pitchOf = (id) => ep.cast[id].spec.pitch ?? 1;
+  const speedOf = (b) => (b.speed ?? ep.cast[b.speaker].speed ?? ep.cast[b.speaker].spec.speed ?? 1) / pitchOf(b.speaker);
+  await prewarm(ep.beats.filter((b) => b.text).map((b) => ({ text: b.say ?? b.text, voice: ep.cast[b.speaker].voice, speed: speedOf(b) })));
   const clips = [];
   for (const [i, b] of ep.beats.entries()) {
     if (!b.text) { clips.push(null); continue; }
     const cast = ep.cast[b.speaker];
     const t0 = Date.now();
-    const a = await synthesize(b.say ?? b.text, { voice: cast.voice, speed: b.speed ?? cast.speed ?? 1 });
+    const a = repitch(await synthesize(b.say ?? b.text, { voice: cast.voice, speed: speedOf(b) }), pitchOf(b.speaker));
     const al = await alignLine(b.say ?? b.text, a.samples, a.sampleRate, voiceLang(cast.voice));
     if (b.say) { const shown = b.text.split(/\s+/).filter(Boolean); al.words.forEach((w, k) => (w.text = shown[k] ?? w.text)); }
     clips.push({ ...a, ...al });
@@ -126,6 +138,8 @@ export async function buildTimeline(ep, { log = console.log } = {}) {
     }
     // silent cast watch whoever is talking (cats follow the noise) unless directed otherwise
     for (const cid of silent) if (cid !== speaker && !b.cast?.[cid]?.look) tracks[cid].look.push({ t: +(at + 0.2).toFixed(3), target: speaker });
+    // with three or more people, whoever isn't in the exchange watches the speaker too
+    if (speaker) for (const cid of people) if (cid !== speaker && cid !== listener && !b.cast?.[cid]?.look) tracks[cid].look.push({ t: +(at + 0.3).toFixed(3), target: speaker });
     for (const [cid, dir] of Object.entries(b.cast || {})) { // free-form per-character directions
       const dt = +(at + (dir.delay ?? 0)).toFixed(3);
       if (dir.emotion) tracks[cid].emotion.push({ t: dt, v: dir.emotion });

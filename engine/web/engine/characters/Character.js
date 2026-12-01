@@ -46,6 +46,9 @@ export class Character {
     const B = spec.build, R = (this.headR = 0.2 * B.head), g = B.girth, hgt = B.height;
     const skin = flat(spec.skin), shirt = flat(spec.shirt), trousers = flat(spec.trousers);
     this.root = new THREE.Group(); this.root.name = `char:${spec.name}`;
+    // scale: shrinks the whole figure (children). headR is the on-screen head size, so the camera frames them right
+    if (spec.scale) { this.root.scale.setScalar(spec.scale); this.headR = R * spec.scale; }
+    if (spec.legs) this.legMode = spec.legs; // e.g. "out" for a kid; a seat's own legs (bed) still wins
 
     // --- hips / legs
     this.hips = new THREE.Group(); this.hips.position.y = 0.07; this.root.add(this.hips);
@@ -224,7 +227,32 @@ export class Character {
       if (style === "bob") add(new THREE.BoxGeometry(R * 1.75, R * 1.0, R * 0.5), m2, [0, -R * 0.08, -R * 0.82]);
       else add(new THREE.DodecahedronGeometry(R * 0.42, 0), m, [0, R * 1.05, -R * 0.45]);
     }
-    if (style === "spiky") {
+    this._spikeBudget = spec.hair.spikes || 0;
+    if (style === "spiky" && spec.hair.spikes) {
+      // dense spikes over the whole scalp (fibonacci spiral), each pointing straight out from the head
+      const n = spec.hair.spikes, r = rng(`${spec.seed ?? spec.name}-hair`), up = new THREE.Vector3(0, 1, 0);
+      for (let i = 0; i < n * 3; i++) {
+        const y = 1 - (i / (n * 3 - 1)) * 1.4, rad = Math.sqrt(Math.max(0, 1 - y * y)), th = i * 2.39996;
+        const dir = new THREE.Vector3(Math.cos(th) * rad, y, Math.sin(th) * rad);
+        if (dir.y < -0.35 || (dir.z > 0.35 && dir.y < 0.62)) continue; // down the back and sides, clear of the face
+        if (Math.abs(dir.x) > 0.75 && dir.y < 0.3 && dir.z > -0.45) continue; // and clear of the ears
+        if (--this._spikeBudget < 0) break;
+        const len = R * (0.42 + r() * 0.3), sp = mesh(new THREE.ConeGeometry(R * (0.15 + r() * 0.05), len, 4), r() > 0.3 ? m : m2);
+        const tilt = dir.clone().add(new THREE.Vector3((r() - 0.5) * 0.3, 0.15, (r() - 0.5) * 0.3)).normalize();
+        sp.quaternion.setFromUnitVectors(up, tilt);
+        sp.position.copy(dir.multiplyScalar(R * 1.0)).add(tilt.clone().multiplyScalar(len * 0.32)).add(new THREE.Vector3(0, R * 0.02, -R * 0.02));
+        this.face.add(sp);
+      }
+      // an arc of tufts around each ear, temple to the back, so the sides bristle too
+      for (const side of [1, -1]) for (const deg of [55, 80, 105, 130, 155, 180, 205, 228]) {
+        const a = (deg * Math.PI) / 180, dir = new THREE.Vector3(side * 0.8, 0.6 * Math.sin(a), 0.6 * Math.cos(a) - 0.08).normalize();
+        const len = R * (0.4 + r() * 0.22), sp = mesh(new THREE.ConeGeometry(R * (0.14 + r() * 0.04), len, 4), r() > 0.4 ? m : m2);
+        const tilt = dir.clone().add(new THREE.Vector3(0, 0.12, 0)).normalize();
+        sp.quaternion.setFromUnitVectors(up, tilt);
+        sp.position.copy(dir.multiplyScalar(R * 0.98)).add(tilt.clone().multiplyScalar(len * 0.3));
+        this.face.add(sp);
+      }
+    } else if (style === "spiky") {
       for (let i = 0; i < 7; i++) {
         const a = (i / 7) * Math.PI * 2;
         add(new THREE.ConeGeometry(R * 0.22, R * 0.55, 4), m, [Math.cos(a) * R * 0.5, R * 1.0, Math.sin(a) * R * 0.5 - R * 0.05], [Math.sin(a) * 0.5, 0, -Math.cos(a) * 0.5]);
@@ -286,11 +314,11 @@ export class Character {
       arm.shoulder.position.y = a.lift || 0;
       const leg = this.legs[side];
       const mode = pose.legs || this.legMode || "sit"; // legMode comes from the seat (e.g. "bed")
-      const sit = mode !== "stand", bed = mode === "bed";
+      const sit = mode !== "stand", bed = mode === "bed" || mode === "out"; // "out": a kid whose legs stick out over the sofa edge
       const lift = pose.legLift || 0; // 1 = legs flung straight up into the air
       leg.thigh.rotation.set(sit ? -Math.PI / 2 + (bed ? 0 : 0.05) - lift * 1.1 - (pose.thighJit?.[side] || 0) : 0, 0, sit ? side * ((bed ? 0.03 : 0.04) + lift * 0.5) : 0); // lifted legs splay into a V
-      if (leg.shoe) leg.shoe.visible = !bed; // nobody wears shoes in bed (and they'd poke through the duvet)
-      leg.knee.rotation.x = bed ? 0.08 * (1 - lift) + (pose.kick?.[side] || 0) : sit ? (Math.PI / 2 - 0.12) * (1 - lift * 0.85) + (pose.kick?.[side] || 0) : 0; // in bed: legs out straight under the duvet
+      if (leg.shoe) leg.shoe.visible = mode !== "bed"; // nobody wears shoes in bed (and they'd poke through the duvet)
+      leg.knee.rotation.x = bed ? (mode === "out" ? 0.32 : 0.08) * (1 - lift) + (pose.kick?.[side] || 0) : sit ? (Math.PI / 2 - 0.12) * (1 - lift * 0.85) + (pose.kick?.[side] || 0) : 0; // in bed: legs out straight under the duvet
     }
     // face
     const er = this.eyeR;

@@ -129,6 +129,6 @@ export function build(scene, opts = {}) {
       rug: { position: new THREE.Vector3(0.05, 0.018, 0.62), rotationY: 0 },          // cat spot: on the rug in front of the table
       coffeeTable: { position: new THREE.Vector3(0.12, 0.36, 0.08), rotationY: 0 },  // cat spot: on the coffee table
     },
-    cameraHints: { wide: { position: [0.02, 1.6, 3.6], look: [0.02, 0.72, -0.55], fov: 44 } },
+    cameraHints: { wide: { position: [-0.12, 1.62, 3.75], look: [-0.12, 0.7, -0.6], fov: 47 } },
   };
 }

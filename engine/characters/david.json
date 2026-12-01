@@ -1,0 +1,33 @@
+{
+  "name": "David",
+  "seed": "david-01",
+  "voice": "bf_lily",
+  "pitch": 1.15,
+  "scale": 0.68,
+  "skin": "#efc29c",
+  "hair": {
+    "style": "spiky",
+    "color": "#b5562e",
+    "spikes": 36
+  },
+  "shirt": "#d9493b",
+  "trousers": "#4a5d7a",
+  "shoes": "#3a7bd5",
+  "sleeves": "short",
+  "build": {
+    "head": 1.32,
+    "girth": 0.92,
+    "height": 0.86
+  },
+  "nose": "button",
+  "eyes": {
+    "size": 1.22,
+    "spacing": 1.0
+  },
+  "brows": {
+    "thickness": 0.8
+  },
+  "extras": [],
+  "blush": true,
+  "legs": "out"
+}

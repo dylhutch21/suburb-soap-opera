@@ -1,0 +1,152 @@
+{
+  "id": "ep009-show-and-tell",
+  "title": "Show and Tell",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 33
+  },
+  "environment": {
+    "type": "livingRoom"
+  },
+  "cast": {
+    "martin": {
+      "character": "martin",
+      "seat": "armchair",
+      "emotion": "neutral"
+    },
+    "sandra": {
+      "character": "sandra",
+      "seat": "sofa",
+      "emotion": "happy"
+    },
+    "david": {
+      "character": "david",
+      "seat": "sofaLeft",
+      "emotion": "happy"
+    }
+  },
+  "captions": {
+    "maxWords": 3,
+    "maxChars": 14,
+    "censor": true
+  },
+  "beats": [
+    {
+      "speaker": "sandra",
+      "listener": "david",
+      "text": "David, how was school today?",
+      "emotion": "happy",
+      "gesture": "lean_in",
+      "listenerEmotion": "happy",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "david",
+      "listener": "martin",
+      "text": "Good. I did show and tell about Dad.",
+      "emotion": "happy",
+      "gesture": "point",
+      "listenerEmotion": "happy",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "david",
+      "text": "Aw, that's sweet. What did you tell them?",
+      "emotion": "happy",
+      "gesture": "lean_in",
+      "listenerEmotion": "innocent",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "david",
+      "listener": "martin",
+      "text": "That you ate a candle because it smelled like cake.",
+      "emotion": "innocent",
+      "gesture": "explain",
+      "listenerEmotion": "awkward",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "david",
+      "text": "It was a very convincing candle, David.",
+      "emotion": "awkward",
+      "gesture": "explain",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "david",
+      "text": "Ooh. What else did you say, sweetheart?",
+      "emotion": "smug",
+      "gesture": "nod",
+      "listenerEmotion": "happy",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "david",
+      "listener": "martin",
+      "text": "Mum has a list of men she'll marry when you die. It's on the fridge.",
+      "emotion": "happy",
+      "gesture": "hands_up",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 0.3,
+      "cast": {
+        "sandra": {
+          "emotion": "nervous",
+          "delay": 0.8
+        }
+      }
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "When I die? You've got a list?",
+      "emotion": "shocked",
+      "gesture": "point",
+      "listenerEmotion": "innocent",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "It's laminated, Martin. Colour coded.",
+      "emotion": "innocent",
+      "gesture": "shrug",
+      "listenerEmotion": "angry",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "david",
+      "listener": "martin",
+      "text": "And Brian is at number one.",
+      "emotion": "happy",
+      "gesture": "nod",
+      "listenerEmotion": "angry",
+      "pauseAfter": 0.3,
+      "cast": {
+        "sandra": {
+          "emotion": "awkward",
+          "delay": 0.6
+        }
+      }
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "Brian is the bloody cat, David.",
+      "emotion": "angry",
+      "gesture": "hands_up",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 1.2,
+      "look": "david",
+      "listenerDelay": "end",
+      "listenerLook": "camera",
+      "reaction": true
+    }
+  ]
+}
