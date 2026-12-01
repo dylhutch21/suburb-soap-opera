@@ -154,7 +154,7 @@ export async function buildTimeline(ep, { log = console.log } = {}) {
     // silent cast watch whoever is talking (cats follow the noise) unless directed otherwise
     for (const cid of silent) if (cid !== speaker && !b.cast?.[cid]?.look) tracks[cid].look.push({ t: +(at + 0.2).toFixed(3), target: speaker });
     // with three or more people, whoever isn't in the exchange watches the speaker too
-    if (speaker) for (const cid of people) if (cid !== speaker && cid !== listener && !b.cast?.[cid]?.look) tracks[cid].look.push({ t: +(at + 0.3).toFixed(3), target: speaker });
+    if (speaker) for (const cid of people) if (cid !== speaker && cid !== listener && !b.cast?.[cid]?.look && !ep.cast[cid].lookAt) tracks[cid].look.push({ t: +(at + 0.3).toFixed(3), target: speaker });
     for (const [cid, dir] of Object.entries(b.cast || {})) { // free-form per-character directions
       const dt = +(at + (dir.delay ?? 0)).toFixed(3);
       if (dir.emotion) tracks[cid].emotion.push({ t: dt, v: dir.emotion });
@@ -164,6 +164,8 @@ export async function buildTimeline(ep, { log = console.log } = {}) {
     t += d + (i < ep.beats.length - 1 ? pauses[i] : 0);
   });
 
+  // cast "lookAt" (a cast id or "camera"): where someone looks when they're not in the exchange, e.g. people in another place
+  for (const cid of castIds) if (ep.cast[cid].lookAt) tracks[cid].look.unshift({ t: 0, target: ep.cast[cid].lookAt });
   // events can arrive out of order (delays, per-cast directions); performers expect time order
   for (const tr of Object.values(tracks)) for (const k of ["emotion", "gesture", "look"]) tr[k].sort((a, b) => a.t - b.t);
   // normalise envelopes per character

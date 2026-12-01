@@ -1,6 +1,7 @@
 // Reusable low-poly bedroom at night. Martin and Sandra sit up in a double bed (Sandra on the left,
 // Martin on the right, as on the sofa/armchair), propped on pillows with their legs under the duvet.
-// Options: { props: ["poo"] } puts Brian's contribution on Martin's side of the bed.
+// Options: { props: ["poo"] } puts Brian's contribution on Martin's side of the bed; "hotTub" builds Kevin's hot tub
+// next door (cutaways only, seats hotTubLeft/hotTubRight).
 import * as THREE from "three";
 import { rng, lerp } from "../util/math.js";
 
@@ -46,6 +47,37 @@ function poo(parent, pos) { // swirl of brown + cartoon stink lines
       seg.position.set((k - 1) * 0.05 + Math.sin(i * 1.6 + k) * 0.012, 0.2 + i * 0.03, 0); seg.rotation.z = Math.cos(i * 1.6 + k) * 0.5; g.add(seg);
     }
   }
+  return g;
+}
+
+// Kevin's hot tub next door: a separate little night-time garden corner well outside the bedroom
+// (no bedroom camera can see it), reached only by "insert" cutaways. Seats hotTubLeft/hotTubRight.
+export const HOT_TUB = new THREE.Vector3(14, 0, 0), TUB_SEAT = 0.5, TUB_WATER = 0.86;
+function hotTub(scene, r) {
+  const g = new THREE.Group(); g.position.copy(HOT_TUB); scene.add(g);
+  box(9, 0.04, 9, "#2f5a34", [0, -0.02, 0], [0, 0, 0], g, false); // lawn
+  for (let i = 0; i < 40; i++) box(0.12, 0.01, 0.4, M("#" + new THREE.Color("#2f5a34").multiplyScalar(lerp(0.85, 1.15, r())).getHexString()), [lerp(-4, 4, r()), 0.003, lerp(-4, 4, r())], [0, r() * 3, 0], g, false);
+  for (let x = -3.6; x <= 3.6; x += 0.3) box(0.28, 1.7 + r() * 0.06, 0.05, M("#" + new THREE.Color("#6b4a32").multiplyScalar(lerp(0.85, 1.1, r())).getHexString()), [x, 0.85, -1.6], [0, 0, 0], g); // back fence
+  box(1.7, 0.42, 0.1, "#1f1a24", [0.2, 2.2, -1.62], [0, 0, 0], g, false);                      // Kevin's house wall above the fence
+  const win = box(0.6, 0.45, 0.02, M("#ffd27a", { emissive: "#ffb347", emissiveIntensity: 0.6 }), [0.2, 2.2, -1.55], [0, 0, 0], g, false);
+  // the tub: a chunky wooden octagon with a lip, glowing water and bubbles
+  const R = 0.92, RIM = 0.14, wood = M("#7a5236", { side: THREE.DoubleSide });
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(R, R * 1.02, TUB_WATER - 0.01, 8), M("#7a5236"));
+  base.position.y = (TUB_WATER - 0.01) / 2; base.rotation.y = Math.PI / 8; base.castShadow = base.receiveShadow = true; g.add(base);
+  const wall = new THREE.Mesh(new THREE.CylinderGeometry(R, R, RIM, 8, 1, true), wood); // open rim above the water line
+  wall.position.y = TUB_WATER + RIM / 2 - 0.01; wall.rotation.y = Math.PI / 8; g.add(wall);
+  const lip = new THREE.Mesh(new THREE.TorusGeometry(R * 0.98, 0.06, 4, 8), M("#5c3d28")); lip.rotation.set(Math.PI / 2, 0, Math.PI / 8); lip.position.y = TUB_WATER + RIM; g.add(lip);
+  const water = new THREE.Mesh(new THREE.CylinderGeometry(R * 0.97, R * 0.97, 0.02, 8), M("#5fd0e6", { emissive: "#2aa7c4", emissiveIntensity: 0.55, transparent: true, opacity: 0.85 }));
+  water.position.y = TUB_WATER; water.rotation.y = Math.PI / 8; g.add(water);
+  blob(0.22, M("#f4f1dc", { emissive: "#f4f1dc", emissiveIntensity: 0.8 }), [-2.4, 3.1, -3.5], [1, 1, 1], g); // moon
+  const bubbleM = M("#e8fbff", { emissive: "#9fe8f5", emissiveIntensity: 0.4 });
+  for (let i = 0; i < 46; i++) { const a = r() * Math.PI * 2, d = Math.sqrt(r()) * R * 0.82; blob(0.025 + r() * 0.035, bubbleM, [Math.cos(a) * d, TUB_WATER + 0.01, Math.sin(a) * d], [1, 0.6, 1], g); }
+  const steps = box(0.7, 0.2, 0.35, "#6b4a32", [0, 0.1, R + 0.15], [0, 0, 0], g);
+  // fairy lights on the fence, underwater glow, warm patio light on the faces
+  const bulbs = ["#ffd166", "#ef476f", "#06d6a0", "#118ab2"];
+  for (let i = 0; i < 18; i++) { const x = -2.6 + i * 0.31; blob(0.035, M(bulbs[i % 4], { emissive: bulbs[i % 4], emissiveIntensity: 1 }), [x, 1.62 - Math.sin(i * 0.9) * 0.05, -1.54], [1, 1, 1], g); }
+  const glow = new THREE.PointLight("#5fe0ff", 1.1, 2.4, 1.6); glow.position.set(0, TUB_WATER + 0.15, 0.3); g.add(glow);
+  const warm = new THREE.PointLight("#ffd6a0", 2.6, 6, 1.4); warm.position.set(0.6, 2.4, 2.6); g.add(warm);
   return g;
 }
 
@@ -125,6 +157,17 @@ export function build(scene, opts = {}) {
     inserts.poo = { position: [p.x + 0.32, p.y + 0.32, p.z + 0.62], look: [p.x, p.y + 0.08, p.z], fov: 32 };
   }
 
+  let tubSeats = {};
+  if (o.props.includes("hotTub")) {
+    hotTub(scene, r);
+    const T = HOT_TUB;
+    inserts.hotTub = { position: [T.x, 2.3, T.z + 2.95], look: [T.x, 1.0, T.z - 0.25], fov: 44 };
+    tubSeats = {
+      hotTubLeft: { position: new THREE.Vector3(T.x - 0.38, TUB_SEAT, T.z - 0.28), rotationY: 0.32, legs: "bed" },
+      hotTubRight: { position: new THREE.Vector3(T.x + 0.38, TUB_SEAT, T.z - 0.28), rotationY: -0.32, legs: "bed" },
+    };
+  }
+
   // night lighting: warm lamps, cool moonlight, enough fill to keep faces readable
   scene.add(new THREE.HemisphereLight("#ffe9d0", "#5a4a6a", 1.15));
   const key = new THREE.DirectionalLight("#ffe2b8", 1.9); key.position.set(2.0, 3.8, 3.2); key.target.position.set(0, 0.7, -1.0);
@@ -143,5 +186,6 @@ export function build(scene, opts = {}) {
     floor: { position: new THREE.Vector3(0.95, 0.01, 0.35), rotationY: -0.35 },          // cat spot: on the rug
   };
   Object.assign(seats, { sofa: seats.bedLeft, armchair: seats.bedRight }); // living-room names still work
+  Object.assign(seats, tubSeats);
   return { root: room, seats, props, cameraHints: { wide: { position: [-0.22, 1.85, 3.25], look: [-0.22, 0.85, -1.05], fov: 44 }, inserts } };
 }

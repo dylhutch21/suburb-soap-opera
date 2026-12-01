@@ -57,7 +57,8 @@ export class Character {
   constructor(specIn) {
     const spec = (this.spec = resolveSpec(specIn));
     const B = spec.build, R = (this.headR = 0.2 * B.head), g = B.girth, hgt = B.height;
-    const skin = flat(spec.skin), shirt = flat(spec.shirt), trousers = flat(spec.trousers);
+    // swim: "trunks" (topless) or "bikini" (topless body + bikini top); clothes below the waist are unchanged (they're underwater)
+    const skin = flat(spec.skin), shirt = spec.swim ? skin : flat(spec.shirt), trousers = flat(spec.trousers);
     this.root = new THREE.Group(); this.root.name = `char:${spec.name}`;
     // scale: shrinks the whole figure (children). headR is the on-screen head size, so the camera frames them right
     if (spec.scale) { this.root.scale.setScalar(spec.scale); this.headR = R * spec.scale; }
@@ -83,7 +84,16 @@ export class Character {
     const torsoH = 0.4 * hgt;
     const torso = mesh(new THREE.CylinderGeometry(0.175 * g, 0.155 * g, torsoH, 8), shirt); torso.position.y = torsoH / 2; this.spine.add(torso);
     const collar = mesh(new THREE.CylinderGeometry(0.12 * g, 0.175 * g, 0.06, 8), shirt); collar.position.y = torsoH + 0.03; this.spine.add(collar);
-    if (spec.extras.includes("tie")) {
+    if (spec.swim === "bikini") { // halter straps from the neck to a top with two cups
+      const bik = flat(spec.bikini || "#e8457a"), ty = torsoH - 0.095;
+      const band = mesh(new THREE.CylinderGeometry(0.168 * g, 0.165 * g, 0.03, 8), bik); band.position.y = ty - 0.045; this.spine.add(band);
+      for (const sx of [1, -1]) {
+        const cup = mesh(new THREE.DodecahedronGeometry(0.058 * g, 0), bik); cup.scale.set(1, 0.85, 0.5); cup.position.set(sx * 0.068 * g, ty, 0.15 * g); this.spine.add(cup);
+        const strap = mesh(new THREE.BoxGeometry(0.028, 0.15, 0.02), bik);
+        strap.position.set(sx * 0.05 * g, ty + 0.085, 0.14 * g); strap.rotation.set(-0.4, 0, sx * 0.38); this.spine.add(strap);
+      }
+    }
+    if (spec.extras.includes("tie") && !spec.swim) {
       const tie = mesh(new THREE.BoxGeometry(0.05, 0.22, 0.02), flat(spec.tieColor || "#b83a3a"));
       tie.position.set(0, torsoH - 0.12, 0.165 * g); tie.rotation.x = -0.08; this.spine.add(tie);
     }

@@ -1,0 +1,216 @@
+{
+  "id": "ep017-the-hot-tub",
+  "title": "The Hot Tub",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 40
+  },
+  "environment": {
+    "type": "bedroom",
+    "options": {
+      "props": [
+        "hotTub"
+      ]
+    }
+  },
+  "cast": {
+    "martin": {
+      "character": "martin",
+      "seat": "bedRight",
+      "emotion": "nervous"
+    },
+    "sandra": {
+      "character": "sandra",
+      "seat": "bedLeft",
+      "emotion": "suspicious"
+    },
+    "kevin": {
+      "character": "kevin",
+      "seat": "hotTubLeft",
+      "emotion": "happy",
+      "lookAt": "janet",
+      "overrides": {
+        "swim": "trunks"
+      }
+    },
+    "janet": {
+      "character": "janet",
+      "seat": "hotTubRight",
+      "emotion": "happy",
+      "lookAt": "kevin",
+      "overrides": {
+        "swim": "bikini",
+        "bikini": "#e8457a"
+      }
+    }
+  },
+  "captions": {
+    "maxWords": 3,
+    "maxChars": 14,
+    "censor": true
+  },
+  "beats": [
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "Martin, why are you keeping a diary of Kevin's hot tub?",
+      "emotion": "suspicious",
+      "gesture": "point",
+      "listenerEmotion": "nervous",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "It's not a diary. It's a log.",
+      "emotion": "deadpan",
+      "gesture": "explain",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "It says Tuesday, eleven o'clock, bubbles.",
+      "emotion": "deadpan",
+      "gesture": "lean_in",
+      "listenerEmotion": "awkward",
+      "pauseAfter": 0.3,
+      "shot": "insert",
+      "shotTarget": "hotTub",
+      "cast": {
+        "kevin": {
+          "emotion": "smug",
+          "delay": 0.2
+        }
+      }
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "He's had it on four hours a night.",
+      "emotion": "angry",
+      "gesture": "hands_up",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "There's a drawing of Janet in here.",
+      "emotion": "shocked",
+      "gesture": "point",
+      "listenerEmotion": "awkward",
+      "pauseAfter": 0.3,
+      "shot": "insert",
+      "shotTarget": "hotTub",
+      "cast": {
+        "janet": {
+          "emotion": "smug",
+          "gesture": "nod",
+          "delay": 0.3,
+          "hold": 1.0
+        }
+      }
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "That's for scale.",
+      "emotion": "awkward",
+      "gesture": "shrug",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "Martin, you've timed how long he stays in.",
+      "emotion": "suspicious",
+      "gesture": "cross_arms",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "Fifty-two minutes. Nobody needs fifty-two minutes.",
+      "emotion": "angry",
+      "gesture": "point",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3,
+      "shot": "insert",
+      "shotTarget": "hotTub",
+      "cast": {
+        "kevin": {
+          "emotion": "happy",
+          "gesture": "cross_arms",
+          "delay": 0.3,
+          "hold": 1.6
+        },
+        "janet": {
+          "emotion": "happy",
+          "delay": 0.3
+        }
+      }
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "Have you been watching him from the bathroom?",
+      "emotion": "suspicious",
+      "gesture": "lean_in",
+      "listenerEmotion": "innocent",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "The bathroom has the best angle.",
+      "emotion": "innocent",
+      "gesture": "explain",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "Kevin asked me if you're alright.",
+      "emotion": "deadpan",
+      "gesture": "shrug",
+      "listenerEmotion": "suspicious",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "What did you tell him?",
+      "emotion": "suspicious",
+      "gesture": "lean_in",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "That you'd love a go in it.",
+      "emotion": "smug",
+      "gesture": "nod",
+      "listenerEmotion": "angry",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "I've already done a poo in it.",
+      "emotion": "smug",
+      "gesture": "cross_arms",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 1.5,
+      "listenerDelay": "end",
+      "reaction": true
+    }
+  ]
+}
