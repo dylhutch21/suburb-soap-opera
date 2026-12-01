@@ -27,7 +27,6 @@ export const GESTURES = {
   // chibi arms are short: the head drops and tilts into the hand rather than the hand reaching the face
   facepalm: (u, c) => ({ headX: 0.3, headZ: c.far * -0.1, lean: 0.18, arms: { [c.far]: { flex: 1.5, abd: -0.05, yaw: -0.5, bend: 1.5 + wob(u, 2.5, 0.04), reach: 1.35 } } }),
   explain: (u, c) => ({ arms: { [c.near]: { flex: 0.8 + wob(u, 5, 0.15), abd: 0.15, yaw: 0.1, bend: 1.5 + wob(u, 7, 0.2, 1) }, [c.far]: { flex: 0.6 + wob(u, 5, 0.1, 2), abd: 0.1, yaw: 0.0, bend: 1.4 } } }),
-  slow_turn_camera: () => ({ headY: 0, headX: 0.02 }),
   head_shake: (u) => ({ headY: Math.sin(u * 16) * 0.22 * Math.max(0, 1 - u / 1.2) }),
   nod: (u) => ({ headX: Math.max(0, Math.sin(u * 11)) * 0.18 * Math.max(0, 1 - u / 1.2) }),
   none: () => ({}),

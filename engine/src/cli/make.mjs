@@ -3,10 +3,12 @@
 //   node src/cli/make.mjs episodes/ep001-biscuit.json            full render
 //   node src/cli/make.mjs episodes/ep001-biscuit.json --stills 1,4.5,9   review stills only
 //   node src/cli/make.mjs episodes/ep001-biscuit.json --voice-only
+//   node src/cli/make.mjs episodes/ep001-biscuit.json --check          validate script only
 import fs from "node:fs";
 import path from "node:path";
 import { paths } from "../config.mjs";
 import { loadEpisode, buildTimeline } from "../pipeline/timeline.mjs";
+import { validateEpisode } from "../pipeline/validate.mjs";
 import { renderVideo, renderStills } from "../render/capture.mjs";
 
 const args = process.argv.slice(2);
@@ -16,6 +18,16 @@ const flag = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] ?? 
 const t0 = Date.now();
 const ep = loadEpisode(path.resolve(epFile));
 console.log(`▶ ${ep.title} (${ep.id})`);
+// script rules (SCRIPT_GUIDE.md): errors stop the build, warnings are advisory
+const check = validateEpisode(ep);
+for (const w of check.warnings) console.log(`  ⚠ ${w}`);
+if (check.errors.length) {
+  for (const e of check.errors) console.error(`  ✖ ${e}`);
+  console.error(`✖ script breaks ${check.errors.length} rule(s) in SCRIPT_GUIDE.md; not rendering.`);
+  process.exit(1);
+}
+console.log(`  script ok: ${check.stats.lines} lines, ${check.stats.words} words (~${check.stats.estSpeech}s speech), profanity ${check.stats.profanity}/1`);
+if (flag("--check")) process.exit(0);
 console.log("1/3 voices + alignment");
 const { timeline, outDir, audioFile } = await buildTimeline(ep);
 if (flag("--voice-only")) process.exit(0);

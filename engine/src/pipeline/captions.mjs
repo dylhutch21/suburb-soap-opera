@@ -1,5 +1,10 @@
 // Group timed words into short punchy caption chunks (TikTok style).
-export function buildCaptions(lines, { maxWords = 3, maxChars = 16 } = {}) {
+import { PROFANITY } from "./validate.mjs";
+
+/** "fucking" -> "f*cking": keeps the word readable, avoids on-screen profanity reach limits. */
+export const censor = (text) => text.replace(PROFANITY, (w) => w[0] + "*" + w.slice(2));
+
+export function buildCaptions(lines, { maxWords = 3, maxChars = 16, censor: doCensor = true } = {}) {
   const chunks = [];
   for (const l of lines) {
     let cur = [];
@@ -7,7 +12,7 @@ export function buildCaptions(lines, { maxWords = 3, maxChars = 16 } = {}) {
     for (const w of l.words) {
       const len = cur.reduce((s, x) => s + x.text.length + 1, 0) + w.text.length;
       if (cur.length && (cur.length >= maxWords || len > maxChars)) flush();
-      cur.push(w);
+      cur.push(doCensor ? { ...w, text: censor(w.text) } : w);
       if (/[.,!?;:…]$/.test(w.text)) flush();
     }
     flush();

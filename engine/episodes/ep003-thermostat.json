@@ -9,7 +9,7 @@
   },
   "captions": { "maxWords": 3, "maxChars": 14 },
   "beats": [
-    { "speaker": "sandra", "text": "Martin. Have you touched the thermostat?",
+    { "speaker": "sandra", "text": "Martin. Have you touched the thermostat? It's fucking freezing.",
       "emotion": "suspicious", "gesture": "lean_in", "listenerEmotion": "innocent", "pauseAfter": 0.3 },
     { "speaker": "martin", "text": "Me? No. Why would I touch the thermostat?",
       "emotion": "innocent", "gesture": "hands_up", "listenerEmotion": "deadpan", "pauseAfter": 0.3 },
