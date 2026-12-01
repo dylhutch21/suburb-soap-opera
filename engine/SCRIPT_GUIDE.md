@@ -45,7 +45,8 @@ Every dialogue beat sets:
 - **[checked]** `speaker`: must be in `cast`.
 - **[checked]** `emotion`: one of `neutral, happy, suspicious, innocent, nervous, deadpan, shocked, angry, awkward, sad, smug`.
 - **[checked]** `gesture` (optional but recommended): one of `lean_in, shrug, point, wipe_mouth, hands_up, cross_arms, facepalm, explain, head_shake, nod, none`.
-- `listenerEmotion` (+ `listenerDelay` so the reaction lands after the line's key word), optionally `listenerGesture`.
+- `listenerEmotion` (+ `listenerDelay` so the reaction lands after the line's key word, or `"end"` to react exactly as the line finishes), optionally `listenerGesture`.
+- Silent reaction holds: a held stare is often the funniest frame. Use `"reaction": true` with `"pauseAfter": 2.5, "pauseFixed": true` for an exact-length hold (fixed pauses are never stretched or squeezed to fit the duration). `shocked` holds don't blink.
 - **[checked]** `shot` (optional override): `wide, two, mcu, cu, xcu`. Normally leave it to the automatic director; use `mcu` for variety mid-sketch and `xcu` for the punchline.
 - Don't repeat the same gesture on consecutive lines from the same character.
 

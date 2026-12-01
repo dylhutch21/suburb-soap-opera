@@ -44,15 +44,16 @@ export async function buildTimeline(ep, { log = console.log } = {}) {
   // 2. lay out beats; fit to target duration by adjusting pauses / tail
   const dur = (i) => (clips[i] ? clips[i].speech.end - clips[i].speech.start : ep.beats[i].hold || 1);
   const pauses = ep.beats.map((b) => b.pauseAfter ?? 0.3);
+  const fixed = ep.beats.map((b) => !!b.pauseFixed); // exact holds: never stretched or squeezed
   const speechTotal = ep.beats.reduce((s, _, i) => s + dur(i), 0);
   const target = ep.format.duration;
   let pauseTotal = pauses.slice(0, -1).reduce((s, p) => s + p, 0);
   let tail = Math.max(MIN_TAIL, pauses.at(-1));
   let total = LEAD_IN + speechTotal + pauseTotal + tail;
   if (total > target) { // compress pauses proportionally, never below MIN_PAUSE
-    const over = total - target, flex = pauses.slice(0, -1).reduce((s, p) => s + Math.max(0, p - MIN_PAUSE), 0);
+    const over = total - target, flex = pauses.slice(0, -1).reduce((s, p, i) => s + (fixed[i] ? 0 : Math.max(0, p - MIN_PAUSE)), 0);
     const k = flex > 0 ? Math.min(1, over / flex) : 0;
-    for (let i = 0; i < pauses.length - 1; i++) pauses[i] -= Math.max(0, pauses[i] - MIN_PAUSE) * k;
+    for (let i = 0; i < pauses.length - 1; i++) if (!fixed[i]) pauses[i] -= Math.max(0, pauses[i] - MIN_PAUSE) * k;
     pauseTotal = pauses.slice(0, -1).reduce((s, p) => s + p, 0);
     total = LEAD_IN + speechTotal + pauseTotal + tail;
     if (total > target + 0.01) log(`  ! script runs ${total.toFixed(2)}s, over the ${target}s target; consider speed > 1`);
@@ -62,8 +63,8 @@ export async function buildTimeline(ep, { log = console.log } = {}) {
   const tailAdd = Math.min(slack, Math.max(0, (ep.format.maxTail ?? 2.4) - tail));
   tail += tailAdd; slack -= tailAdd;
   if (slack > 0 && pauses.length > 1) {
-    const pw = pauses.slice(0, -1).reduce((s, p) => s + p, 0) || 1;
-    for (let i = 0; i < pauses.length - 1; i++) pauses[i] += slack * (pauses[i] / pw);
+    const pw = pauses.slice(0, -1).reduce((s, p, i) => s + (fixed[i] ? 0 : p), 0) || 1;
+    for (let i = 0; i < pauses.length - 1; i++) if (!fixed[i]) pauses[i] += slack * (pauses[i] / pw);
     pauseTotal += slack;
   } else tail += slack;
   const duration = Math.max(target, +(LEAD_IN + speechTotal + pauseTotal + tail).toFixed(3));
@@ -98,7 +99,8 @@ export async function buildTimeline(ep, { log = console.log } = {}) {
       tracks[speaker].look.push({ t: at, target: b.look || listener });
     }
     if (listener && tracks[listener]) {
-      const lt = +(at + (b.listenerDelay ?? 0.25)).toFixed(3);
+      // listenerDelay: seconds after the line starts, or "end" to react exactly as the line finishes
+      const lt = +(b.listenerDelay === "end" ? at + d : at + (b.listenerDelay ?? 0.25)).toFixed(3);
       if (b.listenerEmotion) tracks[listener].emotion.push({ t: lt, v: b.listenerEmotion });
       if (b.listenerGesture) tracks[listener].gesture.push({ t: lt, name: b.listenerGesture, hold: b.listenerGestureHold ?? Math.max(0.6, d - 0.2) });
       tracks[listener].look.push({ t: at, target: b.listenerLook || speaker });

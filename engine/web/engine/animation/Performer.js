@@ -28,6 +28,8 @@ export class Performer {
   }
 
   blinkAt(t) {
+    let i = 0; for (let k = 0; k < this.emotions.length; k++) if (this.emotions[k].t <= t + 0.1) i = k;
+    if (expression(this.emotions[i].v).stare) return 0; // wide-eyed stares don't blink
     let b = 0;
     for (const bt of this.blinks) { const d = t - bt; if (d > -0.08 && d < 0.14) b = Math.max(b, d < 0 ? 1 + d / 0.08 : 1 - d / 0.14); if (bt > t + 1) break; }
     return clamp(b);
