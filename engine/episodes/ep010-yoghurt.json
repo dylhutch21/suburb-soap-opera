@@ -1,0 +1,138 @@
+{
+  "id": "ep010-yoghurt",
+  "title": "The Yoghurt",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 33
+  },
+  "environment": {
+    "type": "kitchen",
+    "options": {
+      "props": [
+        "yoghurt"
+      ]
+    }
+  },
+  "cast": {
+    "martin": {
+      "character": "martin",
+      "seat": "chairRight",
+      "emotion": "neutral"
+    },
+    "sandra": {
+      "character": "sandra",
+      "seat": "chairLeft",
+      "emotion": "neutral"
+    }
+  },
+  "captions": {
+    "maxWords": 3,
+    "maxChars": 14,
+    "censor": true
+  },
+  "beats": [
+    {
+      "speaker": "sandra",
+      "text": "Martin. This yoghurt went off in twenty nineteen.",
+      "emotion": "shocked",
+      "gesture": "point",
+      "listenerEmotion": "innocent",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "text": "Use-by dates are a suggestion, Sandra.",
+      "emotion": "innocent",
+      "gesture": "shrug",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "text": "It's furry, Martin. It's got a fringe.",
+      "emotion": "deadpan",
+      "gesture": "explain",
+      "listenerEmotion": "awkward",
+      "pauseAfter": 0.3,
+      "shot": "insert",
+      "shotTarget": "yoghurt"
+    },
+    {
+      "speaker": "martin",
+      "text": "It's matured, Sandra. Like a fine wine.",
+      "emotion": "smug",
+      "gesture": "nod",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "text": "You're not eating it.",
+      "emotion": "angry",
+      "gesture": "head_shake",
+      "listenerEmotion": "sad",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "text": "I'm not eating it. I'm keeping it.",
+      "emotion": "sad",
+      "gesture": "cross_arms",
+      "listenerEmotion": "suspicious",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "text": "Why would you keep it?",
+      "emotion": "suspicious",
+      "gesture": "lean_in",
+      "listenerEmotion": "innocent",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "text": "It's been in this house longer than the cat.",
+      "emotion": "deadpan",
+      "gesture": "explain",
+      "listenerEmotion": "awkward",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "text": "Martin, I think it just moved.",
+      "emotion": "nervous",
+      "gesture": "point",
+      "listenerEmotion": "happy",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "text": "Then it's family now. We don't bin family.",
+      "emotion": "happy",
+      "gesture": "hands_up",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "text": "We binned your mum's sofa last week.",
+      "emotion": "deadpan",
+      "gesture": "shrug",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "text": "I'll bin you in a second.",
+      "emotion": "angry",
+      "gesture": "point",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 1.2,
+      "listenerDelay": "end",
+      "listenerLook": "camera",
+      "reaction": true
+    }
+  ]
+}

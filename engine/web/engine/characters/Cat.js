@@ -2,7 +2,7 @@
 // so the Performer, Director and pipeline drive it like any cast member. It never talks (spec.silent).
 // Faces +z, sits on its haunches with the root on the surface it's sitting on.
 import * as THREE from "three";
-import { flat } from "./Character.js";
+import { flat, hideUnderLids } from "./Character.js";
 import { CAT_GESTURES } from "../animation/catGestures.js";
 import { clamp, lerp, rng } from "../util/math.js";
 
@@ -96,10 +96,10 @@ export class Cat {
       const ball = new THREE.Group(); socket.add(ball);
       mesh(new THREE.SphereGeometry(er, 14, 10), iris, ball, [0, 0, 0], [0, 0, 0], [1, 1, 1], false);
       const pupil = mesh(new THREE.SphereGeometry(er * 0.78, 12, 10), black, ball, [0, 0, er * 0.7], [0, 0, 0], [0.3, 1, 0.45], false);
-      const glint = mesh(new THREE.SphereGeometry(er * 0.16, 6, 4), flat("#ffffff", { emissive: "#ffffff" }), ball, [er * 0.25, er * 0.3, er * 0.98], [0, 0, 0], [1, 1, 1], false);
-      const upper = mesh(new THREE.SphereGeometry(er * 1.12, 14, 7, 0, Math.PI * 2, 0, Math.PI / 2), lidMat, socket, [0, 0, 0], [0, 0, 0], [1, 1, 1], false);
-      const lower = mesh(new THREE.SphereGeometry(er * 1.1, 14, 7, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), lidMat, socket, [0, 0, 0], [0, 0, 0], [1, 1, 1], false);
-      this.eyes[s] = { ball, pupil, glint, upper, lower };
+      const glint = mesh(new THREE.SphereGeometry(er * 0.16, 6, 4), flat("#ffffff", { emissive: "#ffffff" }), ball, [er * 0.25, er * 0.3, er * 0.985], [0, 0, 0], [1, 1, 0.35], false); // flat, inside the lids
+      const upper = mesh(new THREE.SphereGeometry(er * 1.12, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), lidMat, socket, [0, 0, 0], [0, 0, 0], [1, 1, 1], false);
+      const lower = mesh(new THREE.SphereGeometry(er * 1.1, 28, 14, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), lidMat, socket, [0, 0, 0], [0, 0, 0], [1, 1, 1], false);
+      this.eyes[s] = { ball, pupil, glint, upper, lower, glintR: er * 0.16 };
     }
 
     // muzzle, nose, mouth, whiskers
@@ -191,6 +191,7 @@ export class Cat {
       e.pupil.scale.set(slit, face.stare ? 0.95 : 1, 0.45);
       e.upper.rotation.set(lerp(-1.45, 1.62, lid), 0, s * ((face.lidTilt || 0) + hiss * 0.35));
       e.lower.rotation.set(lerp(1.45, 0.3, Math.max(clamp(face.lidLower || 0), sleep * 0.5)), 0, 0);
+      hideUnderLids(e);
       e.glint.visible = lid < 0.8;
     }
     // mouth: shut "w", or open for shock / meow / hiss

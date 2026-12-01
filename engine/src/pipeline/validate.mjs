@@ -20,8 +20,9 @@ const ENVIRONMENTS = {
   livingRoom: ["sofa", "sofaLeft", "armchair", "rug", "coffeeTable"],
   garden: ["bench", "benchLeft", "chair", "sofa", "sofaLeft", "armchair", "patio", "table"],
   bedroom: ["bedLeft", "bedRight", "sofa", "armchair", "bedside", "bedFoot", "floor"],
+  kitchen: ["chairLeft", "chairRight", "chairSide", "sofa", "sofaLeft", "armchair", "worktop", "floor"],
 };
-const PROPS = { bedroom: ["poo"] }; // environment.options.props; each can be the target of an "insert" shot
+const PROPS = { bedroom: ["poo"], kitchen: ["dishwasher", "yoghurt"] }; // environment.options.props; each can be the target of an "insert" shot
 const ACTIONS = ["glitch"];                                            // human action beats
 const CAT_ACTIONS = Object.keys(CAT_GESTURES).filter((g) => g !== "none"); // what a silent (cat) cast member can do
 

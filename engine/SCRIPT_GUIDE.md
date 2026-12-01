@@ -14,8 +14,9 @@ Rules marked **[checked]** are enforced by `src/pipeline/validate.mjs`: a script
   - `livingRoom`: sofa and armchair.
   - `garden`: the back garden (bench, white plastic patio chair, fence, washing line, gnome).
   - `bedroom`: night time, both sitting up in a double bed under the duvet ("Live Laugh Love" above the headboard). Seats `bedLeft` (Sandra) and `bedRight` (Martin).
+  - `kitchen`: daytime, both on chairs at a round kitchen table, with the units, sink, dishwasher, hob and fridge behind. Seats `chairLeft` (Sandra), `chairRight` (Martin), `chairSide` (David). Brian can sit on the `worktop` (Martin hates this) or the `floor`.
   All three accept `sofa` (Sandra) and `armchair` (Martin), so a script can switch sets by changing only the type.
-- **[checked]** Props (`environment.options.props`): `poo` (bedroom; on Martin's side of the bed, with stink lines). Show a prop with an insert shot on the line that reveals it: `"shot": "insert", "shotTarget": "poo"` (the line plays over the cutaway).
+- **[checked]** Props (`environment.options.props`): `poo` (bedroom; on Martin's side of the bed, with stink lines); `dishwasher` (kitchen; door open, bottom rack out, plates in Martin's system plus a wooden spoon). Show a prop with an insert shot on the line that reveals it: `"shot": "insert", "shotTarget": "poo"` (the line plays over the cutaway).
 
 ## Voice and tone
 

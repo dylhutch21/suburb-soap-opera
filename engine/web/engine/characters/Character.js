@@ -15,6 +15,19 @@ function mesh(geo, mat, { shadow = true } = {}) {
   m.castShadow = shadow; m.receiveShadow = true;
   return m;
 }
+// Eyelids are hemisphere caps rotated over the eye. Shrink the glint as a lid's edge passes over it, so it
+// never shows on top of a closed or half-closed lid from any camera angle.
+const _p = new THREE.Vector3(), _q = new THREE.Quaternion();
+export function hideUnderLids(e) {
+  if (!e.glint) return;
+  e.glint.updateMatrix(); e.ball.updateMatrix();
+  _p.setFromMatrixPosition(e.glint.matrix).applyMatrix4(e.ball.matrix); // glint centre in socket space
+  const up = _p.clone().applyQuaternion(_q.copy(e.upper.quaternion).invert()).y;   // > 0: under the upper lid
+  const lo = -_p.clone().applyQuaternion(_q.copy(e.lower.quaternion).invert()).y;  // > 0: under the lower lid
+  const k = clamp((-Math.max(up, lo)) / e.glintR);                                  // 1 = clear, 0 = covered
+  e.glint.visible = k > 0.04;
+  e.glint.scale.set(k, k, (e.glint.userData.zs ??= e.glint.scale.z) * k);
+}
 const shade = (hex, k) => "#" + new THREE.Color(hex).multiplyScalar(k).getHexString();
 
 /** Fill any missing fields of a spec deterministically from its seed. */
@@ -126,11 +139,12 @@ export class Character {
       const pupil = mesh(new THREE.SphereGeometry(er * 0.48, 12, 10), black, { shadow: false });
       pupil.scale.z = 0.45; pupil.position.z = er * 0.82; ball.add(pupil);
       const glint = mesh(new THREE.SphereGeometry(er * 0.13, 6, 4), flat("#ffffff", { smooth: true, emissive: "#ffffff" }), { shadow: false });
-      glint.position.set(er * 0.16, er * 0.2, er * 1.02); ball.add(glint);
-      const upper = mesh(new THREE.SphereGeometry(er * 1.1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), lidMat, { shadow: false });
-      const lower = mesh(new THREE.SphereGeometry(er * 1.09, 16, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), lidMat, { shadow: false });
+      // flattened disc on the pupil's surface, kept inside the lid shell (1.1 er) so closing lids cover it (lids need enough segments: flat facets sit inside their radius)
+      glint.scale.z = 0.25; glint.position.set(er * 0.16, er * 0.2, er * 1.03); ball.add(glint);
+      const upper = mesh(new THREE.SphereGeometry(er * 1.1, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), lidMat, { shadow: false });
+      const lower = mesh(new THREE.SphereGeometry(er * 1.09, 32, 16, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), lidMat, { shadow: false });
       socket.add(upper, lower);
-      this.eyes[side] = { socket, ball, pupil, upper, lower };
+      this.eyes[side] = { socket, ball, pupil, upper, lower, glint, glintR: er * 0.13 };
     }
   }
 
@@ -329,6 +343,7 @@ export class Character {
       const up = clamp(face.lidUpper ?? 0.2), lo = clamp(face.lidLower ?? 0);
       e.upper.rotation.set(lerp(-1.45, 1.62, up), 0, side * (face.lidTilt || 0));
       e.lower.rotation.set(lerp(1.45, 0.25, lo), 0, 0);
+      hideUnderLids(e);
       const b = this.brows[side];
       const raise = (face.brow || 0) + (side === 1 ? face.browL || 0 : face.browR || 0);
       b.position.y = b.userData.base.y + raise * 0.03;
