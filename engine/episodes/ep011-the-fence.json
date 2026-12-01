@@ -1,0 +1,185 @@
+{
+  "id": "ep011-the-fence",
+  "title": "The Fence",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 40
+  },
+  "environment": {
+    "type": "garden",
+    "options": {
+      "washingLine": false
+    }
+  },
+  "cast": {
+    "martin": {
+      "character": "martin",
+      "seat": "chair",
+      "emotion": "neutral"
+    },
+    "sandra": {
+      "character": "sandra",
+      "seat": "bench",
+      "emotion": "neutral"
+    },
+    "kevin": {
+      "character": "kevin",
+      "seat": "fenceRight",
+      "emotion": "smug"
+    },
+    "janet": {
+      "character": "janet",
+      "seat": "fenceLeft",
+      "emotion": "happy"
+    }
+  },
+  "captions": {
+    "maxWords": 3,
+    "maxChars": 14,
+    "censor": true
+  },
+  "beats": [
+    {
+      "speaker": "kevin",
+      "listener": "martin",
+      "text": "Martin. Have you moved the fence?",
+      "emotion": "suspicious",
+      "gesture": "lean_in",
+      "listenerEmotion": "innocent",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "kevin",
+      "text": "No.",
+      "emotion": "innocent",
+      "gesture": "none",
+      "listenerEmotion": "suspicious",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "kevin",
+      "listener": "martin",
+      "text": "It's four inches further into my garden.",
+      "emotion": "angry",
+      "gesture": "point",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "kevin",
+      "text": "Fences settle, Kevin.",
+      "emotion": "deadpan",
+      "gesture": "shrug",
+      "listenerEmotion": "angry",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "kevin",
+      "listener": "martin",
+      "text": "Fences don't settle, Martin. They don't wander about.",
+      "emotion": "angry",
+      "gesture": "explain",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "kevin",
+      "text": "This one does. It's got ambition.",
+      "emotion": "smug",
+      "gesture": "nod",
+      "listenerEmotion": "angry",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "janet",
+      "listener": "sandra",
+      "text": "Kevin measured it with a laser. At six this morning.",
+      "emotion": "nervous",
+      "gesture": "explain",
+      "listenerEmotion": "awkward",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "janet",
+      "text": "Martin moved it at five. With a hammer.",
+      "emotion": "deadpan",
+      "gesture": "shrug",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "Sandra!",
+      "emotion": "shocked",
+      "gesture": "hands_up",
+      "listenerEmotion": "innocent",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "kevin",
+      "listener": "martin",
+      "text": "I knew it. My rhubarb's on your side now.",
+      "emotion": "angry",
+      "gesture": "point",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "kevin",
+      "text": "Then it's my rhubarb, Kevin. Finders keepers.",
+      "emotion": "smug",
+      "gesture": "cross_arms",
+      "listenerEmotion": "angry",
+      "pauseAfter": 0.3,
+      "gestureHold": 1.4
+    },
+    {
+      "speaker": "kevin",
+      "listener": "martin",
+      "text": "Fine. I'll move it back tonight.",
+      "emotion": "smug",
+      "gesture": "nod",
+      "listenerEmotion": "angry",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "kevin",
+      "text": "I'll be waiting. I've got a torch.",
+      "emotion": "angry",
+      "gesture": "point",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "Are you really going to wait?",
+      "emotion": "deadpan",
+      "gesture": "lean_in",
+      "listenerEmotion": "angry",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "kevin",
+      "look": "sandra",
+      "text": "If he touches my fence, I'll kill him.",
+      "emotion": "angry",
+      "gesture": "cross_arms",
+      "listenerEmotion": "nervous",
+      "pauseAfter": 1.2,
+      "listenerDelay": "end",
+      "listenerLook": "camera",
+      "reaction": true
+    }
+  ]
+}

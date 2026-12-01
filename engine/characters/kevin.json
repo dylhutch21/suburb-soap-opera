@@ -1,0 +1,31 @@
+{
+  "name": "Kevin",
+  "seed": "kevin-01",
+  "voice": "bm_lewis",
+  "skin": "#e3a97f",
+  "hair": {
+    "style": "bald",
+    "color": "#6b4a2e"
+  },
+  "shirt": "#2f8a5b",
+  "trousers": "#c9b48a",
+  "shoes": "#f2f2f2",
+  "sleeves": "short",
+  "build": {
+    "head": 1.0,
+    "girth": 1.0,
+    "height": 1.03
+  },
+  "nose": "long",
+  "eyes": {
+    "size": 0.95,
+    "spacing": 0.96
+  },
+  "brows": {
+    "thickness": 1.2
+  },
+  "extras": [
+    "moustache"
+  ],
+  "blush": false
+}

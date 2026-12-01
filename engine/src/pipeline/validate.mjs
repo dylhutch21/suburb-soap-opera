@@ -18,7 +18,7 @@ const SHOTS = ["wide", "two", "mcu", "cu", "xcu", "full", "insert"];
 // environments and their seat / spot names (keep in sync with web/engine/environments/*.js)
 const ENVIRONMENTS = {
   livingRoom: ["sofa", "sofaLeft", "armchair", "rug", "coffeeTable"],
-  garden: ["bench", "benchLeft", "chair", "sofa", "sofaLeft", "armchair", "patio", "table"],
+  garden: ["bench", "benchLeft", "chair", "sofa", "sofaLeft", "armchair", "patio", "table", "fenceLeft", "fenceRight"],
   bedroom: ["bedLeft", "bedRight", "sofa", "armchair", "bedside", "bedFoot", "floor"],
   kitchen: ["chairLeft", "chairRight", "chairSide", "sofa", "sofaLeft", "armchair", "worktop", "floor"],
 };

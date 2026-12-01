@@ -88,6 +88,12 @@ Every dialogue beat sets:
 - Cast as `"david": { "character": "david", "seat": "sofaLeft" }` in the living room. He's child-sized (`scale` in his character file) and voiced by `bf_lily` pitched up (`pitch`).
 - With three people talking, give every beat a `"listener"` so reactions land on the right person. Whoever isn't in the exchange watches the speaker automatically.
 
+## Kevin and Janet (the neighbours)
+
+- **Kevin**: next door. Martin's petty rival: two equally petty men in a cold war over fences, hedges, bins and parking. **Martin hates Kevin**, and Kevin gives as good as he gets.
+- **Janet**: Kevin's wife and Sandra's friend. Gossips with Sandra about their husbands.
+- In the garden they lean over the back fence: `"kevin": { "character": "kevin", "seat": "fenceRight" }`, `"janet": { "character": "janet", "seat": "fenceLeft" }`, and set `"options": { "washingLine": false }` so the washing doesn't hide them.
+
 ## Example line
 
 ```json

@@ -17,6 +17,7 @@ function blob(r, color, pos, scl, parent, detail = 0) {
 export const DEFAULTS = {
   lawn: "#79b85a", patio: "#cfc6b4", fence: "#9a6a45", fenceDark: "#7d5434", bench: "#a8743f", chair: "#f1efe9",
   sky: "#9fd4f4", house: "#e7d3b5", roof: "#b5573e", shed: "#6f8f6a", seed: 11,
+  washingLine: true, // false when the neighbours lean over the back fence (it hangs in front of them)
 };
 
 function bench(color) { // 2-seat slatted garden bench, seat top 0.33 to match the sofa
@@ -130,6 +131,7 @@ export function build(scene, opts = {}) {
     box(w, h, 0.02, c, [-1.35 + i * 0.58, 1.9 - h / 2, FZ + 0.65], [0, 0, (r() - 0.5) * 0.08], line);
     box(0.02, 0.05, 0.03, "#c9a26b", [-1.35 + i * 0.58, 1.9, FZ + 0.66], [0, 0, 0], line, false); // pegs
   });
+  line.visible = o.washingLine; // built either way so the rest of the garden's random layout stays the same
   gnome(env, [1.75, 0, -1.25], -0.5);
 
   // table + tea
@@ -166,6 +168,9 @@ export function build(scene, opts = {}) {
     patio: { position: new THREE.Vector3(0.05, 0.025, 0.62), rotationY: 0 },   // cat spot: on the slabs in front of the table
     table: { position: new THREE.Vector3(0.12, 0.38, 0.1), rotationY: 0 },     // cat spot: on the table, obviously
   };
+  // neighbours (Kevin and Janet) standing behind the back fence, on a step so their heads and shoulders show over it
+  const overFence = (x, rotY) => ({ position: new THREE.Vector3(x, 1.1, FZ - 0.27), rotationY: rotY, legs: "stand" });
+  Object.assign(seats, { fenceLeft: overFence(-0.42, 0.12), fenceRight: overFence(0.42, -0.12) });
   Object.assign(seats, { sofa: seats.bench, sofaLeft: seats.benchLeft, armchair: seats.chair }); // living-room names still work
   return { root: env, seats, cameraHints: { wide: { position: [0.02, 1.6, 3.6], look: [0.02, 0.72, -0.55], fov: 44 } } };
 }
