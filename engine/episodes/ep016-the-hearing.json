@@ -1,0 +1,309 @@
+{
+  "id": "ep016-the-hearing",
+  "title": "The Hearing",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 63
+  },
+  "environment": {
+    "type": "livingRoom"
+  },
+  "cast": {
+    "martin": {
+      "character": "martin",
+      "seat": "armchair",
+      "emotion": "deadpan"
+    },
+    "sandra": {
+      "character": "sandra",
+      "seat": "sofa",
+      "emotion": "deadpan"
+    },
+    "david": {
+      "character": "david",
+      "seat": "sofaLeft",
+      "emotion": "happy"
+    },
+    "brian": {
+      "character": "brian",
+      "seat": "rug",
+      "emotion": "smug"
+    }
+  },
+  "captions": {
+    "maxWords": 3,
+    "maxChars": 14,
+    "censor": true
+  },
+  "beats": [
+    {
+      "speaker": "martin",
+      "listener": "brian",
+      "text": "Brian, you are here today for gross misconduct.",
+      "emotion": "deadpan",
+      "gesture": "point",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3,
+      "look": "brian"
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "Martin, he's a cat.",
+      "emotion": "deadpan",
+      "gesture": "shrug",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "He's a dick and he's on a final written warning.",
+      "emotion": "suspicious",
+      "gesture": "explain",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "For what?",
+      "emotion": "suspicious",
+      "gesture": "cross_arms",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "Item one. He was sick in my fucking slipper.",
+      "emotion": "angry",
+      "gesture": "point",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "He was poorly.",
+      "emotion": "innocent",
+      "gesture": "shrug",
+      "listenerEmotion": "angry",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "Both slippers. Seven minutes apart.",
+      "emotion": "angry",
+      "gesture": "hands_up",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "brian",
+      "listener": "martin",
+      "action": "sleep",
+      "hold": 1.4,
+      "emotion": "neutral",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "Is he asleep? During his own hearing?",
+      "emotion": "shocked",
+      "gesture": "point",
+      "listenerEmotion": "innocent",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "He's allowed a nap. He's stressed.",
+      "emotion": "innocent",
+      "gesture": "explain",
+      "listenerEmotion": "angry",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "Item two. He sat on my laptop during a work call.",
+      "emotion": "angry",
+      "gesture": "explain",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "He was keeping it warm.",
+      "emotion": "smug",
+      "gesture": "nod",
+      "listenerEmotion": "angry",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "He sent my boss forty-seven letter Js.",
+      "emotion": "angry",
+      "gesture": "hands_up",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3,
+      "say": "He sent my boss forty-seven letter jays."
+    },
+    {
+      "speaker": "david",
+      "listener": "martin",
+      "text": "Your boss said it was your best email.",
+      "emotion": "happy",
+      "gesture": "nod",
+      "listenerEmotion": "awkward",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "david",
+      "text": "Thank you, David.",
+      "emotion": "deadpan",
+      "gesture": "head_shake",
+      "listenerEmotion": "happy",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "Item three. My side of the bed.",
+      "emotion": "angry",
+      "gesture": "point",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "That was a protest.",
+      "emotion": "deadpan",
+      "gesture": "shrug",
+      "listenerEmotion": "suspicious",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "Against what?",
+      "emotion": "suspicious",
+      "gesture": "lean_in",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "david",
+      "listener": "martin",
+      "text": "You.",
+      "emotion": "happy",
+      "gesture": "point",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "brian",
+      "listener": "martin",
+      "action": "groom",
+      "hold": 1.6,
+      "emotion": "smug",
+      "listenerEmotion": "angry",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "My client has nothing further to say.",
+      "emotion": "smug",
+      "gesture": "cross_arms",
+      "listenerEmotion": "angry",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "Your client is licking his bottom.",
+      "emotion": "angry",
+      "gesture": "point",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "brian",
+      "text": "I find Brian guilty on all counts.",
+      "emotion": "smug",
+      "gesture": "explain",
+      "listenerEmotion": "angry",
+      "pauseAfter": 0.3,
+      "look": "brian"
+    },
+    {
+      "speaker": "brian",
+      "listener": "martin",
+      "action": "hiss",
+      "hold": 1.3,
+      "emotion": "angry",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "Then I'm putting you on a final written warning.",
+      "emotion": "angry",
+      "gesture": "point",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "Me? For what?",
+      "emotion": "shocked",
+      "gesture": "hands_up",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "Item one. You were sick in your own slipper.",
+      "emotion": "smug",
+      "gesture": "lean_in",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "david",
+      "listener": "martin",
+      "text": "Both slippers.",
+      "emotion": "happy",
+      "gesture": "nod",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 1.5,
+      "listenerDelay": "end",
+      "reaction": true,
+      "cast": {
+        "brian": {
+          "emotion": "smug",
+          "delay": 0.4
+        },
+        "sandra": {
+          "emotion": "smug",
+          "delay": 0.6
+        }
+      }
+    }
+  ]
+}
