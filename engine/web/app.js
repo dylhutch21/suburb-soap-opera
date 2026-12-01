@@ -38,6 +38,8 @@ for (const [id, c] of Object.entries(tl.cast)) {
   const ch = c.spec.kind === "cat" ? new Cat({ name: id, ...c.spec }) : new Character({ name: id, ...c.spec });
   const seat = env.seats[c.seat] || Object.values(env.seats)[Object.keys(chars).length];
   ch.root.position.copy(seat.position); ch.root.rotation.y = seat.rotationY;
+  if (seat.tilt) ch.root.rotation.x = seat.tilt; // e.g. propped up against pillows
+  if (seat.legs) ch.legMode = seat.legs;          // e.g. "bed": legs straight out under the covers
   scene.add(ch.root); chars[id] = ch;
 }
 scene.updateMatrixWorld(true);

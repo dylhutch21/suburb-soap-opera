@@ -10,7 +10,12 @@ Rules marked **[checked]** are enforced by `src/pipeline/validate.mjs`: a script
 - Two-hander domestic sketch: two speaking cast members in one environment.
 - Recurring cast: **Martin** (`martin`, armchair, voice `bm_george`) and **Sandra** (`sandra`, sofa, voice `bf_emma`).
 - **Brian** (`brian`): their ginger tabby cat. Optional; add him when he's part of the joke. **Martin hates Brian** (and Brian knows it); Sandra adores him and always takes his side. Brian never talks.
-- **[checked]** Environments (`environment.type`): `livingRoom` (indoors) and `garden` (the back garden: bench, white plastic patio chair, fence, washing line, gnome). Both use the same seat names (`sofa`, `sofaLeft`, `armchair`), so a script can switch between them by changing only the type.
+- **[checked]** Environments (`environment.type`):
+  - `livingRoom`: sofa and armchair.
+  - `garden`: the back garden (bench, white plastic patio chair, fence, washing line, gnome).
+  - `bedroom`: night time, both sitting up in a double bed under the duvet ("Live Laugh Love" above the headboard). Seats `bedLeft` (Sandra) and `bedRight` (Martin).
+  All three accept `sofa` (Sandra) and `armchair` (Martin), so a script can switch sets by changing only the type.
+- **[checked]** Props (`environment.options.props`): `poo` (bedroom; on Martin's side of the bed, with stink lines). Show a prop with an insert shot on the line that reveals it: `"shot": "insert", "shotTarget": "poo"` (the line plays over the cutaway).
 
 ## Voice and tone
 
@@ -29,7 +34,7 @@ Rules marked **[checked]** are enforced by `src/pipeline/validate.mjs`: a script
 ## Length and pacing
 
 - **[checked]** Quick pacing: gaps between lines average **~0.5s** (never above 0.6s). Fill the duration with dialogue, not silence: the build fails if a script is too short for its length, and tells you how many words to add. Deliberate holds (`pauseFixed`, actions) are excluded.
-- **[checked]** Total speech must still fit: Kokoro speaks ~3 words per second.
+- **[checked]** Total speech must still fit: Kokoro speaks ~3.1 words per second.
   Word budgets at quick pacing (fewer if the script has held reactions or actions):
 
   | Length | Words | Lines |
@@ -68,7 +73,7 @@ Every dialogue beat sets:
 "cast": { "martin": {...}, "sandra": {...}, "brian": { "character": "brian", "seat": "rug", "emotion": "smug" } }
 ```
 
-- **Where he sits** (`seat`): `rug` or `coffeeTable` in the living room, `patio` or `table` in the garden, or `sofaLeft` (next to Sandra) in either.
+- **Where he sits** (`seat`): `rug` or `coffeeTable` in the living room, `patio` or `table` in the garden, `sofaLeft` (next to Sandra) in either; `bedside` (Sandra's bedside table), `floor` or `bedFoot` in the bedroom (`bedFoot` blocks Martin's close-ups).
 - **[checked]** He can't have `text`. He performs **action beats** in the gaps between lines; the camera cuts to him automatically:
   `{ "speaker": "brian", "action": "hiss", "hold": 1.3, "emotion": "angry", "listenerEmotion": "shocked" }`
   (the listener is Martin by default, so `listenerEmotion` is Martin's reaction).

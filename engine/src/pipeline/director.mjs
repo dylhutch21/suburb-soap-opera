@@ -21,7 +21,7 @@ export function planShots(lines, duration, beatsMeta = [], actions = []) {
   const flushActions = (before) => { // non-dialogue beats (e.g. a glitch) can request their own shot
     while (pending.length && pending[0].start < before) {
       const a = pending.shift();
-      if (a.shot) push({ start: a.start + a.shotDelay, type: a.shot, target: a.speaker, other: a.listener });
+      if (a.shot) push({ start: a.start + a.shotDelay, type: a.shot, target: a.shotTarget || a.speaker, other: a.listener });
     }
   };
   lines.forEach((l, i) => {

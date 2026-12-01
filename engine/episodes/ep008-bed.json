@@ -1,0 +1,151 @@
+{
+  "id": "ep008-bed",
+  "title": "Martin's Side",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 33
+  },
+  "environment": {
+    "type": "bedroom",
+    "options": {
+      "props": [
+        "poo"
+      ]
+    }
+  },
+  "cast": {
+    "martin": {
+      "character": "martin",
+      "seat": "bedRight",
+      "emotion": "neutral"
+    },
+    "sandra": {
+      "character": "sandra",
+      "seat": "bedLeft",
+      "emotion": "neutral"
+    },
+    "brian": {
+      "character": "brian",
+      "seat": "bedside",
+      "emotion": "smug"
+    }
+  },
+  "captions": {
+    "maxWords": 3,
+    "maxChars": 14,
+    "censor": true
+  },
+  "beats": [
+    {
+      "speaker": "martin",
+      "text": "Sandra. There's something on my side of the bed.",
+      "emotion": "suspicious",
+      "gesture": "lean_in",
+      "listenerEmotion": "innocent",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "text": "It's probably a sock.",
+      "emotion": "innocent",
+      "gesture": "shrug",
+      "listenerEmotion": "nervous",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "text": "It's not a sock, Sandra. It's warm.",
+      "emotion": "shocked",
+      "gesture": "hands_up",
+      "listenerEmotion": "awkward",
+      "pauseAfter": 0.3,
+      "shot": "insert",
+      "shotTarget": "poo"
+    },
+    {
+      "speaker": "sandra",
+      "text": "Ah. That'll be Brian.",
+      "emotion": "awkward",
+      "gesture": "none",
+      "listenerEmotion": "angry",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "text": "Your cat has shat on my side of the bed.",
+      "emotion": "angry",
+      "gesture": "point",
+      "listenerEmotion": "innocent",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "text": "He's marking his territory.",
+      "emotion": "innocent",
+      "gesture": "explain",
+      "listenerEmotion": "angry",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "text": "It's my territory! I pay the mortgage.",
+      "emotion": "angry",
+      "gesture": "explain",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "text": "He thinks you're just a lodger.",
+      "emotion": "deadpan",
+      "gesture": "cross_arms",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 0.3,
+      "gestureHold": 1.4
+    },
+    {
+      "speaker": "brian",
+      "action": "groom",
+      "hold": 1.3,
+      "emotion": "smug",
+      "listenerEmotion": "angry"
+    },
+    {
+      "speaker": "martin",
+      "text": "Why didn't he do it on your side?",
+      "emotion": "angry",
+      "gesture": "lean_in",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "text": "He respects me, Martin.",
+      "emotion": "smug",
+      "gesture": "nod",
+      "listenerEmotion": "sad",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "text": "Right. I'm sleeping on the sofa then.",
+      "emotion": "sad",
+      "gesture": "cross_arms",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "text": "Brian sleeps on the sofa.",
+      "emotion": "deadpan",
+      "gesture": "shrug",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 1.2,
+      "listenerDelay": "end",
+      "listenerLook": "camera",
+      "reaction": true
+    }
+  ]
+}

@@ -59,7 +59,7 @@ export class Character {
       const km = mesh(new THREE.DodecahedronGeometry(0.066 * g, 0), trousers); knee.add(km);
       const sm = mesh(new THREE.CylinderGeometry(0.062 * g, 0.056, 0.24 * hgt, 7), trousers); sm.position.y = -0.12 * hgt; knee.add(sm);
       const shoe = mesh(new THREE.BoxGeometry(0.1, 0.07, 0.17), flat(spec.shoes)); shoe.position.set(0, -0.255 * hgt, 0.035); knee.add(shoe);
-      this.legs[side] = { thigh, knee };
+      this.legs[side] = { thigh, knee, shoe };
     }
 
     // --- spine / torso
@@ -285,10 +285,12 @@ export class Character {
       arm.fm.scale.y = reach; arm.fm.position.y = -0.09 * reach; arm.hand.position.y = -0.21 * reach;
       arm.shoulder.position.y = a.lift || 0;
       const leg = this.legs[side];
-      const sit = pose.legs !== "stand";
+      const mode = pose.legs || this.legMode || "sit"; // legMode comes from the seat (e.g. "bed")
+      const sit = mode !== "stand", bed = mode === "bed";
       const lift = pose.legLift || 0; // 1 = legs flung straight up into the air
-      leg.thigh.rotation.set(sit ? -Math.PI / 2 + 0.05 - lift * 1.1 - (pose.thighJit?.[side] || 0) : 0, 0, sit ? side * (0.04 + lift * 0.5) : 0); // lifted legs splay into a V
-      leg.knee.rotation.x = sit ? (Math.PI / 2 - 0.12) * (1 - lift * 0.85) + (pose.kick?.[side] || 0) : 0;
+      leg.thigh.rotation.set(sit ? -Math.PI / 2 + (bed ? 0 : 0.05) - lift * 1.1 - (pose.thighJit?.[side] || 0) : 0, 0, sit ? side * ((bed ? 0.03 : 0.04) + lift * 0.5) : 0); // lifted legs splay into a V
+      if (leg.shoe) leg.shoe.visible = !bed; // nobody wears shoes in bed (and they'd poke through the duvet)
+      leg.knee.rotation.x = bed ? 0.08 * (1 - lift) + (pose.kick?.[side] || 0) : sit ? (Math.PI / 2 - 0.12) * (1 - lift * 0.85) + (pose.kick?.[side] || 0) : 0; // in bed: legs out straight under the duvet
     }
     // face
     const er = this.eyeR;

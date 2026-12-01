@@ -21,7 +21,10 @@ export class Director {
     const p = smooth((t - s.start) / Math.max(0.5, s.end - s.start));
     const cam = this.camera, pos = new THREE.Vector3(), look = new THREE.Vector3();
     let fov;
-    if (s.type === "wide" || s.type === "two" || !this.heads[s.target]) {
+    const ins = s.type === "insert" && this.hints.inserts?.[s.target];
+    if (ins) { // cutaway to a prop (e.g. what Brian left on the bed), slow push-in
+      look.fromArray(ins.look); pos.fromArray(ins.position).lerp(look, lerp(0, 0.15, p)); fov = ins.fov || 32;
+    } else if (s.type === "wide" || s.type === "two" || !this.heads[s.target]) {
       const h = this.hints.wide;
       look.fromArray(h.look); pos.fromArray(h.position);
       pos.lerp(look, lerp(0, s.type === "two" ? 0.3 : 0.07, p) + (s.type === "two" ? 0.25 : 0));

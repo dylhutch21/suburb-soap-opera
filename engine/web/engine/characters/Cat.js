@@ -4,7 +4,7 @@
 import * as THREE from "three";
 import { flat } from "./Character.js";
 import { CAT_GESTURES } from "../animation/catGestures.js";
-import { clamp, lerp } from "../util/math.js";
+import { clamp, lerp, rng } from "../util/math.js";
 
 const DEFAULT = { name: "Cat", fur: "#8e9198", stripes: "#5b5e66", belly: "#f2eee6", eyes: "#b9d84a", nose: "#e8899a", collar: "#d63a3a", tag: "#f2c94c", size: 1 };
 const shade = (hex, k) => "#" + new THREE.Color(hex).multiplyScalar(k).getHexString();
@@ -13,12 +13,27 @@ function mesh(geo, mat, parent, pos = [0, 0, 0], rot = [0, 0, 0], scl = [1, 1, 1
   m.castShadow = shadow; m.receiveShadow = true; parent.add(m); return m;
 }
 const TAIL_N = 7, TAIL_LEN = 0.052;
+const UPV = new THREE.Vector3(0, 1, 0);
+/** Fur tufts: small cones sticking out of an ellipsoid (centre c, radii rad) along its normal, skipping the `avoid` test. */
+function spikes(parent, mat, c, rad, n, r, avoid = () => false, len = [0.025, 0.045]) {
+  for (let i = 0, tries = 0; i < n && tries < n * 20; tries++) {
+    const u = r() * 2 - 1, a = r() * Math.PI * 2, d = new THREE.Vector3(Math.sqrt(1 - u * u) * Math.cos(a), u, Math.sqrt(1 - u * u) * Math.sin(a));
+    if (avoid(d)) continue;
+    const h = lerp(len[0], len[1], r()), cone = new THREE.Mesh(new THREE.ConeGeometry(lerp(0.011, 0.018, r()), h, 4), mat);
+    const nrm = new THREE.Vector3(d.x / rad[0], d.y / rad[1], d.z / rad[2]).normalize(); // ellipsoid normal
+    cone.quaternion.setFromUnitVectors(UPV, nrm.clone().lerp(new THREE.Vector3(r() - 0.5, r() - 0.5, r() - 0.5), 0.35).normalize());
+    cone.position.set(c[0] + d.x * rad[0], c[1] + d.y * rad[1], c[2] + d.z * rad[2]).addScaledVector(nrm, h * 0.3);
+    cone.castShadow = true; parent.add(cone); i++;
+  }
+}
 
 export class Cat {
   constructor(specIn = {}) {
     const spec = (this.spec = { ...DEFAULT, ...specIn });
     this.gestures = CAT_GESTURES;
     const S = spec.size, R = 0.115;
+    const sc = (this.scruffy = spec.scruffy || {}); // { eyes: {1: k, -1: k}, droopEar: side, dribble: true, spikes: true }
+    const r = rng(spec.seed || spec.name);
     this.headR = R * S;
     const fur = flat(spec.fur), dark = flat(spec.stripes), belly = flat(spec.belly), furD = flat(shade(spec.fur, 0.9));
     this.root = new THREE.Group(); this.root.name = `cat:${spec.name}`;
@@ -31,6 +46,10 @@ export class Cat {
     this.chestMesh = mesh(new THREE.SphereGeometry(0.095, 10, 8), fur, this.chest, [0, 0.07, 0], [0, 0, 0], [0.98, 1.35, 0.95]);
     mesh(new THREE.SphereGeometry(0.062, 8, 6), belly, this.chest, [0, 0.06, 0.06], [0, 0, 0], [1, 1.45, 0.6]); // white bib
     for (let k = 0; k < 3; k++) mesh(new THREE.BoxGeometry(0.11, 0.012, 0.02), dark, this.chest, [0, 0.1 + k * 0.03, -0.085], [0.3, 0, 0], [1, 1, 1], false); // back stripes
+    if (sc.spikes) { // matted, spiky fur
+      spikes(this.chest, fur, [0, 0.07, 0], [0.093, 0.128, 0.09], 10, r, (d) => d.z > 0.35 || d.y < -0.5);
+      spikes(this.body, fur, [0, 0.05, 0], [0.136, 0.104, 0.15], 11, r, (d) => d.y < -0.15 || d.z > 0.6);
+    }
 
     // --- neck, collar, head
     this.neck = new THREE.Group(); this.neck.position.set(0, 0.17, 0.0); this.chest.add(this.neck);
@@ -50,14 +69,21 @@ export class Cat {
       const p = onHead(s * 0.1, -0.005 - k * 0.02, 0.985); const m = mesh(new THREE.BoxGeometry(0.03, 0.008, 0.004), dark, this.face, p, [0, 0, 0], [1, 1, 1], false); m.lookAt(new THREE.Vector3(...p).multiplyScalar(2)); m.rotateZ(s * 0.2);
     }
 
+    if (sc.spikes) {
+      spikes(this.face, fur, [0, 0, 0], [R * 1.12, R * 0.92, R * 0.98], 14, r, (d) => d.z > 0.3 || d.y < -0.55, [0.022, 0.042]); // crown + back of head
+      for (const s of [1, -1]) spikes(this.face, fur, [s * 0.1, -0.045, 0.01], [0.045, 0.036, 0.04], 3, r, (d) => d.x * s < 0.2, [0.025, 0.04]); // cheek tufts
+    }
+
     // ears
     this.ears = {};
     for (const s of [1, -1]) {
-      const g = new THREE.Group(); g.position.set(s * 0.068, 0.07, -0.01); this.face.add(g);
+      const droop = sc.droopEar === s ? 1 : 0;
+      const g = new THREE.Group(); g.position.set(s * (0.072 + droop * 0.014), 0.07 - droop * 0.04, -0.01); this.face.add(g);
       mesh(new THREE.ConeGeometry(0.046, 0.09, 4), furD, g, [0, 0.04, 0], [0, Math.PI / 4, 0], [1, 1, 0.55]);
       mesh(new THREE.ConeGeometry(0.03, 0.064, 4), flat(spec.nose), g, [0, 0.035, 0.012], [0, Math.PI / 4, 0], [1, 1, 0.3], false);
       this.ears[s] = g;
     }
+    this.earDroop = sc.droopEar ? { side: sc.droopEar, amt: 1.15 } : null;
 
     // eyes: big coloured iris, slit pupil, fur-coloured lids
     const er = (this.eyeR = 0.036), iris = flat(spec.eyes, { smooth: true, emissive: shade(spec.eyes, 0.12) }), black = flat("#101010", { smooth: true });
@@ -65,7 +91,8 @@ export class Cat {
     this.eyes = {};
     for (const s of [1, -1]) {
       const p = onHead(s * 0.05, 0.016);
-      const socket = new THREE.Group(); socket.position.set(p[0], p[1], p[2] - er * 0.62); this.face.add(socket);
+      const k = sc.eyes?.[s] ?? 1; // mismatched eyes
+      const socket = new THREE.Group(); socket.position.set(p[0] + s * (k - 1) * 0.012, p[1] + (k - 1) * 0.01, p[2] - er * 0.62 + (k - 1) * er * 0.25); socket.scale.setScalar(k); this.face.add(socket);
       const ball = new THREE.Group(); socket.add(ball);
       mesh(new THREE.SphereGeometry(er, 14, 10), iris, ball, [0, 0, 0], [0, 0, 0], [1, 1, 1], false);
       const pupil = mesh(new THREE.SphereGeometry(er * 0.78, 12, 10), black, ball, [0, 0, er * 0.7], [0, 0, 0], [0.3, 1, 0.45], false);
@@ -87,6 +114,13 @@ export class Cat {
     this.fangs = [1, -1].map((s) => mesh(new THREE.ConeGeometry(0.005, 0.014, 4), flat("#fbf7ee"), this.mouthOpen, [s * 0.012, 0.012, 0.014], [Math.PI, 0, 0], [1, 1, 1], false));
     const wm = flat("#f4f1ea");
     for (const s of [1, -1]) for (let k = 0; k < 3; k++) mesh(new THREE.BoxGeometry(0.1, 0.0035, 0.0035), wm, this.face, [s * 0.085, -0.04 - k * 0.011, R * 0.83], [0, -s * 0.25, s * (0.12 - k * 0.12)], [1, 1, 1], false);
+    if (sc.dribble) { // a string of drool from the corner of the mouth
+      const drool = new THREE.MeshLambertMaterial({ color: "#d9f1ff", emissive: "#4a6a80", transparent: true, opacity: 0.85 });
+      this.dribble = new THREE.Group(); this.dribble.position.set(-0.021, -0.062, R * 0.93); this.face.add(this.dribble);
+      const strand = new THREE.Mesh(new THREE.CylinderGeometry(0.0035, 0.0055, 1, 6), drool); strand.position.y = -0.5; strand.castShadow = false;
+      this.dribbleStrand = new THREE.Group(); this.dribbleStrand.add(strand); this.dribble.add(this.dribbleStrand);
+      this.dribbleDrop = new THREE.Mesh(new THREE.SphereGeometry(0.009, 8, 6), drool); this.dribbleDrop.scale.y = 1.35; this.dribble.add(this.dribbleDrop);
+    }
 
     // --- front legs (pivot at the shoulder so a paw can lift to the mouth) + back feet
     this.legs = {};
@@ -107,6 +141,7 @@ export class Cat {
       const m = mesh(new THREE.CylinderGeometry(r0 * 0.9, r0, TAIL_LEN * 1.15, 6), i % 2 ? fur : (i > TAIL_N - 3 ? dark : furD), seg, [0, TAIL_LEN / 2, 0]);
       this.tail.push({ seg, m }); parent = seg;
     }
+    if (sc.spikes) spikes(parent, fur, [0, TAIL_LEN, 0], [0.02, 0.02, 0.02], 6, r, () => false, [0.03, 0.045]); // tufty tail tip
     this.root.traverse((o) => { if (o.isMesh) o.userData.character = spec.name; });
     this.apply({ lean: 0, headX: 0, headY: 0, headZ: 0 }, { lidUpper: 0.3 }, 0);
   }
@@ -139,6 +174,13 @@ export class Cat {
       const twitch = s === 1 && twitchPhase < 0.18 ? Math.sin(twitchPhase / 0.18 * Math.PI) * 0.35 : 0;
       this.ears[s].rotation.set(-flatK * 0.7 + perk * 0.15, 0, s * (-0.22 - flatK * 1.0 + perk * 0.12) - s * twitch);
       this.ears[s].scale.y = 1 + perk * 0.15;
+      if (this.earDroop?.side === s) { this.ears[s].rotation.z += s * -this.earDroop.amt; this.ears[s].rotation.x += 0.35; } // lop-sided: one ear flops down
+    }
+    if (this.dribble) { // drool stretches and sways; shorter when the mouth is open
+      const len = 0.05 + Math.sin(t * 1.7) * 0.012 + Math.max(0, Math.sin(t * 0.45)) * 0.02;
+      this.dribbleStrand.scale.y = len; this.dribbleDrop.position.y = -len;
+      this.dribble.rotation.z = Math.sin(t * 2.3) * 0.12 - (pose.headZ || 0) * 0.8; // hangs roughly downward
+      this.dribble.rotation.x = -(pose.headX || 0) * 0.8;
     }
     // eyes: slit pupils that go round and huge when shocked, thin when hissing
     const slit = face.stare ? 0.92 : clamp(0.32 * (face.pupil || 1) - hiss * 0.15, 0.12, 1);

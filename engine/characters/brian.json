@@ -10,5 +10,14 @@
   "nose": "#e8899a",
   "collar": "#3d6fb0",
   "tag": "#f2c94c",
-  "size": 1.1
+  "size": 1.1,
+  "scruffy": {
+    "eyes": {
+      "1": 1.28,
+      "-1": 0.86
+    },
+    "droopEar": -1,
+    "dribble": true,
+    "spikes": true
+  }
 }

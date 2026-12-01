@@ -5,7 +5,7 @@ import { CAT_GESTURES } from "../../web/engine/animation/catGestures.js";
 
 export const RULES = {
   maxProfanity: 1,        // "fuck"/"fucking" per video
-  wordsPerSecond: 3.0,    // measured: Kokoro delivers ~3.0 words/s (ep001-003)
+  wordsPerSecond: 3.1,    // measured: Kokoro delivers 2.9-3.2 words/s (ep001-ep008, median ~3.1)
   minAvgPause: 0.3,       // tightest the back-and-forth can go before lines tread on each other
   maxWordsPerLine: 16,
   maxAvgPause: 0.6,       // seconds between lines (ep003/004 median ~0.46s); above this it drags
@@ -14,12 +14,14 @@ export const RULES = {
   lengths: [33, 40, 50, 63], // the standard episode lengths (63 = 1:03, for monetised videos)
 };
 export const PROFANITY = /\bf+u+c+k+\w*/gi;
-const SHOTS = ["wide", "two", "mcu", "cu", "xcu", "full"];
+const SHOTS = ["wide", "two", "mcu", "cu", "xcu", "full", "insert"];
 // environments and their seat / spot names (keep in sync with web/engine/environments/*.js)
 const ENVIRONMENTS = {
   livingRoom: ["sofa", "sofaLeft", "armchair", "rug", "coffeeTable"],
   garden: ["bench", "benchLeft", "chair", "sofa", "sofaLeft", "armchair", "patio", "table"],
+  bedroom: ["bedLeft", "bedRight", "sofa", "armchair", "bedside", "bedFoot", "floor"],
 };
+const PROPS = { bedroom: ["poo"] }; // environment.options.props; each can be the target of an "insert" shot
 const ACTIONS = ["glitch"];                                            // human action beats
 const CAT_ACTIONS = Object.keys(CAT_GESTURES).filter((g) => g !== "none"); // what a silent (cat) cast member can do
 
@@ -33,6 +35,7 @@ export function validateEpisode(ep, rules = RULES) {
   const dialogue = (ep.beats || []).filter((b) => b.text);
   if (!dialogue.length) errors.push("script has no dialogue beats");
   const env = ep.environment?.type || "livingRoom";
+  for (const p of ep.environment?.options?.props || []) if (!(PROPS[env] || []).includes(p)) errors.push(`unknown prop "${p}" for ${env} (use: ${(PROPS[env] || []).join(", ") || "none"})`);
   if (!ENVIRONMENTS[env]) errors.push(`unknown environment "${env}" (use: ${Object.keys(ENVIRONMENTS).join(", ")})`);
   else for (const [id, c] of Object.entries(ep.cast || {})) if (c.seat && !ENVIRONMENTS[env].includes(c.seat)) errors.push(`${id}: no seat "${c.seat}" in ${env} (use: ${ENVIRONMENTS[env].join(", ")})`);
 
@@ -60,6 +63,10 @@ export function validateEpisode(ep, rules = RULES) {
       holdSecs += b.action === "glitch" ? (b.freeze ?? 1) + (b.glitch ?? 1.3) + (b.settle ?? 0.45) : b.hold || 1;
     }
     if (b.shot && !SHOTS.includes(b.shot)) errors.push(`${at}: unknown shot "${b.shot}" (use: ${SHOTS.join(", ")})`);
+    if (b.shot === "insert") {
+      const have = ep.environment?.options?.props || [];
+      if (!b.shotTarget || !have.includes(b.shotTarget)) errors.push(`${at}: an "insert" shot needs "shotTarget" naming a prop in environment.options.props (have: ${have.join(", ") || "none"})`);
+    }
     if (b.text) {
       const n = words(b.text);
       totalWords += n;
