@@ -1,0 +1,138 @@
+{
+  "id": "ep006-christmas-tree",
+  "title": "The Christmas Tree",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 33
+  },
+  "environment": {
+    "type": "livingRoom",
+    "options": {}
+  },
+  "cast": {
+    "martin": {
+      "character": "martin",
+      "seat": "armchair",
+      "emotion": "neutral"
+    },
+    "sandra": {
+      "character": "sandra",
+      "seat": "sofa",
+      "emotion": "neutral"
+    }
+  },
+  "captions": {
+    "maxWords": 3,
+    "maxChars": 14,
+    "censor": true
+  },
+  "beats": [
+    {
+      "speaker": "sandra",
+      "text": "Martin. When are we putting the tree up?",
+      "emotion": "suspicious",
+      "gesture": "lean_in",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "text": "Christmas Eve. Like the Victorians.",
+      "emotion": "smug",
+      "gesture": "explain",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "text": "You're not a Victorian, Martin.",
+      "emotion": "deadpan",
+      "gesture": "cross_arms",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3,
+      "gestureHold": 1.4
+    },
+    {
+      "speaker": "martin",
+      "text": "Spiritually, I am.",
+      "emotion": "smug",
+      "gesture": "shrug",
+      "listenerEmotion": "suspicious",
+      "pauseAfter": 0.3,
+      "listenerDelay": 0.5
+    },
+    {
+      "speaker": "sandra",
+      "text": "Everyone else's went up in November.",
+      "emotion": "suspicious",
+      "gesture": "point",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "text": "Amateurs. Bald by Boxing Day.",
+      "emotion": "smug",
+      "gesture": "head_shake",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "text": "Ours is plastic. Is this because it's in the loft?",
+      "emotion": "deadpan",
+      "gesture": "lean_in",
+      "listenerEmotion": "nervous",
+      "pauseAfter": 0.3,
+      "shot": "mcu"
+    },
+    {
+      "speaker": "martin",
+      "text": "That has nothing to do with it.",
+      "emotion": "nervous",
+      "gesture": "hands_up",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "text": "You'd have to go up the ladder.",
+      "emotion": "smug",
+      "gesture": "explain",
+      "listenerEmotion": "nervous",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "text": "The ladder knows what it did.",
+      "emotion": "angry",
+      "gesture": "point",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3,
+      "listenerDelay": 0.6
+    },
+    {
+      "speaker": "sandra",
+      "text": "You fell off it once. In twenty nineteen.",
+      "emotion": "deadpan",
+      "gesture": "cross_arms",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 0.3,
+      "listenerDelay": 0.9,
+      "reaction": true
+    },
+    {
+      "speaker": "martin",
+      "text": "The Victorians didn't have ladders.",
+      "emotion": "smug",
+      "gesture": "explain",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 1.2,
+      "listenerDelay": 0.6,
+      "listenerLook": "camera",
+      "reaction": true
+    }
+  ]
+}

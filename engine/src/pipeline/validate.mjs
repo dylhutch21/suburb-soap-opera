@@ -8,7 +8,7 @@ export const RULES = {
   minAvgPause: 0.3,       // tightest the back-and-forth can go before lines tread on each other
   maxWordsPerLine: 16,
   maxAvgPause: 0.6,       // seconds between lines (ep003/004 median ~0.46s); above this it drags
-  leadAndTail: 2.55,      // lead-in + typical end hold
+  leadAndTail: 2.25,      // lead-in (one frame: videos open on the first line, no static freeze) + typical end hold
   minDuration: 33,        // seconds; shorter videos aren't made any more
   lengths: [33, 40, 50, 63], // the standard episode lengths (63 = 1:03, for monetised videos)
 };

@@ -8,7 +8,7 @@ import { writeWav } from "../audio/wav.mjs";
 import { planShots } from "./director.mjs";
 import { buildCaptions, toSRT } from "./captions.mjs";
 
-const LEAD_IN = 0.35, MIN_PAUSE = 0.12, MIN_TAIL = 0.7;
+const LEAD_IN = 0.04, MIN_PAUSE = 0.12, MIN_TAIL = 0.7;
 export const MAX_STRETCHED_PAUSE = 0.6; // fitting never slows the back-and-forth beyond this
 
 export function loadEpisode(file) {
