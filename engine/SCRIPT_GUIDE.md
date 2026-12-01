@@ -59,6 +59,18 @@ Calibration: The Last Biscuit is about 2/2, Kevin's Revenge about 5/5 and The Vi
 | Visual contradiction | The animation contradicts the dialogue. | Martin insists Brian respects him while Brian snubs him. (Only use actions the engine can perform; new ones need building first.) |
 | Misdirection | The viewer thinks the conversation is about something else entirely. | What sounds like an affair turns out to be Martin shopping at Lidl. |
 
+**[checked] Tags.** Every episode records its brief in a `tags` block, which the build requires:
+
+```json
+"tags": { "absurdity": 5, "darkness": 4, "mechanism": "role reversal", "dynamic": "Martin vs Brian" }
+```
+
+- `absurdity`, `darkness`: whole numbers 1–10 from Dylan's brief.
+- `mechanism`: the main comedy mechanism, written in lower case as in the table above (`escalation`, `horrifying revelation`, `anti-climax`, `literal interpretation`, `dramatic irony`, `role reversal`, `false competence`, `casual insanity`, `visual contradiction`, `misdirection`).
+- `dynamic`: the relationship the episode is about: `Martin vs Sandra`, `Martin vs Brian`, `Martin vs Kevin`, `David exposes the family` or `Sandra and Janet`.
+
+Everything else is worked out from the script: cast combination (e.g. "Martin + Sandra + Brian"), who speaks, set, night or day, length, word count, f-word, mild swears, glitch, props, and whether the video and caption exist. `node src/cli/catalogue.mjs` writes it all to `output/catalogue.csv` (opens in Excel or Google Sheets) and `output/catalogue.json`; every full render refreshes them.
+
 ### Characters
 
 - **Martin, the delusional protagonist.** Believes he's the last competent man in Britain: rational, principled and unfairly persecuted. He cannot admit he's wrong. He would rather spend £400 proving a point than admit he wasted £4. He always has the ridiculous justification.

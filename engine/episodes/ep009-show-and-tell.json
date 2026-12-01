@@ -1,6 +1,12 @@
 {
   "id": "ep009-show-and-tell",
   "title": "Show and Tell",
+  "tags": {
+    "absurdity": 5,
+    "darkness": 4,
+    "mechanism": "horrifying revelation",
+    "dynamic": "David exposes the family"
+  },
   "format": {
     "width": 1080,
     "height": 1920,

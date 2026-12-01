@@ -2,6 +2,7 @@
 import { EXPRESSIONS } from "../../web/engine/animation/expressions.js";
 import { GESTURES } from "../../web/engine/animation/gestures.js";
 import { CAT_GESTURES } from "../../web/engine/animation/catGestures.js";
+import { tagErrors } from "./tags.mjs";
 
 export const RULES = {
   maxProfanity: 1,        // "fuck"/"fucking" per video
@@ -35,6 +36,7 @@ export function validateEpisode(ep, rules = RULES) {
   const isCat = (id) => !!ep.cast?.[id]?.spec?.silent;
   const dialogue = (ep.beats || []).filter((b) => b.text);
   if (!dialogue.length) errors.push("script has no dialogue beats");
+  for (const e of tagErrors(ep)) errors.push(e); // every episode is categorised (src/pipeline/tags.mjs)
   const env = ep.environment?.type || "livingRoom";
   for (const p of ep.environment?.options?.props || []) if (!(PROPS[env] || []).includes(p)) errors.push(`unknown prop "${p}" for ${env} (use: ${(PROPS[env] || []).join(", ") || "none"})`);
   if (!ENVIRONMENTS[env]) errors.push(`unknown environment "${env}" (use: ${Object.keys(ENVIRONMENTS).join(", ")})`);

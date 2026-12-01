@@ -1,6 +1,12 @@
 {
   "id": "ep007-the-cat",
   "title": "The Cat",
+  "tags": {
+    "absurdity": 3,
+    "darkness": 3,
+    "mechanism": "escalation",
+    "dynamic": "Martin vs Brian"
+  },
   "format": {
     "width": 1080,
     "height": 1920,

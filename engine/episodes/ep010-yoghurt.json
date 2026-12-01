@@ -1,6 +1,12 @@
 {
   "id": "ep010-yoghurt",
   "title": "The Yoghurt",
+  "tags": {
+    "absurdity": 4,
+    "darkness": 2,
+    "mechanism": "false competence",
+    "dynamic": "Martin vs Sandra"
+  },
   "format": {
     "width": 1080,
     "height": 1920,

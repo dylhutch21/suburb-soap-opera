@@ -1,6 +1,12 @@
 {
   "id": "ep002-diet",
   "title": "The Diet",
+  "tags": {
+    "absurdity": 3,
+    "darkness": 1,
+    "mechanism": "false competence",
+    "dynamic": "Martin vs Sandra"
+  },
   "format": {
     "width": 1080,
     "height": 1920,

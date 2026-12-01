@@ -1,6 +1,7 @@
 {
   "id": "ep003-thermostat",
   "title": "The Thermostat",
+  "tags": { "absurdity": 3, "darkness": 2, "mechanism": "escalation", "dynamic": "Martin vs Sandra" },
   "format": { "width": 1080, "height": 1920, "fps": 30, "duration": 30, "maxTail": 2.2 },
   "environment": { "type": "livingRoom", "options": {} },
   "cast": {

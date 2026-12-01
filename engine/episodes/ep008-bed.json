@@ -1,6 +1,12 @@
 {
   "id": "ep008-bed",
   "title": "Martin's Side",
+  "tags": {
+    "absurdity": 3,
+    "darkness": 3,
+    "mechanism": "escalation",
+    "dynamic": "Martin vs Brian"
+  },
   "format": {
     "width": 1080,
     "height": 1920,

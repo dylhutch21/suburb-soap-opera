@@ -1,6 +1,12 @@
 {
   "id": "ep001-biscuit",
   "title": "The Last Biscuit",
+  "tags": {
+    "absurdity": 2,
+    "darkness": 2,
+    "mechanism": "escalation",
+    "dynamic": "Martin vs Sandra"
+  },
   "format": {
     "width": 1080,
     "height": 1920,

@@ -1,6 +1,12 @@
 {
   "id": "ep015-family-project",
   "title": "The Family Project",
+  "tags": {
+    "absurdity": 6,
+    "darkness": 4,
+    "mechanism": "horrifying revelation",
+    "dynamic": "David exposes the family"
+  },
   "format": {
     "width": 1080,
     "height": 1920,

@@ -1,6 +1,12 @@
 {
   "id": "ep012-the-vigil",
   "title": "The Vigil",
+  "tags": {
+    "absurdity": 6,
+    "darkness": 6,
+    "mechanism": "escalation",
+    "dynamic": "Martin vs Kevin"
+  },
   "format": {
     "width": 1080,
     "height": 1920,
