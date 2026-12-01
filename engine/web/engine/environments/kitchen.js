@@ -70,7 +70,7 @@ function yoghurt(parent, pos, r) { // pot from 2019: peeled foil lid, mouldy fur
 
 export function build(scene, opts = {}) {
   const o = { ...DEFAULTS, ...opts }, r = rng(o.seed), room = new THREE.Group(); room.name = "env:kitchen"; scene.add(room);
-  const W = 6, D1 = 4.8, H = 3.0;
+  const W = 6, D1 = 4.8, H = 3.8; // tall enough that the wide shot never sees over the wall
 
   // chequerboard tiled floor + walls
   const tile = 0.4;
@@ -219,5 +219,5 @@ export function build(scene, opts = {}) {
     floor: { position: new THREE.Vector3(1.25, 0.01, 0.35), rotationY: -0.4 },               // cat spot: on the floor by Martin
   };
   Object.assign(seats, { sofa: left, armchair: right, sofaLeft: side }); // living-room names still work
-  return { root: room, seats, props, cameraHints: { wide: { position: [-0.12, 1.7, 3.75], look: [-0.12, 0.78, -0.75], fov: 47 }, inserts } };
+  return { root: room, seats, props, cameraHints: { wide: { position: [-0.2, 1.5, 4.45], look: [-0.2, 0.86, -0.7], fov: 49 }, inserts } };
 }

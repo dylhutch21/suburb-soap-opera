@@ -1,0 +1,159 @@
+{
+  "id": "ep015-family-project",
+  "title": "The Family Project",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 33
+  },
+  "environment": {
+    "type": "kitchen"
+  },
+  "cast": {
+    "martin": {
+      "character": "martin",
+      "seat": "chairRight",
+      "emotion": "neutral"
+    },
+    "sandra": {
+      "character": "sandra",
+      "seat": "chairLeft",
+      "emotion": "suspicious"
+    },
+    "david": {
+      "character": "david",
+      "seat": "chairSide",
+      "emotion": "happy"
+    }
+  },
+  "captions": {
+    "maxWords": 3,
+    "maxChars": 14,
+    "censor": true
+  },
+  "beats": [
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "Martin, why has David's teacher sent you a sympathy card?",
+      "emotion": "suspicious",
+      "gesture": "point",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "Sympathy for what?",
+      "emotion": "shocked",
+      "gesture": "hands_up",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "david",
+      "listener": "martin",
+      "text": "My family project.",
+      "emotion": "happy",
+      "gesture": "nod",
+      "listenerEmotion": "nervous",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "It says, my dad sleeps in the shed when Mummy is cross.",
+      "emotion": "deadpan",
+      "gesture": "explain",
+      "listenerEmotion": "awkward",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "That's my workshop.",
+      "emotion": "awkward",
+      "gesture": "shrug",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "david",
+      "listener": "martin",
+      "text": "It's got a duvet.",
+      "emotion": "innocent",
+      "gesture": "shrug",
+      "listenerEmotion": "angry",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "My dad's best friend is the man at Lidl.",
+      "emotion": "deadpan",
+      "gesture": "lean_in",
+      "listenerEmotion": "nervous",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "Gary is a very good listener.",
+      "emotion": "nervous",
+      "gesture": "cross_arms",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "david",
+      "listener": "sandra",
+      "text": "I did a graph of Dad's crying.",
+      "emotion": "happy",
+      "gesture": "explain",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 0.3,
+      "cast": {
+        "martin": {
+          "emotion": "shocked",
+          "delay": 0.9
+        }
+      }
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "She's put it up in the school hall, Martin.",
+      "emotion": "deadpan",
+      "gesture": "point",
+      "listenerEmotion": "sad",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "david",
+      "text": "David. What's the highest bar?",
+      "emotion": "sad",
+      "gesture": "lean_in",
+      "listenerEmotion": "happy",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "david",
+      "listener": "martin",
+      "text": "When Kevin got a hot tub.",
+      "emotion": "happy",
+      "gesture": "nod",
+      "listenerEmotion": "sad",
+      "pauseAfter": 1.4,
+      "listenerDelay": "end",
+      "reaction": true,
+      "cast": {
+        "sandra": {
+          "emotion": "smug",
+          "delay": 0.8
+        }
+      }
+    }
+  ]
+}
