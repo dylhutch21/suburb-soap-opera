@@ -3,11 +3,92 @@
 Rules for every episode script in `episodes/`, whether a person or an automated writer produces it.
 Rules marked **[checked]** are enforced by `src/pipeline/validate.mjs`: a script that breaks one will not render.
 
+## Creative direction
+
+This sits above every technical rule below. If a script follows all the rules but isn't funny, it isn't done.
+
+### Philosophy
+
+- Suburb Soap Opera is a dark, absurdist animated sitcom set in an otherwise unremarkable British suburb.
+- The comedy comes from ordinary domestic life colliding with extraordinary human irrationality.
+- The world should feel familiar at first: mediocre furniture, petty neighbour disputes, unhappy marriages, school runs, supermarket shopping, trivial household rows. Underneath, the universe is increasingly deranged.
+- Characters treat ridiculous situations with complete sincerity and never acknowledge they're in a comedy. **The more extraordinary the situation, the more mundane the response.**
+- The humour is distinctly British: understated, petty, sarcastic, uncomfortable, occasionally cruel and frequently absurd. The joke is in the logic, not in shouting.
+- The goal isn't pleasant, mildly amusing content. It's moments that make viewers laugh unexpectedly, question what they just watched and send it to someone. The audience should never get comfortable predicting what happens next.
+- Relatability earns attention. Absurdity earns shares. Character attachment earns followers.
+- Callbacks to earlier episodes are welcome, but every episode must work on its own.
+
+### The brief: absurdity, darkness and mechanism
+
+Before writing, every episode gets two ratings from Dylan, like the length. Ask for them if the brief doesn't give them; don't choose them yourself.
+
+**Absurdity (1–10)**
+
+| Level | Feel | Example |
+|---|---|---|
+| 1–2 | Observational | Martin complains about the price of a Freddo. |
+| 3–4 | Exaggerated | Martin keeps a spreadsheet of Sandra's biscuit consumption. |
+| 5–6 | Ridiculous | Martin holds a disciplinary hearing for Brian. |
+| 7–8 | Surreal | Martin declares war on Kevin's household. |
+| 9–10 | Completely deranged | Martin is found living under Kevin's patio. Nobody seems particularly surprised. |
+
+**Darkness (1–10)**
+
+| Level | Feel | What it allows |
+|---|---|---|
+| 1–2 | Harmless | Ordinary domestic disagreements. |
+| 3–4 | Uncomfortable | Brutal honesty, humiliation, passive aggression. |
+| 5–6 | Morally questionable | Deception, betrayal, revenge, malicious pettiness. |
+| 7–8 | Dark comedy | Macabre implications, disturbing revelations, non-graphic fictional violence. |
+| 9–10 | Extreme black comedy | Existential horror, catastrophic consequences, deeply unsettling absurdity. |
+
+Calibration: The Last Biscuit is about 2/2, Kevin's Revenge about 5/5 and The Vigil about 6/6.
+
+**Comedy mechanism.** Pick one main mechanism per episode (others can appear along the way) and name it at the top of the script shown to Dylan. Vary it from episode to episode so the audience can't learn the rhythm.
+
+| Mechanism | How it works | Example |
+|---|---|---|
+| Escalation | A minor problem becomes increasingly ridiculous. | A wheelie bin dispute becomes a diplomatic crisis. |
+| Horrifying revelation | Someone casually reveals something deeply concerning. | Sandra finds out why Martin hasn't paid council tax since 2009. |
+| Anti-climax | An elaborate setup leads to a mundane conclusion. | Martin's emergency family meeting is about a missing teaspoon. |
+| Literal interpretation | Someone takes something far too literally. | Martin takes the neighbourhood watch far too seriously. |
+| Dramatic irony | The audience understands something a character doesn't. | Brian is visibly responsible for something Martin blames on Kevin. |
+| Role reversal | The expected dynamic is inverted. | David puts Martin on a performance improvement plan. |
+| False competence | Martin confidently demonstrates his incompetence. | Martin explains why the dishwasher is plumbed into the radiator. |
+| Casual insanity | An extraordinary event gets a mundane response. | Sandra asks if Martin's finished his tea before dealing with the police outside. |
+| Visual contradiction | The animation contradicts the dialogue. | Martin insists Brian respects him while Brian snubs him. (Only use actions the engine can perform; new ones need building first.) |
+| Misdirection | The viewer thinks the conversation is about something else entirely. | What sounds like an affair turns out to be Martin shopping at Lidl. |
+
+### Characters
+
+- **Martin, the delusional protagonist.** Believes he's the last competent man in Britain: rational, principled and unfairly persecuted. He cannot admit he's wrong. He would rather spend £400 proving a point than admit he wasted £4. He always has the ridiculous justification.
+- **Sandra, the desensitised realist.** Years with Martin mean very little surprises her. She cares more about whether his latest disaster will inconvenience her than about the disaster itself. Her reaction is often disproportionate in the opposite direction to Martin's. She's the straight man who calls it out.
+- **David, the accidental antagonist.** The honesty of a child and the observational skills of a prosecuting barrister. He exposes uncomfortable truths without understanding the consequences, and can dismantle Martin's whole argument in one sentence.
+- **Brian, the silent sociopath.** His motives are never explained, and he seems to understand far more than a cat should. He actively undermines Martin, and Sandra finds everything he does adorable.
+- **Kevin, the eternal nemesis.** Martin's opposite and his mirror. Their hatred is mutual, petty and disproportionate, and neither can let the other enjoy even the smallest victory.
+- **Janet, the intelligence network.** Knows everything happening in the neighbourhood. She delivers devastating information as innocent gossip and starts conflicts without ever appearing responsible.
+
+### Structure
+
+1. **Hook (first line, within 2 seconds):** open mid-conflict and create an immediate information gap, so the viewer instinctively wants the answer. **If the opening line could plausibly start an uninteresting conversation in a real household, rewrite it.**
+
+   | Weak | Stronger |
+   |---|---|
+   | Sandra, have you seen my slippers? | Sandra, why is Kevin wearing my slippers? |
+   | David, what have you done? | David, why does your teacher think I'm dead? |
+   | Sandra, we need to talk about Brian. | Sandra, your cat has cost me my job. |
+   | I've had enough of Kevin. | Sandra, I've reported Kevin to the United Nations. |
+   | What are you doing, Martin? | Martin, why is there a priest in the conservatory? |
+
+2. **Payoffs throughout:** don't save all the comedy for the end. A 33s episode needs **at least three distinct payoffs**, with the strongest saved for last. Every exchange must reveal information, land a joke, raise tension, escalate the situation or set up a later payoff; if it does none of these, cut it.
+3. **Punchline (final 2–3 seconds):** a short line, ideally 1–4 words, that reframes everything.
+4. **Button:** end on a reaction (`"reaction": true`) or a look to camera (`"look": "camera"`). Leave about 1.2–1.6s of `pauseAfter` on the last beat so it lands.
+
 ## Format
 
 - Vertical short-form. **[checked]** Minimum **33 seconds**. The length is chosen per video from **33s, 40s, 50s or 63s** (`format.duration`); don't pick one yourself, use what the brief says.
 - Growth plan: 33s and 40s episodes grow the account; 63s (1:03) episodes are for monetisation once it's big (they clear TikTok's 1-minute minimum for Creator Rewards).
-- Two-hander domestic sketch: two speaking cast members in one environment.
+- Domestic sketch in one environment, usually Martin and Sandra, with Brian, David, Kevin or Janet joining when they serve the joke.
 - Recurring cast: **Martin** (`martin`, armchair, voice `bm_george`) and **Sandra** (`sandra`, sofa, voice `bf_emma`).
 - **Brian** (`brian`): their ginger tabby cat. Optional; add him when he's part of the joke. **Martin hates Brian** (and Brian knows it); Sandra adores him and always takes his side. Brian never talks.
 - **[checked]** Environments (`environment.type`):
@@ -16,21 +97,7 @@ Rules marked **[checked]** are enforced by `src/pipeline/validate.mjs`: a script
   - `bedroom`: night time, both sitting up in a double bed under the duvet ("Live Laugh Love" above the headboard). Seats `bedLeft` (Sandra) and `bedRight` (Martin).
   - `kitchen`: daytime, both on chairs at a round kitchen table, with the units, sink, dishwasher, hob and fridge behind. Seats `chairLeft` (Sandra), `chairRight` (Martin), `chairSide` (David). Brian can sit on the `worktop` (Martin hates this) or the `floor`.
   All three accept `sofa` (Sandra) and `armchair` (Martin), so a script can switch sets by changing only the type.
-- **[checked]** Props (`environment.options.props`): `poo` (bedroom; on Martin's side of the bed, with stink lines); `dishwasher` (kitchen; door open, bottom rack out, plates in Martin's system plus a wooden spoon). Show a prop with an insert shot on the line that reveals it: `"shot": "insert", "shotTarget": "poo"` (the line plays over the cutaway).
-
-## Voice and tone
-
-- British observational humour: small domestic stakes taken far too seriously.
-- Dry, deadpan, understated. The joke is in the logic, not in shouting.
-- Characters stay consistent: Martin is the one with the ridiculous justification; Sandra is the straight man who calls it out.
-- Callbacks to earlier episodes (the biscuit, the diet, the thermostat) are welcome but never required to follow the joke.
-
-## Structure
-
-1. **Hook (first line, within 2 seconds):** open mid-conflict. A question or accusation, never small talk.
-2. **Escalation:** each exchange raises the stakes or exposes a worse truth. Alternate speakers.
-3. **Punchline (final 2–3 seconds):** a short line, ideally 1–4 words, that reframes everything.
-4. **Button:** end on a reaction (`"reaction": true`) or a look to camera (`"look": "camera"`). Leave about 1.2–1.6s of `pauseAfter` on the last beat so it lands.
+- **[checked]** Props (`environment.options.props`): `poo` (bedroom; on Martin's side of the bed, with stink lines); `dishwasher` and `yoghurt` (kitchen; the dishwasher has its door open with plates in Martin's system, the yoghurt pot is furry); `chainsaw`, `flask` and `border` (garden; the garden also has `"night": true`). Show a prop with an insert shot on the line that reveals it: `"shot": "insert", "shotTarget": "poo"` (the line plays over the cutaway).
 
 ## Length and pacing
 
