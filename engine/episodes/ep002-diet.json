@@ -1,24 +1,162 @@
 {
   "id": "ep002-diet",
   "title": "The Diet",
-  "format": { "width": 1080, "height": 1920, "fps": 30, "duration": 15 },
-  "environment": { "type": "livingRoom", "options": {} },
-  "cast": {
-    "martin": { "character": "martin", "seat": "armchair", "emotion": "smug" },
-    "sandra": { "character": "sandra", "seat": "sofa",     "emotion": "neutral" }
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 33
   },
-  "captions": { "maxWords": 3, "maxChars": 14 },
+  "environment": {
+    "type": "livingRoom",
+    "options": {}
+  },
+  "cast": {
+    "martin": {
+      "character": "martin",
+      "seat": "armchair",
+      "emotion": "smug"
+    },
+    "sandra": {
+      "character": "sandra",
+      "seat": "sofa",
+      "emotion": "neutral"
+    }
+  },
+  "captions": {
+    "maxWords": 3,
+    "maxChars": 14,
+    "censor": true
+  },
   "beats": [
-    { "speaker": "martin", "text": "Right. I've officially started a diet.",
-      "emotion": "smug", "gesture": "explain", "listenerEmotion": "suspicious", "pauseAfter": 0.35 },
-    { "speaker": "sandra", "text": "Since when?",
-      "emotion": "suspicious", "gesture": "cross_arms", "gestureHold": 1.6, "listenerEmotion": "smug", "pauseAfter": 0.3 },
-    { "speaker": "martin", "text": "About four minutes ago.",
-      "emotion": "happy", "gesture": "nod", "listenerEmotion": "deadpan", "listenerDelay": 0.5, "reaction": true, "pauseAfter": 0.7 },
-    { "speaker": "sandra", "text": "You've got crumbs all down your jumper.",
-      "emotion": "deadpan", "gesture": "point", "listenerEmotion": "shocked", "listenerDelay": 0.8, "reaction": true, "pauseAfter": 0.6 },
-    { "speaker": "martin", "text": "Those are diet crumbs.",
-      "emotion": "nervous", "gesture": "hands_up", "listenerEmotion": "deadpan", "listenerGesture": "facepalm",
-      "listenerDelay": 0.7, "listenerGestureHold": 2.2, "reaction": true, "pauseAfter": 1.2 }
+    {
+      "speaker": "martin",
+      "text": "Right. I've officially started a diet.",
+      "emotion": "smug",
+      "gesture": "explain",
+      "listenerEmotion": "suspicious",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "text": "Since when?",
+      "emotion": "suspicious",
+      "gesture": "cross_arms",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3,
+      "gestureHold": 1.6
+    },
+    {
+      "speaker": "martin",
+      "text": "About four minutes ago.",
+      "emotion": "happy",
+      "gesture": "nod",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3,
+      "listenerDelay": 0.5
+    },
+    {
+      "speaker": "sandra",
+      "text": "What made you decide?",
+      "emotion": "suspicious",
+      "gesture": "lean_in",
+      "listenerEmotion": "sad",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "text": "The bathroom scales said something hurtful.",
+      "emotion": "sad",
+      "gesture": "none",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "text": "Scales don't talk, Martin.",
+      "emotion": "deadpan",
+      "gesture": "head_shake",
+      "listenerEmotion": "angry",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "text": "These ones do. You bought them.",
+      "emotion": "angry",
+      "gesture": "point",
+      "listenerEmotion": "awkward",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "text": "So what's the plan?",
+      "emotion": "awkward",
+      "gesture": "shrug",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "text": "No carbs. No sugar. Lots of water.",
+      "emotion": "smug",
+      "gesture": "explain",
+      "listenerEmotion": "suspicious",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "text": "And what did you have for breakfast?",
+      "emotion": "suspicious",
+      "gesture": "lean_in",
+      "listenerEmotion": "innocent",
+      "pauseAfter": 0.3,
+      "shot": "mcu"
+    },
+    {
+      "speaker": "martin",
+      "text": "A light salad.",
+      "emotion": "innocent",
+      "gesture": "shrug",
+      "listenerEmotion": "suspicious",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "text": "With what?",
+      "emotion": "suspicious",
+      "gesture": "cross_arms",
+      "listenerEmotion": "nervous",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "text": "A small Victoria sponge. It was mostly air.",
+      "emotion": "nervous",
+      "gesture": "explain",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "text": "You've got crumbs all down your jumper.",
+      "emotion": "deadpan",
+      "gesture": "point",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 0.3,
+      "listenerDelay": 0.8,
+      "reaction": true
+    },
+    {
+      "speaker": "martin",
+      "text": "Those are diet crumbs.",
+      "emotion": "nervous",
+      "gesture": "hands_up",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 1.2,
+      "listenerGesture": "facepalm",
+      "listenerDelay": 0.7,
+      "listenerGestureHold": 2.2,
+      "reaction": true
+    }
   ]
 }

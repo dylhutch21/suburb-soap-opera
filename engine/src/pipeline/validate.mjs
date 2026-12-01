@@ -9,6 +9,8 @@ export const RULES = {
   maxWordsPerLine: 16,
   maxAvgPause: 0.6,       // seconds between lines (ep003/004 median ~0.46s); above this it drags
   leadAndTail: 2.55,      // lead-in + typical end hold
+  minDuration: 33,        // seconds; shorter videos aren't made any more
+  lengths: [33, 40, 50, 63], // the standard episode lengths (63 = 1:03, for monetised videos)
 };
 export const PROFANITY = /\bf+u+c+k+\w*/gi;
 const SHOTS = ["wide", "two", "mcu", "cu", "xcu", "full"];
@@ -45,6 +47,7 @@ export function validateEpisode(ep, rules = RULES) {
       totalWords += n;
       if (n > rules.maxWordsPerLine) errors.push(`${at}: ${n} words, max ${rules.maxWordsPerLine} per line`);
       swears += (b.text.match(PROFANITY) || []).length;
+      if (b.say && b.say.split(/\s+/).filter(Boolean).length !== b.text.split(/\s+/).filter(Boolean).length) errors.push(`${at}: "say" must have the same number of words as "text" (it's only a respelling)`);
       if (!b.emotion) warnings.push(`${at}: no emotion set`);
     }
   });
@@ -54,7 +57,9 @@ export function validateEpisode(ep, rules = RULES) {
   });
 
   if (swears > rules.maxProfanity) errors.push(`${swears} uses of "fuck"/"fucking"; max ${rules.maxProfanity} per video`);
-  const duration = ep.format?.duration ?? 15;
+  const duration = ep.format?.duration ?? rules.minDuration;
+  if (duration < rules.minDuration) errors.push(`duration ${duration}s is under the ${rules.minDuration}s minimum (use ${rules.lengths.join(", ")}s)`);
+  else if (!rules.lengths.includes(duration)) warnings.push(`duration ${duration}s isn't a standard length (${rules.lengths.join(", ")}s)`);
   const estSpeech = totalWords / rules.wordsPerSecond;
   // deliberate holds (pauseFixed, e.g. a held reaction or a split around an action) aren't "slowness"
   const beats = ep.beats.slice(0, -1);

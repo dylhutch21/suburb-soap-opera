@@ -5,7 +5,8 @@ Rules marked **[checked]** are enforced by `src/pipeline/validate.mjs`: a script
 
 ## Format
 
-- Vertical short-form, 15 / 30 / 60 seconds (`format.duration`).
+- Vertical short-form. **[checked]** Minimum **33 seconds**. The length is chosen per video from **33s, 40s, 50s or 63s** (`format.duration`); don't pick one yourself, use what the brief says.
+- Growth plan: 33s and 40s episodes grow the account; 63s (1:03) episodes are for monetisation once it's big (they clear TikTok's 1-minute minimum for Creator Rewards).
 - Two-hander domestic sketch: two cast members, one reusable environment (currently `livingRoom`).
 - Recurring cast: **Martin** (`martin`, armchair, voice `bm_george`) and **Sandra** (`sandra`, sofa, voice `bf_emma`).
 
@@ -27,9 +28,15 @@ Rules marked **[checked]** are enforced by `src/pipeline/validate.mjs`: a script
 
 - **[checked]** Quick pacing: gaps between lines average **~0.5s** (never above 0.6s). Fill the duration with dialogue, not silence: the build fails if a script is too short for its length, and tells you how many words to add. Deliberate holds (`pauseFixed`, actions) are excluded.
 - **[checked]** Total speech must still fit: Kokoro speaks ~3 words per second.
-  Word budgets at quick pacing: 15s ≈ 30–34, 30s ≈ 65–72, 35s ≈ 75–82, 40s ≈ 88–95, 60s ≈ 135–145 (fewer if the script has held reactions or actions).
+  Word budgets at quick pacing (fewer if the script has held reactions or actions):
+
+  | Length | Words | Lines |
+  |---|---|---|
+  | 33s | 70–78 | 12–14 |
+  | 40s | 86–95 | 15–17 |
+  | 50s | 108–120 | 18–21 |
+  | 63s (1:03) | 140–155 | 23–27 |
 - **[checked]** No single line over 16 words (it becomes a monologue and breaks the cutting rhythm).
-- Aim for 5 lines per 15s, 10–12 per 30s, 20–24 per 60s.
 - Short lines are funnier. Cut every word that doesn't serve the joke.
 
 ## Language
@@ -49,13 +56,14 @@ Every dialogue beat sets:
 - `listenerEmotion` (+ `listenerDelay` so the reaction lands after the line's key word, or `"end"` to react exactly as the line finishes), optionally `listenerGesture`.
 - Silent reaction holds: a held stare is often the funniest frame. Use `"reaction": true` with `"pauseAfter": 2.5, "pauseFixed": true` for an exact-length hold (fixed pauses are never stretched or squeezed to fit the duration). `shocked` holds don't blink.
 - **[checked]** Action beats (no `text`): `{ "speaker": "sandra", "action": "glitch", "freeze": 1.0, "glitch": 1.4, "settle": 0.45 }` makes the character deliberately "malfunction": a dead freeze (mouth stuck mid-word), then frame-rate limb vibration with the head snapped sideways and legs flung up, then a settle back to normal. Split the line around it (`pauseAfter: 0, pauseFixed: true` on the line before and on the action) so the dialogue resumes straight after. Use `"shot": "full", "shotDelay": 1.0` to cut wide as the malfunction starts so the legs are visible. **Opt-in only:** never write a malfunction into a script unless the brief for that video explicitly asks for one. Even then, use it once per video at most. Action time counts against the length budget.
+- **[checked]** `say` (optional): a phonetic respelling when the voice gets a word wrong, e.g. `"text": "That's where crumbs live.", "say": "That's where crumbs liv."` (verb "live", not "live music"). Captions still show `text`; word counts must match.
 - **[checked]** `shot` (optional override): `wide, two, mcu, cu, xcu, full`. Normally leave it to the automatic director; use `mcu` for variety mid-sketch and `xcu` for the punchline.
 - Don't repeat the same gesture on consecutive lines from the same character.
 
-## Example (15s)
+## Example line
 
 ```json
 { "speaker": "martin", "text": "Sandra. Where's my last biscuit?", "emotion": "suspicious", "gesture": "lean_in", "listenerEmotion": "innocent" }
 ```
 
-See `episodes/ep001-biscuit.json` (15s), `ep002-diet.json` (15s) and `ep003-thermostat.json` (30s) for complete scripts.
+See `episodes/ep001-biscuit.json` (33s), `ep002-diet.json` (33s) and `ep004-bins.json` (40s) for complete scripts.

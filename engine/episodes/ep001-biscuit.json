@@ -1,24 +1,147 @@
 {
   "id": "ep001-biscuit",
   "title": "The Last Biscuit",
-  "format": { "width": 1080, "height": 1920, "fps": 30, "duration": 15 },
-  "environment": { "type": "livingRoom", "options": {} },
-  "cast": {
-    "martin":   { "character": "martin",   "seat": "armchair", "emotion": "neutral" },
-    "sandra": { "character": "sandra", "seat": "sofa",     "emotion": "neutral" }
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 33
   },
-  "captions": { "maxWords": 3, "maxChars": 14 },
+  "environment": {
+    "type": "livingRoom",
+    "options": {}
+  },
+  "cast": {
+    "martin": {
+      "character": "martin",
+      "seat": "armchair",
+      "emotion": "neutral"
+    },
+    "sandra": {
+      "character": "sandra",
+      "seat": "sofa",
+      "emotion": "neutral"
+    }
+  },
+  "captions": {
+    "maxWords": 3,
+    "maxChars": 14,
+    "censor": true
+  },
   "beats": [
-    { "speaker": "martin", "text": "Sandra. Where's my last biscuit?",
-      "emotion": "suspicious", "gesture": "lean_in", "listenerEmotion": "innocent", "pauseAfter": 0.35 },
-    { "speaker": "sandra", "text": "What biscuit?",
-      "emotion": "innocent", "gesture": "shrug", "listenerEmotion": "suspicious", "pauseAfter": 0.4 },
-    { "speaker": "martin", "text": "You've got chocolate all over your face.",
-      "emotion": "deadpan", "gesture": "point", "listenerEmotion": "shocked", "listenerDelay": 0.9, "reaction": true, "pauseAfter": 0.9 },
-    { "speaker": "sandra", "text": "That's my own chocolate. I brought it from home.",
-      "emotion": "nervous", "gesture": "wipe_mouth", "gestureHold": 1.4, "listenerEmotion": "deadpan", "pauseAfter": 0.55 },
-    { "speaker": "martin", "text": "Sandra. You live here.",
-      "emotion": "deadpan", "gesture": "cross_arms", "listenerEmotion": "awkward", "listenerDelay": 0.6,
-      "listenerLook": "camera", "reaction": true, "pauseAfter": 1.2 }
+    {
+      "speaker": "martin",
+      "text": "Sandra. Where's my last biscuit?",
+      "emotion": "suspicious",
+      "gesture": "lean_in",
+      "listenerEmotion": "innocent",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "text": "What biscuit?",
+      "emotion": "innocent",
+      "gesture": "shrug",
+      "listenerEmotion": "suspicious",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "text": "The chocolate digestive. I've been saving it since Tuesday.",
+      "emotion": "angry",
+      "gesture": "explain",
+      "listenerEmotion": "innocent",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "text": "Biscuits go off, Martin. It probably expired.",
+      "emotion": "innocent",
+      "gesture": "explain",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "text": "It's not milk, Sandra.",
+      "emotion": "deadpan",
+      "gesture": "head_shake",
+      "listenerEmotion": "nervous",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "text": "Then maybe the cat had it.",
+      "emotion": "nervous",
+      "gesture": "shrug",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "text": "We haven't got a cat.",
+      "emotion": "deadpan",
+      "gesture": "cross_arms",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3,
+      "gestureHold": 1.4
+    },
+    {
+      "speaker": "sandra",
+      "text": "Not with that attitude.",
+      "emotion": "smug",
+      "gesture": "nod",
+      "listenerEmotion": "suspicious",
+      "pauseAfter": 0.3,
+      "listenerDelay": 0.6
+    },
+    {
+      "speaker": "martin",
+      "text": "There's a trail of crumbs to your side of the sofa.",
+      "emotion": "suspicious",
+      "gesture": "lean_in",
+      "listenerEmotion": "nervous",
+      "pauseAfter": 0.3,
+      "shot": "mcu"
+    },
+    {
+      "speaker": "sandra",
+      "text": "That's where crumbs live.",
+      "say": "That's where crumbs liv.",
+      "emotion": "awkward",
+      "gesture": "none",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "text": "You've got chocolate all over your face.",
+      "emotion": "deadpan",
+      "gesture": "point",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 0.3,
+      "listenerDelay": 0.9,
+      "reaction": true
+    },
+    {
+      "speaker": "sandra",
+      "text": "That's my own chocolate. I brought it from home.",
+      "emotion": "nervous",
+      "gesture": "wipe_mouth",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3,
+      "gestureHold": 1.4
+    },
+    {
+      "speaker": "martin",
+      "text": "Sandra. You live here.",
+      "emotion": "deadpan",
+      "gesture": "cross_arms",
+      "listenerEmotion": "awkward",
+      "pauseAfter": 1.2,
+      "listenerDelay": 0.6,
+      "listenerLook": "camera",
+      "reaction": true
+    }
   ]
 }

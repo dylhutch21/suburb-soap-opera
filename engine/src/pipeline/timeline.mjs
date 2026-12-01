@@ -29,14 +29,16 @@ export async function buildTimeline(ep, { log = console.log } = {}) {
   const otherOf = (id) => castIds.find((c) => c !== id);
 
   // 1. voice + align every dialogue beat
-  await prewarm(ep.beats.filter((b) => b.text).map((b) => ({ text: b.text, voice: ep.cast[b.speaker].voice, speed: b.speed ?? ep.cast[b.speaker].speed ?? 1 })));
+  // "say" (optional) is a phonetic respelling for the voice; captions always show "text"
+  await prewarm(ep.beats.filter((b) => b.text).map((b) => ({ text: b.say ?? b.text, voice: ep.cast[b.speaker].voice, speed: b.speed ?? ep.cast[b.speaker].speed ?? 1 })));
   const clips = [];
   for (const [i, b] of ep.beats.entries()) {
     if (!b.text) { clips.push(null); continue; }
     const cast = ep.cast[b.speaker];
     const t0 = Date.now();
-    const a = await synthesize(b.text, { voice: cast.voice, speed: b.speed ?? cast.speed ?? 1 });
-    const al = await alignLine(b.text, a.samples, a.sampleRate, voiceLang(cast.voice));
+    const a = await synthesize(b.say ?? b.text, { voice: cast.voice, speed: b.speed ?? cast.speed ?? 1 });
+    const al = await alignLine(b.say ?? b.text, a.samples, a.sampleRate, voiceLang(cast.voice));
+    if (b.say) { const shown = b.text.split(/\s+/).filter(Boolean); al.words.forEach((w, k) => (w.text = shown[k] ?? w.text)); }
     clips.push({ ...a, ...al });
     log(`  voice ${i + 1}/${ep.beats.length} ${b.speaker}: "${b.text}" (${(al.speech.end - al.speech.start).toFixed(2)}s speech, ${Date.now() - t0}ms)`);
   }
