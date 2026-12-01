@@ -1,0 +1,24 @@
+{
+  "id": "ep001-biscuit",
+  "title": "The Last Biscuit",
+  "format": { "width": 1080, "height": 1920, "fps": 30, "duration": 15 },
+  "environment": { "type": "livingRoom", "options": {} },
+  "cast": {
+    "dave":   { "character": "dave",   "seat": "armchair", "emotion": "neutral" },
+    "sandra": { "character": "sandra", "seat": "sofa",     "emotion": "neutral" }
+  },
+  "captions": { "maxWords": 3, "maxChars": 14 },
+  "beats": [
+    { "speaker": "dave", "text": "Sandra. Where's my last biscuit?",
+      "emotion": "suspicious", "gesture": "lean_in", "listenerEmotion": "innocent", "pauseAfter": 0.35 },
+    { "speaker": "sandra", "text": "What biscuit?",
+      "emotion": "innocent", "gesture": "shrug", "listenerEmotion": "suspicious", "pauseAfter": 0.4 },
+    { "speaker": "dave", "text": "You've got chocolate all over your face.",
+      "emotion": "deadpan", "gesture": "point", "listenerEmotion": "shocked", "listenerDelay": 0.9, "reaction": true, "pauseAfter": 0.9 },
+    { "speaker": "sandra", "text": "That's my own chocolate. I brought it from home.",
+      "emotion": "nervous", "gesture": "wipe_mouth", "gestureHold": 1.4, "listenerEmotion": "deadpan", "pauseAfter": 0.55 },
+    { "speaker": "dave", "text": "Sandra. You live here.",
+      "emotion": "deadpan", "gesture": "cross_arms", "listenerEmotion": "awkward", "listenerDelay": 0.6,
+      "listenerLook": "camera", "reaction": true, "pauseAfter": 1.2 }
+  ]
+}

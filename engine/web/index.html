@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lowpoly Engine</title>
+<link rel="icon" href="data:," />
+<style>
+  html, body { margin: 0; height: 100%; background: #111; overflow: hidden; font-family: system-ui, sans-serif; color: #eee; }
+  #stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; overflow: hidden; background: #000; }
+  #stage canvas { display: block; }
+  #captions { position: absolute; left: 50%; width: 92%; text-align: center; line-height: 1.05; letter-spacing: 1px;
+              pointer-events: none; text-shadow: 0 10px 18px rgba(0,0,0,.35); white-space: normal; }
+  #hud { position: fixed; right: 16px; top: 16px; width: 320px; background: #1d1d22; border-radius: 10px; padding: 12px; font-size: 13px; }
+  #hud input[type=range] { width: 100%; }
+  #hud button { font: inherit; padding: 6px 12px; }
+  body.render #hud { display: none; }
+</style>
+<script type="importmap">{ "imports": { "three": "/vendor/three/build/three.module.js", "three/addons/": "/vendor/three/examples/jsm/" } }</script>
+</head>
+<body>
+  <div id="stage"><div id="captions"></div></div>
+  <div id="hud">
+    <div><button id="play">Play</button> <span id="time">0.00</span>s · <span id="shot"></span></div>
+    <input id="scrub" type="range" min="0" max="1000" value="0" />
+    <div id="info"></div>
+  </div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

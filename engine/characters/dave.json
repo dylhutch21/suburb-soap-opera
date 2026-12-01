@@ -1,0 +1,17 @@
+{
+  "name": "Dave",
+  "seed": "dave-01",
+  "voice": "bm_george",
+  "skin": "#e9b48e",
+  "hair": { "style": "short", "color": "#4a2e1d" },
+  "shirt": "#6f9fd8",
+  "trousers": "#3b4a6b",
+  "shoes": "#2a2626",
+  "sleeves": "long",
+  "build": { "head": 1.05, "girth": 1.12, "height": 1.0 },
+  "nose": "wide",
+  "eyes": { "size": 1.05, "spacing": 1.0 },
+  "brows": { "thickness": 1.35 },
+  "extras": ["stubble"],
+  "blush": false
+}

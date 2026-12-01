@@ -1,0 +1,45 @@
+// Interprets the shot list (from the pipeline) into camera placement each frame.
+// Shot types: wide | two | mcu | cu | xcu. Framing is computed from character
+// rest head positions so it is stable and deterministic.
+import * as THREE from "three";
+import { smooth, lerp, noise1 } from "../util/math.js";
+
+// dist chosen for a 9:16 frame: head ~ 45% (cu) / 30% (mcu) / 65% (xcu) of frame width
+const SHOT = { mcu: { dist: 3.1, fov: 30, side: 0.5, frame: 0.42 }, cu: { dist: 2.25, fov: 30, side: 0.42, frame: 0.36 }, xcu: { dist: 1.5, fov: 30, side: 0.3, frame: 0.3 } };
+const UP = new THREE.Vector3(0, 1, 0);
+
+export class Director {
+  constructor(camera, shots, { heads, facing, hints }) {
+    this.camera = camera; this.shots = shots; this.heads = heads; this.facing = facing; this.hints = hints;
+    this.current = null;
+  }
+  shotAt(t) { return this.shots.find((s) => t >= s.start && t < s.end) || this.shots.at(-1); }
+
+  update(t) {
+    const s = this.shotAt(t); this.current = s;
+    const p = smooth((t - s.start) / Math.max(0.5, s.end - s.start));
+    const cam = this.camera, pos = new THREE.Vector3(), look = new THREE.Vector3();
+    let fov;
+    if (s.type === "wide" || s.type === "two" || !this.heads[s.target]) {
+      const h = this.hints.wide;
+      look.fromArray(h.look); pos.fromArray(h.position);
+      pos.lerp(look, lerp(0, s.type === "two" ? 0.3 : 0.07, p) + (s.type === "two" ? 0.25 : 0));
+      fov = h.fov;
+    } else {
+      const cfg = SHOT[s.type] || SHOT.cu;
+      const A = this.heads[s.target].clone(), B = this.heads[s.other] ? this.heads[s.other].clone() : A.clone().add(new THREE.Vector3(1, 0, 0));
+      const toOther = B.clone().sub(A).setY(0).normalize();
+      const dir = this.facing[s.target].clone().multiplyScalar(1).add(toOther.multiplyScalar(cfg.side)).normalize();
+      const dist = cfg.dist * lerp(1, 0.9, p);
+      pos.copy(A).addScaledVector(dir, dist); pos.y = A.y + 0.04;
+      fov = cfg.fov;
+      const half = Math.tan(THREE.MathUtils.degToRad(fov / 2)) * dist;
+      look.copy(A).addScaledVector(UP, -cfg.frame * half); // head sits in the upper third, captions below
+    }
+    // gentle handheld drift
+    const k = 0.012;
+    pos.x += noise1(t * 0.6, 1) * k; pos.y += noise1(t * 0.5, 2) * k * 0.7;
+    look.x += noise1(t * 0.4, 3) * k * 0.5;
+    cam.fov = fov; cam.position.copy(pos); cam.lookAt(look); cam.updateProjectionMatrix();
+  }
+}

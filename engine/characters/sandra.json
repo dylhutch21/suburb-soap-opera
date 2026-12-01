@@ -1,0 +1,17 @@
+{
+  "name": "Sandra",
+  "seed": "sandra-01",
+  "voice": "bf_emma",
+  "skin": "#f2c7a4",
+  "hair": { "style": "bob", "color": "#b5562e" },
+  "shirt": "#f2c94c",
+  "trousers": "#5b6f8f",
+  "shoes": "#f7f3ea",
+  "sleeves": "long",
+  "build": { "head": 1.0, "girth": 0.95, "height": 0.97 },
+  "nose": "button",
+  "eyes": { "size": 1.1, "spacing": 1.02 },
+  "brows": { "thickness": 0.9 },
+  "extras": [],
+  "blush": true
+}

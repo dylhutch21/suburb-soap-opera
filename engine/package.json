@@ -1,0 +1,18 @@
+{
+  "name": "lowpoly-tiktok-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local, free, script-to-video 3D animation engine for vertical short-form content.",
+  "scripts": {
+    "voice": "node src/cli/voice.mjs",
+    "preview": "node src/server/serve.mjs",
+    "render": "node src/cli/render.mjs",
+    "make": "node src/cli/make.mjs"
+  },
+  "dependencies": {
+    "kokoro-js": "^1.2.1",
+    "puppeteer": "^25.19.0",
+    "three": "^0.187.0"
+  }
+}

@@ -1,0 +1,139 @@
+// Script (episode JSON) -> voiced, aligned, directed timeline JSON + mixed WAV.
+import fs from "node:fs";
+import path from "node:path";
+import { paths } from "../config.mjs";
+import { synthesize, prewarm, voiceLang } from "../tts/kokoro.mjs";
+import { alignLine, envelope, ENV_RATE } from "../tts/align.mjs";
+import { writeWav } from "../audio/wav.mjs";
+import { planShots } from "./director.mjs";
+import { buildCaptions, toSRT } from "./captions.mjs";
+
+const LEAD_IN = 0.35, MIN_PAUSE = 0.12, MIN_TAIL = 0.7;
+
+export function loadEpisode(file) {
+  const ep = JSON.parse(fs.readFileSync(file, "utf8"));
+  ep.format = { width: 1080, height: 1920, fps: 30, duration: 15, ...ep.format };
+  for (const [id, c] of Object.entries(ep.cast)) {
+    const specFile = path.join(paths.characters, `${c.character || id}.json`);
+    c.spec = { ...(fs.existsSync(specFile) ? JSON.parse(fs.readFileSync(specFile, "utf8")) : { seed: id }), ...(c.overrides || {}) };
+    c.voice = c.voice || c.spec.voice || "af_heart";
+  }
+  return ep;
+}
+
+export async function buildTimeline(ep, { log = console.log } = {}) {
+  const outDir = path.join(paths.build, ep.id);
+  fs.mkdirSync(outDir, { recursive: true });
+  const castIds = Object.keys(ep.cast);
+  const otherOf = (id) => castIds.find((c) => c !== id);
+
+  // 1. voice + align every dialogue beat
+  await prewarm(ep.beats.filter((b) => b.text).map((b) => ({ text: b.text, voice: ep.cast[b.speaker].voice, speed: b.speed ?? ep.cast[b.speaker].speed ?? 1 })));
+  const clips = [];
+  for (const [i, b] of ep.beats.entries()) {
+    if (!b.text) { clips.push(null); continue; }
+    const cast = ep.cast[b.speaker];
+    const t0 = Date.now();
+    const a = await synthesize(b.text, { voice: cast.voice, speed: b.speed ?? cast.speed ?? 1 });
+    const al = await alignLine(b.text, a.samples, a.sampleRate, voiceLang(cast.voice));
+    clips.push({ ...a, ...al });
+    log(`  voice ${i + 1}/${ep.beats.length} ${b.speaker}: "${b.text}" (${(al.speech.end - al.speech.start).toFixed(2)}s speech, ${Date.now() - t0}ms)`);
+  }
+  const sr = clips.find(Boolean)?.sampleRate || 24000;
+
+  // 2. lay out beats; fit to target duration by adjusting pauses / tail
+  const dur = (i) => (clips[i] ? clips[i].speech.end - clips[i].speech.start : ep.beats[i].hold || 1);
+  const pauses = ep.beats.map((b) => b.pauseAfter ?? 0.3);
+  const speechTotal = ep.beats.reduce((s, _, i) => s + dur(i), 0);
+  const target = ep.format.duration;
+  let pauseTotal = pauses.slice(0, -1).reduce((s, p) => s + p, 0);
+  let tail = Math.max(MIN_TAIL, pauses.at(-1));
+  let total = LEAD_IN + speechTotal + pauseTotal + tail;
+  if (total > target) { // compress pauses proportionally, never below MIN_PAUSE
+    const over = total - target, flex = pauses.slice(0, -1).reduce((s, p) => s + Math.max(0, p - MIN_PAUSE), 0);
+    const k = flex > 0 ? Math.min(1, over / flex) : 0;
+    for (let i = 0; i < pauses.length - 1; i++) pauses[i] -= Math.max(0, pauses[i] - MIN_PAUSE) * k;
+    pauseTotal = pauses.slice(0, -1).reduce((s, p) => s + p, 0);
+    total = LEAD_IN + speechTotal + pauseTotal + tail;
+    if (total > target + 0.01) log(`  ! script runs ${total.toFixed(2)}s, over the ${target}s target; consider speed > 1`);
+  }
+  // slack: let the ending breathe up to maxTail, spread the rest into the pauses (comic timing)
+  let slack = Math.max(0, target - total);
+  const tailAdd = Math.min(slack, Math.max(0, (ep.format.maxTail ?? 2.4) - tail));
+  tail += tailAdd; slack -= tailAdd;
+  if (slack > 0 && pauses.length > 1) {
+    const pw = pauses.slice(0, -1).reduce((s, p) => s + p, 0) || 1;
+    for (let i = 0; i < pauses.length - 1; i++) pauses[i] += slack * (pauses[i] / pw);
+    pauseTotal += slack;
+  } else tail += slack;
+  const duration = Math.max(target, +(LEAD_IN + speechTotal + pauseTotal + tail).toFixed(3));
+
+  // 3. place clips, mix audio, build per-character tracks
+  const mix = new Float32Array(Math.ceil(duration * sr));
+  const tracks = Object.fromEntries(castIds.map((id) => [id, { emotion: [], gesture: [], look: [], visemes: [], speaking: [], env: new Float32Array(Math.ceil(duration * ENV_RATE)) }]));
+  const lines = [];
+  let t = LEAD_IN;
+  ep.beats.forEach((b, i) => {
+    const c = clips[i], d = dur(i);
+    const speaker = b.speaker, listener = b.listener || otherOf(speaker);
+    if (c) {
+      const off = Math.round((t - c.speech.start) * sr); // clip sample 0 lands here
+      const s0 = Math.max(0, Math.round((c.speech.start - 0.04) * sr)), s1 = Math.min(c.samples.length, Math.round((c.speech.end + 0.08) * sr));
+      for (let s = s0; s < s1; s++) { const k = off + s; if (k >= 0 && k < mix.length) mix[k] += c.samples[s] * (b.gain ?? 1); }
+      const shift = t - c.speech.start;
+      const words = c.words.map((w) => ({ text: w.text, start: +(w.start + shift).toFixed(3), end: +(w.end + shift).toFixed(3) }));
+      const line = { index: i, speaker, listener, text: b.text, start: +t.toFixed(3), end: +(t + d).toFixed(3), words };
+      lines.push(line);
+      const tr = tracks[speaker];
+      tr.speaking.push({ start: line.start, end: line.end });
+      c.visemes.forEach((v) => tr.visemes.push({ t: +(v.t + shift).toFixed(3), v: v.v }));
+      const e0 = Math.round(t * ENV_RATE) - Math.round(c.speech.start * ENV_RATE);
+      c.env.forEach((v, k) => { const j = e0 + k; if (j >= 0 && j < tr.env.length) tr.env[j] = Math.max(tr.env[j], v); });
+    }
+    // performance directions
+    const at = +t.toFixed(3);
+    if (speaker) {
+      if (b.emotion) tracks[speaker].emotion.push({ t: at, v: b.emotion });
+      if (b.gesture) tracks[speaker].gesture.push({ t: +(at + (b.gestureDelay ?? 0.05)).toFixed(3), name: b.gesture, hold: b.gestureHold ?? Math.max(0.6, d - 0.3) });
+      tracks[speaker].look.push({ t: at, target: b.look || listener });
+    }
+    if (listener && tracks[listener]) {
+      const lt = +(at + (b.listenerDelay ?? 0.25)).toFixed(3);
+      if (b.listenerEmotion) tracks[listener].emotion.push({ t: lt, v: b.listenerEmotion });
+      if (b.listenerGesture) tracks[listener].gesture.push({ t: lt, name: b.listenerGesture, hold: b.listenerGestureHold ?? Math.max(0.6, d - 0.2) });
+      tracks[listener].look.push({ t: at, target: b.listenerLook || speaker });
+    }
+    for (const [cid, dir] of Object.entries(b.cast || {})) { // free-form per-character directions
+      if (dir.emotion) tracks[cid].emotion.push({ t: +(at + (dir.delay ?? 0)).toFixed(3), v: dir.emotion });
+      if (dir.gesture) tracks[cid].gesture.push({ t: +(at + (dir.delay ?? 0)).toFixed(3), name: dir.gesture, hold: dir.hold ?? 1 });
+    }
+    t += d + (i < ep.beats.length - 1 ? pauses[i] : 0);
+  });
+
+  // normalise envelopes per character
+  for (const tr of Object.values(tracks)) {
+    const vals = Array.from(tr.env).filter((v) => v > 1e-4).sort((a, b) => a - b);
+    const ref = vals[Math.floor(vals.length * 0.9)] || 1;
+    tr.env = Array.from(tr.env, (v) => +Math.min(1.2, v / ref).toFixed(3));
+    tr.envRate = ENV_RATE;
+  }
+  // peak-normalise the mix to -1 dBFS
+  let pk = 0; for (const v of mix) pk = Math.max(pk, Math.abs(v));
+  if (pk > 0) { const g = 0.89 / pk; for (let k = 0; k < mix.length; k++) mix[k] *= g; }
+  const audioFile = path.join(outDir, "voice.wav");
+  writeWav(audioFile, mix, sr);
+
+  const shots = planShots(lines, duration, ep.beats.filter((b) => b.text));
+  const captions = buildCaptions(lines, ep.captions || {});
+  fs.writeFileSync(path.join(outDir, "captions.srt"), toSRT(captions));
+
+  const timeline = {
+    id: ep.id, title: ep.title, ...ep.format, duration,
+    environment: ep.environment, captionStyle: ep.captionStyle || {},
+    cast: Object.fromEntries(castIds.map((id) => [id, { spec: ep.cast[id].spec, seat: ep.cast[id].seat, startEmotion: ep.cast[id].emotion || "neutral" }])),
+    lines, captions, shots, tracks, audio: "voice.wav",
+  };
+  fs.writeFileSync(path.join(outDir, "timeline.json"), JSON.stringify(timeline));
+  log(`  timeline: ${duration.toFixed(2)}s, ${lines.length} lines, ${shots.length} shots, ${captions.length} caption chunks`);
+  return { timeline, outDir, audioFile };
+}
