@@ -79,6 +79,7 @@ Every dialogue beat sets:
   `{ "speaker": "brian", "action": "hiss", "hold": 1.3, "emotion": "angry", "listenerEmotion": "shocked" }`
   (the listener is Martin by default, so `listenerEmotion` is Martin's reaction).
 - **[checked]** Cat actions: `hiss` (arched back, ears flat, fangs, puffed tail), `meow` (silent, mouth open), `groom` (licks paw), `tail_flick` (annoyed), `sleep`, `snub` (turns his head away, eyes shut). Emotions are the same list as the humans; `shocked` gives huge round pupils, `smug` half-lidded eyes.
+- **[checked]** Sound: every Brian `hiss` (as a beat `action` or a `cast` gesture) automatically plays a synthetic hiss (`assets/sfx/hiss.wav`, made from filtered noise, so no licence issues) about as loud as the dialogue, sized to the hold. Set `"sfx": false` at the top level of an episode to mute sound effects.
 - **During someone else's line**, direct him with `cast`: `"cast": { "brian": { "gesture": "meow", "delay": 0.9, "hold": 0.8, "emotion": "happy", "look": "martin" } }`.
 - By default he watches whoever is talking. Action time counts against the length budget like any held beat.
 

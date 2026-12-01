@@ -1,0 +1,197 @@
+{
+  "id": "ep012-the-vigil",
+  "title": "The Vigil",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 40
+  },
+  "environment": {
+    "type": "garden",
+    "options": {
+      "washingLine": false,
+      "night": true,
+      "props": [
+        "chainsaw",
+        "flask",
+        "border"
+      ]
+    }
+  },
+  "cast": {
+    "martin": {
+      "character": "martin",
+      "seat": "chair",
+      "emotion": "suspicious"
+    },
+    "sandra": {
+      "character": "sandra",
+      "seat": "bench",
+      "emotion": "deadpan"
+    },
+    "brian": {
+      "character": "brian",
+      "seat": "patio",
+      "emotion": "smug"
+    },
+    "kevin": {
+      "character": "kevin",
+      "seat": "fenceRight",
+      "emotion": "smug"
+    }
+  },
+  "captions": {
+    "maxWords": 3,
+    "maxChars": 14,
+    "censor": true
+  },
+  "beats": [
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "Martin. It's three in the morning.",
+      "emotion": "deadpan",
+      "gesture": "lean_in",
+      "listenerEmotion": "suspicious",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "He's coming, Sandra. I can feel it.",
+      "emotion": "suspicious",
+      "gesture": "point",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "Why have you got a chainsaw on your lap?",
+      "emotion": "shocked",
+      "gesture": "hands_up",
+      "listenerEmotion": "innocent",
+      "pauseAfter": 0.3,
+      "shot": "insert",
+      "shotTarget": "chainsaw"
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "It's not a chainsaw. It's a deterrent.",
+      "emotion": "innocent",
+      "gesture": "explain",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "It's the one from the shed. It doesn't even work.",
+      "emotion": "deadpan",
+      "gesture": "shrug",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "Kevin doesn't know that.",
+      "emotion": "smug",
+      "gesture": "nod",
+      "listenerEmotion": "awkward",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "You've drawn a line on the grass.",
+      "emotion": "suspicious",
+      "gesture": "point",
+      "listenerEmotion": "happy",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "That's the border. Anything past it is mine.",
+      "emotion": "happy",
+      "gesture": "explain",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "The cat's past it.",
+      "emotion": "deadpan",
+      "gesture": "shrug",
+      "listenerEmotion": "suspicious",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "brian",
+      "text": "Then Brian is dead to me now.",
+      "emotion": "smug",
+      "gesture": "cross_arms",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3,
+      "gestureHold": 1.3
+    },
+    {
+      "speaker": "brian",
+      "action": "hiss",
+      "hold": 1.2,
+      "emotion": "angry",
+      "listenerEmotion": "shocked"
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "You've been out here since teatime.",
+      "emotion": "nervous",
+      "gesture": "lean_in",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "If that bastard shows his face, I'm chopping up his rhubarb.",
+      "emotion": "angry",
+      "gesture": "point",
+      "listenerEmotion": "nervous",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "kevin",
+      "listener": "martin",
+      "text": "Evening, Martin.",
+      "emotion": "smug",
+      "gesture": "lean_in",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 0.3,
+      "cast": {
+        "sandra": {
+          "emotion": "shocked",
+          "delay": 0.3
+        }
+      },
+      "enter": true
+    },
+    {
+      "speaker": "martin",
+      "listener": "kevin",
+      "text": "Vroom, vroom, you prick.",
+      "emotion": "happy",
+      "gesture": "hands_up",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 1.2,
+      "listenerDelay": "end",
+      "listenerLook": "camera",
+      "reaction": true
+    }
+  ]
+}

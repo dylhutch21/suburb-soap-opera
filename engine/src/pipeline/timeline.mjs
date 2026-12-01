@@ -4,7 +4,7 @@ import path from "node:path";
 import { paths } from "../config.mjs";
 import { synthesize, prewarm, voiceLang } from "../tts/kokoro.mjs";
 import { alignLine, envelope, ENV_RATE } from "../tts/align.mjs";
-import { writeWav } from "../audio/wav.mjs";
+import { writeWav, readWav } from "../audio/wav.mjs";
 import { planShots } from "./director.mjs";
 import { buildCaptions, toSRT } from "./captions.mjs";
 
@@ -28,6 +28,20 @@ function repitch(a, p) {
   const src = a.samples, n = Math.floor(src.length / p), out = new Float32Array(n);
   for (let k = 0; k < n; k++) { const x = k * p, i = Math.floor(x), f = x - i; out[k] = src[i] * (1 - f) + (src[i + 1] ?? src[i]) * f; }
   return { ...a, samples: out };
+}
+
+// gesture name -> sound file in assets/sfx, its level relative to the loudest speech, and when it starts after the gesture
+const SFX = { hiss: { file: "hiss.wav", gain: 0.55, delay: 0.08, min: 0.5, max: 2.3 } };
+const sfxCache = {};
+function mixSfx(mix, sr, e, level) {
+  const spec = SFX[e.name];
+  const clip = (sfxCache[e.name] ||= readWav(path.join(paths.root, "assets", "sfx", spec.file)));
+  if (clip.sampleRate !== sr) throw new Error(`sfx ${spec.file} is ${clip.sampleRate} Hz, voices are ${sr} Hz`);
+  const src = clip.samples;
+  let srcPk = 0; for (const v of src) srcPk = Math.max(srcPk, Math.abs(v));
+  const len = Math.min(src.length, Math.round(Math.min(spec.max, Math.max(spec.min, e.hold)) * sr)), fade = Math.round(0.35 * sr);
+  const at = Math.round((e.t + spec.delay) * sr), g = level / (srcPk || 1);
+  for (let s = 0; s < len; s++) { const k = at + s; if (k >= mix.length) break; mix[k] += src[s] * g * Math.min(1, (len - s) / fade); }
 }
 
 export async function buildTimeline(ep, { log = console.log } = {}) {
@@ -124,6 +138,7 @@ export async function buildTimeline(ep, { log = console.log } = {}) {
       else tracks[speaker].gesture.push({ t: at, name: b.action, hold: Math.max(0.3, d - 0.35) }); // e.g. Brian hisses during a held beat
       actions.push({ index: i, action: b.action, speaker, listener, start: at, end: +(t + d).toFixed(3), shot: b.shot ?? (silent.includes(speaker) ? "cu" : undefined), shotTarget: b.shotTarget, shotDelay: b.shotDelay ?? 0 });
     }
+    if (b.enter && speaker) tracks[speaker].appear = +Math.max(0, at - 0.3).toFixed(3); // hidden until now, then pops up into place
     if (speaker) {
       if (b.emotion) tracks[speaker].emotion.push({ t: at, v: b.emotion });
       if (b.gesture && !b.action) tracks[speaker].gesture.push({ t: +(at + (b.gestureDelay ?? 0.05)).toFixed(3), name: b.gesture, hold: b.gestureHold ?? Math.max(0.6, d - 0.3) });
@@ -158,8 +173,15 @@ export async function buildTimeline(ep, { log = console.log } = {}) {
     tr.env = Array.from(tr.env, (v) => +Math.min(1.2, v / ref).toFixed(3));
     tr.envRate = ENV_RATE;
   }
-  // peak-normalise the mix to -1 dBFS
+  // sound effects: every cat hiss gets the hiss sound (episode "sfx": false turns them off)
   let pk = 0; for (const v of mix) pk = Math.max(pk, Math.abs(v));
+  const sfx = [];
+  if (ep.sfx !== false) {
+    for (const cid of silent) for (const g of tracks[cid].gesture) if (SFX[g.name]) sfx.push({ name: g.name, t: g.t, hold: g.hold });
+    for (const e of sfx) mixSfx(mix, sr, e, (pk || 0.5) * SFX[e.name].gain);
+  }
+  pk = 0; for (const v of mix) pk = Math.max(pk, Math.abs(v));
+  // peak-normalise the mix to -1 dBFS
   if (pk > 0) { const g = 0.89 / pk; for (let k = 0; k < mix.length; k++) mix[k] *= g; }
   const audioFile = path.join(outDir, "voice.wav");
   writeWav(audioFile, mix, sr);
@@ -172,7 +194,7 @@ export async function buildTimeline(ep, { log = console.log } = {}) {
     id: ep.id, title: ep.title, ...ep.format, duration,
     environment: ep.environment, captionStyle: ep.captionStyle || {},
     cast: Object.fromEntries(castIds.map((id) => [id, { spec: ep.cast[id].spec, seat: ep.cast[id].seat, startEmotion: ep.cast[id].emotion || "neutral" }])),
-    lines, captions, shots, tracks, audio: "voice.wav",
+    lines, captions, shots, tracks, sfx, audio: "voice.wav",
   };
   fs.writeFileSync(path.join(outDir, "timeline.json"), JSON.stringify(timeline));
   log(`  timeline: ${duration.toFixed(2)}s, ${lines.length} lines, ${shots.length} shots, ${captions.length} caption chunks`);

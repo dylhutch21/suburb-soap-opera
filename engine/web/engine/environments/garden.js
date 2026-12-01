@@ -17,7 +17,9 @@ function blob(r, color, pos, scl, parent, detail = 0) {
 export const DEFAULTS = {
   lawn: "#79b85a", patio: "#cfc6b4", fence: "#9a6a45", fenceDark: "#7d5434", bench: "#a8743f", chair: "#f1efe9",
   sky: "#9fd4f4", house: "#e7d3b5", roof: "#b5573e", shed: "#6f8f6a", seed: 11,
-  washingLine: true, // false when the neighbours lean over the back fence (it hangs in front of them)
+  washingLine: true,
+  night: false,       // moonlit night: dark sky, moon, lit windows, a warm patio lantern
+  props: [],          // "chainsaw" (on Martin's lap), "flask" (on the table), "border" (chalk line across the lawn) // false when the neighbours lean over the back fence (it hangs in front of them)
 };
 
 function bench(color) { // 2-seat slatted garden bench, seat top 0.33 to match the sofa
@@ -52,7 +54,8 @@ function house(parent, pos, w, h, d, o, r) {
   roof.rotation.z = Math.PI / 2; roof.rotation.y = 0; roof.rotation.x = Math.PI / 6; roof.position.set(0, h + d * 0.28, 0); roof.castShadow = true; g.add(roof);
   for (const x of [-w / 4, w / 4]) for (const y of [h * 0.3, h * 0.72]) {
     box(0.7, 0.6, 0.04, "#f6f1e7", [x, y, d / 2 + 0.01], [0, 0, 0], g, false);
-    box(0.58, 0.48, 0.04, r() > 0.5 ? "#8fbfe0" : "#a7cfe8", [x, y, d / 2 + 0.03], [0, 0, 0], g, false);
+    const pane = r() > 0.5 ? "#8fbfe0" : "#a7cfe8";
+    box(0.58, 0.48, 0.04, o.night ? M(y > h / 2 ? "#ffd98a" : "#2a3350", { emissive: y > h / 2 ? "#c98a2a" : "#000000" }) : pane, [x, y, d / 2 + 0.03], [0, 0, 0], g, false); // night: bedroom lights on
   }
   box(0.25, 0.9, 0.25, "#9a5a42", [w / 3, h + d * 0.55, -0.1], [0, 0, 0], g); // chimney
 }
@@ -113,7 +116,7 @@ export function build(scene, opts = {}) {
   house(env, [3.6, 0, -7.2], 3.6, 3.0, 3, { ...o, house: "#d9c7d8", roof: "#7a5b4e" }, r);
   tree(env, [1.4, 0, -3.4], r, 1.15); tree(env, [-3.9, 0, -3.0], r, 0.9);
   for (let i = 0; i < 5; i++) {
-    const cl = new THREE.Group(); cl.position.set(lerp(-6, 6, r()), lerp(5, 7.5, r()), lerp(-14, -10, r())); env.add(cl);
+    const cl = new THREE.Group(); cl.position.set(lerp(-6, 6, r()), lerp(5, 7.5, r()), lerp(-14, -10, r())); env.add(cl); cl.visible = !o.night;
     for (let k = 0; k < 4; k++) { const b = blob(lerp(0.5, 0.9, r()), "#ffffff", [k * 0.6 - 0.9, r() * 0.2, 0], [1.3, 0.6, 0.8], cl); b.castShadow = false; b.material = M("#ffffff", { emissive: "#7a8a99" }); }
   }
 
@@ -153,15 +156,36 @@ export function build(scene, opts = {}) {
     return { position: p, rotationY: grp.rotation.y };
   };
 
-  // daylight rig
-  scene.add(new THREE.HemisphereLight("#dff1ff", "#6f8f4f", 1.45));
-  const sun = new THREE.DirectionalLight("#fff0d2", 2.7); sun.position.set(2.6, 5.5, 3.2); sun.target.position.set(0, 0.5, -0.6);
-  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 5; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
-  Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 0.5, far: 14 });
-  scene.add(sun, sun.target);
-  const fill = new THREE.DirectionalLight("#cfe3ff", 0.6); fill.position.set(-3, 2.2, 2.5); scene.add(fill);
-  scene.background = new THREE.Color(o.sky);
-  scene.fog = new THREE.Fog(o.sky, 9, 22);
+  if (!o.night) {
+    // daylight rig
+    scene.add(new THREE.HemisphereLight("#dff1ff", "#6f8f4f", 1.45));
+    const sun = new THREE.DirectionalLight("#fff0d2", 2.7); sun.position.set(2.6, 5.5, 3.2); sun.target.position.set(0, 0.5, -0.6);
+    sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 5; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
+    Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 0.5, far: 14 });
+    scene.add(sun, sun.target);
+    const fill = new THREE.DirectionalLight("#cfe3ff", 0.6); fill.position.set(-3, 2.2, 2.5); scene.add(fill);
+    scene.background = new THREE.Color(o.sky);
+    scene.fog = new THREE.Fog(o.sky, 9, 22);
+  } else {
+    // night rig: cool moonlight + a warm patio lantern so faces stay readable
+    scene.add(new THREE.HemisphereLight("#7d8fc4", "#1d2a1a", 0.75));
+    const moonLight = new THREE.DirectionalLight("#a9bcff", 1.25); moonLight.position.set(-2.5, 5, 2.5); moonLight.target.position.set(0, 0.5, -0.6);
+    moonLight.castShadow = true; moonLight.shadow.mapSize.set(2048, 2048); moonLight.shadow.radius = 5; moonLight.shadow.bias = -0.0004; moonLight.shadow.normalBias = 0.02;
+    Object.assign(moonLight.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 0.5, far: 14 });
+    scene.add(moonLight, moonLight.target);
+    const front = new THREE.DirectionalLight("#ffd8a8", 0.9); front.position.set(0.5, 2.0, 4); scene.add(front); // soft key from the house's back door
+    const lantern = new THREE.Group(); lantern.position.set(-1.25, 0, 0.35); env.add(lantern);
+    box(0.04, 1.1, 0.04, "#2b2b2b", [0, 0.55, 0], [0, 0, 0], lantern);
+    box(0.14, 0.18, 0.14, M("#ffe2a0", { emissive: "#ffb84a" }), [0, 1.18, 0], [0, 0, 0], lantern, false);
+    const glow = new THREE.PointLight("#ffc47a", 2.2, 4.5, 1.4); glow.position.set(0, 1.2, 0.1); lantern.add(glow);
+    const moon = new THREE.Mesh(new THREE.CircleGeometry(0.7, 20), new THREE.MeshBasicMaterial({ color: "#fff6d6", fog: false })); moon.position.set(-3.5, 6.5, -14); env.add(moon);
+    for (let i = 0; i < 40; i++) {
+      const st = new THREE.Mesh(new THREE.CircleGeometry(lerp(0.03, 0.07, (i * 37 % 11) / 11), 4), new THREE.MeshBasicMaterial({ color: "#ffffff", fog: false }));
+      st.position.set(-9 + ((i * 53) % 18), 4 + ((i * 29) % 7) * 0.6, -15); env.add(st);
+    }
+    scene.background = new THREE.Color("#141d38");
+    scene.fog = new THREE.Fog("#141d38", 10, 24);
+  }
 
   const seats = {
     bench: seatAnchor(b.group, 0.36, b.seatTop), benchLeft: seatAnchor(b.group, -0.36, b.seatTop), chair: seatAnchor(c.group, 0, c.seatTop),
@@ -172,5 +196,42 @@ export function build(scene, opts = {}) {
   const overFence = (x, rotY) => ({ position: new THREE.Vector3(x, 1.1, FZ - 0.27), rotationY: rotY, legs: "stand" });
   Object.assign(seats, { fenceLeft: overFence(-0.42, 0.12), fenceRight: overFence(0.42, -0.12) });
   Object.assign(seats, { sofa: seats.bench, sofaLeft: seats.benchLeft, armchair: seats.chair }); // living-room names still work
-  return { root: env, seats, cameraHints: { wide: { position: [0.02, 1.6, 3.6], look: [0.02, 0.72, -0.55], fov: 44 } } };
+
+  const props = {}, inserts = {};
+  if (o.props.includes("chainsaw")) { // resting across Martin's lap in the patio chair, bar sticking out to his left
+    const a = seats.chair, g = new THREE.Group(); env.add(g);
+    const fwd = new THREE.Vector3(0, 0, 1).applyAxisAngle(new THREE.Vector3(0, 1, 0), a.rotationY);
+    g.position.copy(a.position).add(new THREE.Vector3(0, 0.17, 0)).addScaledVector(fwd, 0.17);
+    g.rotation.y = a.rotationY;
+    const dark = "#3a3a3a";
+    box(0.24, 0.14, 0.12, "#e8711f", [0, 0, 0], [0, 0, 0], g);                    // body
+    box(0.1, 0.035, 0.035, dark, [-0.02, 0.105, 0], [0, 0, 0], g);                // top handle
+    for (const x of [-0.065, 0.025]) box(0.025, 0.06, 0.025, dark, [x, 0.08, 0], [0, 0, 0], g);
+    box(0.08, 0.035, 0.08, dark, [-0.15, 0.0, 0], [0, 0, 0], g);                  // rear handle
+    box(0.022, 0.12, 0.022, "#c0392b", [0.1, 0.03, 0.065], [0, 0, 0.2], g);        // hand guard
+    box(0.6, 0.06, 0.02, "#c9ced3", [0.41, -0.01, 0], [0, 0, 0], g);              // guide bar (long: sticks out past his hands)
+    for (let i = 0; i < 14; i++) box(0.022, 0.012, 0.024, "#5a5e63", [0.14 + i * 0.04, 0.025, 0], [0, 0, 0.3], g, false); // chain teeth
+    box(0.035, 0.025, 0.025, "#f2c94c", [-0.05, 0.03, 0.07], [0, 0, 0], g, false); // pull-cord grip
+    props.chainsaw = g;
+    const p = g.position, side = new THREE.Vector3(1, 0, 0).applyAxisAngle(new THREE.Vector3(0, 1, 0), a.rotationY);
+    const cam = p.clone().addScaledVector(fwd, 1.7).addScaledVector(side, 0.35).add(new THREE.Vector3(0, 0.75, 0)); // portrait frames are narrow: stand well back
+    const look = p.clone().addScaledVector(side, 0.18).add(new THREE.Vector3(0, 0.05, 0));
+    inserts.chainsaw = { position: cam.toArray(), look: look.toArray(), fov: 44 };
+  }
+  if (o.props.includes("flask")) { // tartan flask and a cup on the patio table
+    const g = new THREE.Group(); g.position.set(0.3, 0.38, 0.05); env.add(g);
+    const f = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.24, 10), M("#b83a3a")); f.position.y = 0.12; f.castShadow = true; g.add(f);
+    for (const y of [0.06, 0.12, 0.18]) box(0.092, 0.012, 0.092, "#2f5a3a", [0, y, 0], [0, 0, 0], g, false);
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.045, 0.06, 10), M("#c3c9cf")); cap.position.set(0.1, 0.03, 0.04); g.add(cap);
+    props.flask = g;
+  }
+  if (o.props.includes("border")) { // Martin's chalk "border" across the lawn and patio, with a hand-painted sign
+    for (let z = -2.15; z < 3.2; z += 0.2) box(0.05, 0.006, 0.12, M("#f7f7f2", { emissive: "#55554f" }), [0.2 + Math.sin(z * 3) * 0.03, 0.03, z], [0, Math.sin(z * 5) * 0.2, 0], env, false);
+    const sign = new THREE.Group(); sign.position.set(0.42, 0, 2.05); sign.rotation.y = -0.3; // down the lawn, clear of cat close-ups on the patio env.add(sign);
+    box(0.03, 0.55, 0.03, "#7a5232", [0, 0.27, 0], [0, 0, 0], sign);
+    box(0.36, 0.2, 0.02, "#f2ead8", [0, 0.55, 0.02], [0, 0, 0], sign);
+    for (let i = 0; i < 2; i++) box(0.26 - i * 0.06, 0.02, 0.005, "#c0392b", [0, 0.59 - i * 0.06, 0.033], [0, 0, 0], sign, false); // "KEEP OUT" scrawl
+    props.border = sign;
+  }
+  return { root: env, seats, props, cameraHints: { wide: { position: [0.02, 1.6, 3.6], look: [0.02, 0.72, -0.55], fov: 44 }, inserts } };
 }

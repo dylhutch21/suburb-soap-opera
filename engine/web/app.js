@@ -60,6 +60,16 @@ for (const id of ids) {
   performers[id].restHeadLocal = chars[id].root.worldToLocal(heads[id].clone());
 }
 
+// "enter" beats: a character stays hidden until their entrance, then pops up into place (e.g. over the fence)
+const entrances = ids.filter((id) => tl.tracks[id]?.appear != null).map((id) => ({ ch: chars[id], t: tl.tracks[id].appear, y: chars[id].root.position.y }));
+const applyEntrances = (t) => {
+  for (const e of entrances) {
+    const k = Math.min(1, Math.max(0, (t - e.t) / 0.3)), ease = 1 - Math.pow(1 - k, 3);
+    e.ch.root.visible = t >= e.t;
+    e.ch.root.position.y = e.y - (1 - ease) * 0.55;
+  }
+};
+
 const director = new Director(camera, tl.shots, { heads, facing, scales, hints: env.cameraHints });
 const captions = new Captions(document.getElementById("captions"), tl.captions, tl.captionStyle);
 
@@ -67,6 +77,7 @@ function renderAt(t) {
   if (!window.__engine?.freeCam) director.update(t); // freeCam: inspection tools drive the camera
   else { const f = window.__engine.freeCam; camera.position.fromArray(f.pos); camera.fov = f.fov || 40; camera.lookAt(new THREE.Vector3().fromArray(f.look)); camera.updateProjectionMatrix(); }
   for (const p of Object.values(performers)) p.update(t);
+  applyEntrances(t);
   captions.update(t);
   renderer.render(scene, camera);
 }
