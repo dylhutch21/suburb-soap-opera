@@ -1,0 +1,38 @@
+{
+  "id": "ep003-thermostat",
+  "title": "The Thermostat",
+  "format": { "width": 1080, "height": 1920, "fps": 30, "duration": 30, "maxTail": 2.2 },
+  "environment": { "type": "livingRoom", "options": {} },
+  "cast": {
+    "martin": { "character": "martin", "seat": "armchair", "emotion": "neutral" },
+    "sandra": { "character": "sandra", "seat": "sofa",     "emotion": "neutral" }
+  },
+  "captions": { "maxWords": 3, "maxChars": 14 },
+  "beats": [
+    { "speaker": "sandra", "text": "Martin. Have you touched the thermostat?",
+      "emotion": "suspicious", "gesture": "lean_in", "listenerEmotion": "innocent", "pauseAfter": 0.3 },
+    { "speaker": "martin", "text": "Me? No. Why would I touch the thermostat?",
+      "emotion": "innocent", "gesture": "hands_up", "listenerEmotion": "deadpan", "pauseAfter": 0.3 },
+    { "speaker": "sandra", "text": "Because it's set to nine degrees.",
+      "emotion": "deadpan", "gesture": "point", "listenerEmotion": "smug", "listenerDelay": 0.8, "pauseAfter": 0.35 },
+    { "speaker": "martin", "text": "That's not cold. That's bracing.",
+      "emotion": "smug", "gesture": "explain", "listenerEmotion": "angry", "pauseAfter": 0.3 },
+    { "speaker": "sandra", "text": "I can see my breath, Martin.",
+      "emotion": "angry", "gesture": "cross_arms", "gestureHold": 2.0, "listenerEmotion": "happy", "pauseAfter": 0.25, "shot": "mcu" },
+    { "speaker": "martin", "text": "Free entertainment.",
+      "emotion": "happy", "gesture": "shrug", "listenerEmotion": "deadpan", "pauseAfter": 0.35 },
+    { "speaker": "sandra", "text": "The heating's been off since October.",
+      "emotion": "deadpan", "gesture": "explain", "listenerEmotion": "smug", "pauseAfter": 0.3 },
+    { "speaker": "martin", "text": "And look how much we've saved!",
+      "emotion": "smug", "gesture": "lean_in", "listenerEmotion": "deadpan", "listenerDelay": 0.6, "pauseAfter": 0.45 },
+    { "speaker": "sandra", "text": "The cat's moved in next door.",
+      "emotion": "deadpan", "gesture": "point", "listenerEmotion": "shocked", "listenerDelay": 0.9, "reaction": true, "pauseAfter": 0.6 },
+    { "speaker": "martin", "text": "Fine. I'll put another jumper on.",
+      "emotion": "nervous", "gesture": "nod", "listenerEmotion": "deadpan", "pauseAfter": 0.3 },
+    { "speaker": "sandra", "text": "You've already got three on.",
+      "emotion": "deadpan", "gesture": "head_shake", "listenerEmotion": "nervous", "listenerDelay": 0.6, "pauseAfter": 0.5 },
+    { "speaker": "martin", "text": "Four.",
+      "emotion": "awkward", "look": "camera", "gesture": "shrug", "gestureHold": 1.6, "shot": "xcu",
+      "listenerEmotion": "deadpan", "pauseAfter": 1.6 }
+  ]
+}

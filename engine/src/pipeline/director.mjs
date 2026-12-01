@@ -23,7 +23,7 @@ export function planShots(lines, duration, beatsMeta = []) {
     if (meta.shot) push({ start: cutIn, type: meta.shot, target: meta.shotTarget || l.speaker, other: l.listener });
     else if (i === 0) {
       push({ start: 0, type: "wide" });
-      if (l.end - l.start > 1.8) push({ start: l.start + 1.5, type: "cu", target: l.speaker, other: l.listener });
+      if (l.end - (l.start + 1.2) >= 0.7) push({ start: l.start + 1.2, type: "cu", target: l.speaker, other: l.listener });
     } else push({ start: cutIn, type: "cu", target: l.speaker, other: l.listener });
 
     const next = lines[i + 1];
