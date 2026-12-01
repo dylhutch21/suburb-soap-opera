@@ -1,0 +1,158 @@
+{
+  "id": "ep007-the-cat",
+  "title": "The Cat",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 33
+  },
+  "environment": {
+    "type": "garden",
+    "options": {}
+  },
+  "cast": {
+    "martin": {
+      "character": "martin",
+      "seat": "armchair",
+      "emotion": "neutral"
+    },
+    "sandra": {
+      "character": "sandra",
+      "seat": "sofa",
+      "emotion": "neutral"
+    },
+    "brian": {
+      "character": "brian",
+      "seat": "patio",
+      "emotion": "smug"
+    }
+  },
+  "captions": {
+    "maxWords": 3,
+    "maxChars": 14,
+    "censor": true
+  },
+  "beats": [
+    {
+      "speaker": "martin",
+      "text": "Sandra. Why is the cat staring at me?",
+      "emotion": "suspicious",
+      "gesture": "lean_in",
+      "listenerEmotion": "innocent",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "text": "He's not staring. He's looking.",
+      "emotion": "innocent",
+      "gesture": "shrug",
+      "listenerEmotion": "suspicious",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "text": "He's been looking at me since Tuesday.",
+      "emotion": "angry",
+      "gesture": "point",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "text": "Cats don't hold grudges.",
+      "emotion": "deadpan",
+      "gesture": "nod",
+      "listenerEmotion": "angry",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "text": "This one keeps a diary, he's a dick.",
+      "emotion": "angry",
+      "gesture": "explain",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "brian",
+      "action": "hiss",
+      "hold": 1.3,
+      "emotion": "angry",
+      "listenerEmotion": "shocked"
+    },
+    {
+      "speaker": "martin",
+      "text": "He hissed at me!",
+      "emotion": "shocked",
+      "gesture": "hands_up",
+      "listenerEmotion": "happy",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "text": "He's saying hello.",
+      "emotion": "happy",
+      "gesture": "explain",
+      "listenerEmotion": "angry",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "text": "That's not hello. That's a threat.",
+      "emotion": "angry",
+      "gesture": "head_shake",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "text": "You sat in his chair.",
+      "emotion": "deadpan",
+      "gesture": "point",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 0.3,
+      "listenerDelay": 0.7
+    },
+    {
+      "speaker": "martin",
+      "text": "It's my chair. I bought it.",
+      "emotion": "angry",
+      "gesture": "explain",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "brian",
+      "action": "snub",
+      "hold": 1.2,
+      "emotion": "smug",
+      "listenerEmotion": "angry"
+    },
+    {
+      "speaker": "sandra",
+      "text": "He doesn't do receipts.",
+      "emotion": "smug",
+      "gesture": "shrug",
+      "listenerEmotion": "angry",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "text": "I fucking hate that cat. And he knows it.",
+      "emotion": "angry",
+      "gesture": "cross_arms",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3,
+      "reaction": false
+    },
+    {
+      "speaker": "brian",
+      "action": "meow",
+      "hold": 1.4,
+      "emotion": "smug",
+      "listenerEmotion": "angry",
+      "pauseAfter": 1.0
+    }
+  ]
+}
