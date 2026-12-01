@@ -46,3 +46,6 @@ await renderVideo(timeline, audioFile, out);
 console.log("3/3 packaging");
 fs.copyFileSync(path.join(outDir, "captions.srt"), path.join(paths.output, `${ep.id}.srt`));
 console.log(`✔ ${out} (${((Date.now() - t0) / 1000).toFixed(1)}s total)`);
+// last step, after the video exists: the post caption sits next to it as output/<id>.txt (UTF-8, emojis fine)
+const captionFile = path.join(paths.output, `${ep.id}.txt`);
+if (!fs.existsSync(captionFile)) console.log(`→ next: write the post caption to ${captionFile} (see SCRIPT_GUIDE.md "Post caption")`);

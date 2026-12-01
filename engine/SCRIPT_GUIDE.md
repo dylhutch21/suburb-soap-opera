@@ -162,6 +162,20 @@ Every dialogue beat sets:
 - **Janet**: Kevin's wife and Sandra's friend. Gossips with Sandra about their husbands.
 - In the garden they lean over the back fence: `"kevin": { "character": "kevin", "seat": "fenceRight" }`, `"janet": { "character": "janet", "seat": "fenceLeft" }`, and set `"options": { "washingLine": false }` so the washing doesn't hide them.
 
+## Post caption
+
+The last step, once the full video has rendered: write the TikTok/Instagram caption to `output/<episode id>.txt`, next to the `.mp4` and `.srt` (UTF-8, so emojis are fine). `make.mjs` reminds you if it's missing. Format:
+
+```text
+<one punchy line about the situation, usually ending in an emoji>
+Wait for the last line 😭
+<one specific question that invites comments>
+
+#suburbsoapopera #britishhumour #animation #<tag> #<tag>
+```
+
+Always `#animation`, never `#3danimation`. Don't repeat the video's first line word for word.
+
 ## Example line
 
 ```json
