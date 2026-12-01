@@ -3,7 +3,7 @@
 // Arms: side +1 = character's left, -1 = right. flex=forward raise, abd=outward, yaw=outward swing, bend=elbow.
 import { noise1 } from "../util/math.js";
 
-export const REST_ARM = { flex: 0.15, abd: 0.1, yaw: -0.12, bend: 1.05, lift: 0 }; // hands resting on thighs (seated)
+export const REST_ARM = { flex: 0.15, abd: 0.1, yaw: -0.12, bend: 1.05, lift: 0, reach: 1 }; // hands resting on thighs (seated)
 
 const both = (a) => ({ 1: { ...a }, [-1]: { ...a } });
 const wob = (u, f = 3, a = 0.05, s = 0) => Math.sin(u * f + s) * a;
@@ -24,7 +24,8 @@ export const GESTURES = {
   }),
   hands_up: (u) => ({ lean: -0.08, arms: both({ flex: 0.75, abd: 0.45, yaw: 0.2, bend: 1.95 + wob(u, 8, 0.08) }) }),
   cross_arms: () => ({ lean: -0.08, headX: 0.04, arms: { 1: { flex: 0.28, abd: 0.12, yaw: -0.55, bend: 1.75 }, [-1]: { flex: 0.36, abd: 0.12, yaw: -0.6, bend: 1.62 } } }),
-  facepalm: (u, c) => ({ headX: 0.3, lean: 0.12, arms: { [c.far]: { flex: 1.3, abd: -0.1, yaw: -0.55, bend: 2.45 } } }),
+  // chibi arms are short: the head drops and tilts into the hand rather than the hand reaching the face
+  facepalm: (u, c) => ({ headX: 0.3, headZ: c.far * -0.1, lean: 0.18, arms: { [c.far]: { flex: 1.5, abd: -0.05, yaw: -0.5, bend: 1.5 + wob(u, 2.5, 0.04), reach: 1.35 } } }),
   explain: (u, c) => ({ arms: { [c.near]: { flex: 0.8 + wob(u, 5, 0.15), abd: 0.15, yaw: 0.1, bend: 1.5 + wob(u, 7, 0.2, 1) }, [c.far]: { flex: 0.6 + wob(u, 5, 0.1, 2), abd: 0.1, yaw: 0.0, bend: 1.4 } } }),
   slow_turn_camera: () => ({ headY: 0, headX: 0.02 }),
   head_shake: (u) => ({ headY: Math.sin(u * 16) * 0.22 * Math.max(0, 1 - u / 1.2) }),

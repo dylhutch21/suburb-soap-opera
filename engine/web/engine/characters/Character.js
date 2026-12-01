@@ -84,7 +84,7 @@ export class Character {
       const fm = mesh(new THREE.CylinderGeometry(0.05 * g, 0.045, 0.18, 7), spec.sleeves === "long" ? shirt : skin); fm.position.y = -0.09; elbow.add(fm);
       const em = mesh(new THREE.DodecahedronGeometry(0.052 * g, 0), spec.sleeves === "long" ? shirt : skin); elbow.add(em);
       const hand = mesh(new THREE.DodecahedronGeometry(0.058, 0), skin); hand.scale.set(0.9, 1.1, 0.8); hand.position.y = -0.21; elbow.add(hand);
-      this.arms[side] = { shoulder, upper, elbow, hand };
+      this.arms[side] = { shoulder, upper, elbow, hand, um, fm };
     }
 
     // --- neck / head
@@ -278,6 +278,9 @@ export class Character {
       const a = pose.arms[side], arm = this.arms[side];
       arm.upper.rotation.set(-a.flex, side * a.yaw, side * a.abd);
       arm.elbow.rotation.x = -a.bend;
+      const reach = a.reach || 1; // cartoon stretch so short chibi arms can reach the face
+      arm.um.scale.y = reach; arm.um.position.y = -0.1 * reach; arm.elbow.position.y = -0.2 * reach;
+      arm.fm.scale.y = reach; arm.fm.position.y = -0.09 * reach; arm.hand.position.y = -0.21 * reach;
       arm.shoulder.position.y = a.lift || 0;
       const leg = this.legs[side];
       const sit = pose.legs !== "stand";

@@ -23,13 +23,15 @@ export function planShots(lines, duration, beatsMeta = []) {
     if (meta.shot) push({ start: cutIn, type: meta.shot, target: meta.shotTarget || l.speaker, other: l.listener });
     else if (i === 0) {
       push({ start: 0, type: "wide" });
-      if (l.end - l.start > 2.4) push({ start: l.start + 1.5, type: "cu", target: l.speaker, other: l.listener });
+      if (l.end - l.start > 1.8) push({ start: l.start + 1.5, type: "cu", target: l.speaker, other: l.listener });
     } else push({ start: cutIn, type: "cu", target: l.speaker, other: l.listener });
 
     const next = lines[i + 1];
     const gapEnd = next ? next.start - 0.15 : duration;
     if (meta.reaction && l.listener && gapEnd - l.end >= 0.55) {
-      push({ start: l.end + 0.05, type: next ? "cu" : "xcu", target: l.listener, other: l.speaker });
+      // final punch-in is an xcu, unless the listener gestures (keep hands in frame)
+      const type = meta.reactionShot || (next || meta.listenerGesture ? "cu" : "xcu");
+      push({ start: l.end + 0.05, type, target: l.listener, other: l.speaker });
     }
   });
 
