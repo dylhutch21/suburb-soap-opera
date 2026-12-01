@@ -1,0 +1,214 @@
+{
+  "id": "ep014-thursdays",
+  "title": "Thursdays",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 40
+  },
+  "environment": {
+    "type": "garden",
+    "options": {
+      "washingLine": false
+    }
+  },
+  "cast": {
+    "martin": {
+      "character": "martin",
+      "seat": "chair",
+      "emotion": "nervous"
+    },
+    "sandra": {
+      "character": "sandra",
+      "seat": "bench",
+      "emotion": "suspicious"
+    },
+    "janet": {
+      "character": "janet",
+      "seat": "fenceLeft",
+      "emotion": "smug"
+    },
+    "kevin": {
+      "character": "kevin",
+      "seat": "fenceRight",
+      "emotion": "smug"
+    }
+  },
+  "captions": {
+    "maxWords": 3,
+    "maxChars": 14,
+    "censor": true
+  },
+  "beats": [
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "Martin, Janet says you've been seeing someone on Thursdays.",
+      "emotion": "suspicious",
+      "gesture": "point",
+      "listenerEmotion": "nervous",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "janet",
+      "text": "Janet should mind her own business.",
+      "emotion": "angry",
+      "gesture": "point",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "janet",
+      "listener": "martin",
+      "text": "I am minding it. Loudly.",
+      "emotion": "smug",
+      "gesture": "cross_arms",
+      "listenerEmotion": "angry",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "Who is she, Martin?",
+      "emotion": "angry",
+      "gesture": "lean_in",
+      "listenerEmotion": "nervous",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "It's not a she.",
+      "emotion": "nervous",
+      "gesture": "hands_up",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "It's a slimming club.",
+      "emotion": "awkward",
+      "gesture": "shrug",
+      "listenerEmotion": "suspicious",
+      "pauseAfter": 0.2
+    },
+    {
+      "speaker": "kevin",
+      "listener": "sandra",
+      "text": "And I'm the group leader.",
+      "emotion": "smug",
+      "gesture": "explain",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 0.3,
+      "enter": true,
+      "cast": {
+        "martin": {
+          "emotion": "awkward",
+          "delay": 0.4
+        }
+      }
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "You go to Kevin's slimming club?",
+      "emotion": "shocked",
+      "gesture": "point",
+      "listenerEmotion": "awkward",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "kevin",
+      "listener": "sandra",
+      "text": "Every Thursday. He cries at the scales.",
+      "emotion": "smug",
+      "gesture": "nod",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 0.3,
+      "cast": {
+        "martin": {
+          "emotion": "angry",
+          "delay": 1.0
+        }
+      }
+    },
+    {
+      "speaker": "martin",
+      "listener": "kevin",
+      "text": "That was hay fever.",
+      "emotion": "angry",
+      "gesture": "cross_arms",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "janet",
+      "listener": "martin",
+      "text": "Indoors? In November?",
+      "emotion": "deadpan",
+      "gesture": "head_shake",
+      "listenerEmotion": "nervous",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "kevin",
+      "listener": "sandra",
+      "text": "He's put on four pounds since September.",
+      "emotion": "smug",
+      "gesture": "explain",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "How have you gained weight at a slimming club?",
+      "emotion": "suspicious",
+      "gesture": "hands_up",
+      "listenerEmotion": "nervous",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "The biscuits at the break are very good.",
+      "emotion": "innocent",
+      "gesture": "explain",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "kevin",
+      "listener": "martin",
+      "text": "There are no biscuits, Martin.",
+      "emotion": "deadpan",
+      "gesture": "head_shake",
+      "listenerEmotion": "nervous",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "kevin",
+      "text": "There are if you bring your own.",
+      "emotion": "smug",
+      "gesture": "lean_in",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 1.4,
+      "listenerDelay": "end",
+      "reaction": true,
+      "cast": {
+        "sandra": {
+          "emotion": "shocked",
+          "delay": 0.7
+        },
+        "janet": {
+          "emotion": "shocked",
+          "delay": 0.7
+        }
+      }
+    }
+  ]
+}
