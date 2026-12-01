@@ -2,6 +2,8 @@
 // window.__portrait.render(preset, specs) poses the cast directly (no timeline) and frames their faces.
 import * as THREE from "three";
 import { Character } from "/engine/characters/Character.js";
+import { Cat } from "/engine/characters/Cat.js";
+import { CAT_GESTURES } from "/engine/animation/catGestures.js";
 import { expression } from "/engine/animation/expressions.js";
 import { GESTURES } from "/engine/animation/gestures.js";
 
@@ -32,7 +34,8 @@ function pose(name, over = {}, gesture, near = 1) {
   const e = expression(name);
   const p = { lean: e.lean || 0, twist: 0, sway: 0, headX: e.headX || 0, headY: 0, headZ: e.headZ || 0, arms: { 1: { ...REST_ARM }, [-1]: { ...REST_ARM } } };
   if (gesture) {
-    const g = GESTURES[gesture](0.6, { partnerAngle: 0.6 * near, near, far: -near });
+    const g = (GESTURES[gesture] || CAT_GESTURES[gesture])(0.6, { partnerAngle: 0.6 * near, near, far: -near });
+    if (g.cat) p.cat = { ...g.cat };
     for (const k of ["lean", "twist", "headX", "headY", "headZ"]) if (g[k] != null) p[k] += g[k];
     for (const s of [1, -1]) if (g.arms?.[s]) p.arms[s] = { ...REST_ARM, ...g.arms[s] };
   }
@@ -49,10 +52,10 @@ async function render(preset, specs) {
   cast = [];
   const heads = [];
   for (const m of preset.cast) {
-    const ch = new Character({ name: m.id, ...specs[m.id] });
+    const sp = specs[m.id], ch = sp.kind === "cat" ? new Cat({ name: m.id, ...sp }) : new Character({ name: m.id, ...sp });
     ch.root.position.set(m.x || 0, 0, m.z || 0); ch.root.rotation.y = m.rotY || 0;
     scene.add(ch.root); cast.push(ch);
-    ch.apply(pose(m.emotion, m.pose, m.gesture, m.x > 0 ? -1 : 1), face(m.emotion, m.face));
+    ch.apply(pose(m.emotion, m.pose, m.gesture, m.x > 0 ? -1 : 1), face(m.emotion, m.face), m.t ?? 0.6);
     scene.updateMatrixWorld(true);
     heads.push(ch.headWorld(new THREE.Vector3()));
   }
@@ -71,7 +74,7 @@ async function render(preset, specs) {
     const ch = cast[i], local = ch.root.worldToLocal(camera.position.clone()), hd = ch.root.worldToLocal(heads[i].clone());
     const p = pose(m.emotion, m.pose, m.gesture, m.x > 0 ? -1 : 1);
     const yawC = Math.atan2(local.x - hd.x, local.z - hd.z), pitchC = Math.atan2(local.y - hd.y, Math.hypot(local.x - hd.x, local.z - hd.z));
-    ch.apply(p, face(m.emotion, { eyeYaw: THREE.MathUtils.clamp(yawC - p.headY - p.twist, -0.5, 0.5), eyePitch: THREE.MathUtils.clamp(pitchC + p.headX * 0.8, -0.35, 0.35), ...m.face }));
+    ch.apply(p, face(m.emotion, { eyeYaw: THREE.MathUtils.clamp(yawC - p.headY - p.twist, -0.5, 0.5), eyePitch: THREE.MathUtils.clamp(pitchC + p.headX * 0.8, -0.35, 0.35), ...m.face }), m.t ?? 0.6);
   }
 
   document.getElementById("bg").style.background = preset.bg;

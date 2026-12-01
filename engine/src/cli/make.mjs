@@ -13,7 +13,7 @@ import { renderVideo, renderStills } from "../render/capture.mjs";
 
 const args = process.argv.slice(2);
 const epFile = args.find((a) => a.endsWith(".json")) || "episodes/ep001-biscuit.json";
-const flag = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] ?? true : null; };
+const flag = (n) => { const i = args.indexOf(n); if (i < 0) return null; const v = args[i + 1]; return v == null || v.startsWith("--") ? true : v; };
 
 const t0 = Date.now();
 const ep = loadEpisode(path.resolve(epFile));

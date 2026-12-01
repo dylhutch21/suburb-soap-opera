@@ -4,6 +4,7 @@
 import * as THREE from "three";
 import { buildEnvironment } from "/engine/environments/index.js";
 import { Character } from "/engine/characters/Character.js";
+import { Cat } from "/engine/characters/Cat.js";
 import { Performer } from "/engine/animation/Performer.js";
 import { Director } from "/engine/camera/Director.js";
 import { Captions } from "/engine/ui/Captions.js";
@@ -32,21 +33,23 @@ const eyeLight = new THREE.PointLight("#fff2e0", 1.4, 6, 1.2); eyeLight.position
 const env = buildEnvironment(scene, tl.environment);
 
 // cast
-const chars = {}, heads = {}, facing = {}, performers = {};
+const chars = {}, heads = {}, facing = {}, performers = {}, scales = {};
 for (const [id, c] of Object.entries(tl.cast)) {
-  const ch = new Character({ name: id, ...c.spec });
+  const ch = c.spec.kind === "cat" ? new Cat({ name: id, ...c.spec }) : new Character({ name: id, ...c.spec });
   const seat = env.seats[c.seat] || Object.values(env.seats)[Object.keys(chars).length];
   ch.root.position.copy(seat.position); ch.root.rotation.y = seat.rotationY;
   scene.add(ch.root); chars[id] = ch;
 }
 scene.updateMatrixWorld(true);
 const ids = Object.keys(chars);
+const people = ids.filter((id) => !tl.cast[id].spec.silent); // speaking cast; silent ones (Brian) just watch
 for (const id of ids) {
   heads[id] = chars[id].headWorld(new THREE.Vector3());
   facing[id] = new THREE.Vector3(Math.sin(chars[id].root.rotation.y), 0, Math.cos(chars[id].root.rotation.y));
+  scales[id] = chars[id].headR / 0.2; // small heads (the cat) get a proportionally closer camera
 }
 const resolveTarget = (name, self) => {
-  if (name === "__partner__") return heads[ids.find((i) => i !== self)];
+  if (name === "__partner__") return heads[people.find((i) => i !== self)];
   if (name === "camera") return camera.position;
   return heads[name];
 };
@@ -55,7 +58,7 @@ for (const id of ids) {
   performers[id].restHeadLocal = chars[id].root.worldToLocal(heads[id].clone());
 }
 
-const director = new Director(camera, tl.shots, { heads, facing, hints: env.cameraHints });
+const director = new Director(camera, tl.shots, { heads, facing, scales, hints: env.cameraHints });
 const captions = new Captions(document.getElementById("captions"), tl.captions, tl.captionStyle);
 
 function renderAt(t) {

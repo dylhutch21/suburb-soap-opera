@@ -26,7 +26,9 @@ export async function buildTimeline(ep, { log = console.log } = {}) {
   const outDir = path.join(paths.build, ep.id);
   fs.mkdirSync(outDir, { recursive: true });
   const castIds = Object.keys(ep.cast);
-  const otherOf = (id) => castIds.find((c) => c !== id);
+  const people = castIds.filter((id) => !ep.cast[id].spec.silent); // silent cast (Brian the cat) never speaks or "listens"
+  const silent = castIds.filter((id) => ep.cast[id].spec.silent);
+  const otherOf = (id) => people.find((c) => c !== id);
 
   // 1. voice + align every dialogue beat
   // "say" (optional) is a phonetic respelling for the voice; captions always show "text"
@@ -107,11 +109,12 @@ export async function buildTimeline(ep, { log = console.log } = {}) {
     const at = +t.toFixed(3);
     if (b.action && speaker) {
       if (b.action === "glitch") tracks[speaker].glitch.push({ t: at, freeze: b.freeze ?? 1, glitch: b.glitch ?? 1.3, settle: b.settle ?? 0.45, tilt: b.tilt ?? 0.75 });
-      actions.push({ index: i, action: b.action, speaker, listener, start: at, end: +(t + d).toFixed(3), shot: b.shot, shotDelay: b.shotDelay ?? 0 });
+      else tracks[speaker].gesture.push({ t: at, name: b.action, hold: Math.max(0.3, d - 0.35) }); // e.g. Brian hisses during a held beat
+      actions.push({ index: i, action: b.action, speaker, listener, start: at, end: +(t + d).toFixed(3), shot: b.shot ?? (silent.includes(speaker) ? "cu" : undefined), shotDelay: b.shotDelay ?? 0 });
     }
     if (speaker) {
       if (b.emotion) tracks[speaker].emotion.push({ t: at, v: b.emotion });
-      if (b.gesture) tracks[speaker].gesture.push({ t: +(at + (b.gestureDelay ?? 0.05)).toFixed(3), name: b.gesture, hold: b.gestureHold ?? Math.max(0.6, d - 0.3) });
+      if (b.gesture && !b.action) tracks[speaker].gesture.push({ t: +(at + (b.gestureDelay ?? 0.05)).toFixed(3), name: b.gesture, hold: b.gestureHold ?? Math.max(0.6, d - 0.3) });
       tracks[speaker].look.push({ t: at, target: b.look || listener });
     }
     if (listener && tracks[listener]) {
@@ -121,13 +124,19 @@ export async function buildTimeline(ep, { log = console.log } = {}) {
       if (b.listenerGesture) tracks[listener].gesture.push({ t: lt, name: b.listenerGesture, hold: b.listenerGestureHold ?? Math.max(0.6, d - 0.2) });
       tracks[listener].look.push({ t: at, target: b.listenerLook || speaker });
     }
+    // silent cast watch whoever is talking (cats follow the noise) unless directed otherwise
+    for (const cid of silent) if (cid !== speaker && !b.cast?.[cid]?.look) tracks[cid].look.push({ t: +(at + 0.2).toFixed(3), target: speaker });
     for (const [cid, dir] of Object.entries(b.cast || {})) { // free-form per-character directions
-      if (dir.emotion) tracks[cid].emotion.push({ t: +(at + (dir.delay ?? 0)).toFixed(3), v: dir.emotion });
-      if (dir.gesture) tracks[cid].gesture.push({ t: +(at + (dir.delay ?? 0)).toFixed(3), name: dir.gesture, hold: dir.hold ?? 1 });
+      const dt = +(at + (dir.delay ?? 0)).toFixed(3);
+      if (dir.emotion) tracks[cid].emotion.push({ t: dt, v: dir.emotion });
+      if (dir.gesture) tracks[cid].gesture.push({ t: dt, name: dir.gesture, hold: dir.hold ?? 1 });
+      if (dir.look) tracks[cid].look.push({ t: dt, target: dir.look });
     }
     t += d + (i < ep.beats.length - 1 ? pauses[i] : 0);
   });
 
+  // events can arrive out of order (delays, per-cast directions); performers expect time order
+  for (const tr of Object.values(tracks)) for (const k of ["emotion", "gesture", "look"]) tr[k].sort((a, b) => a.t - b.t);
   // normalise envelopes per character
   for (const tr of Object.values(tracks)) {
     const vals = Array.from(tr.env).filter((v) => v > 1e-4).sort((a, b) => a - b);

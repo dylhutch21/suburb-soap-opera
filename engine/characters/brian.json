@@ -1,0 +1,14 @@
+{
+  "name": "Brian",
+  "kind": "cat",
+  "silent": true,
+  "seed": "brian-01",
+  "fur": "#e48a3a",
+  "stripes": "#b35a22",
+  "belly": "#f7ecd9",
+  "eyes": "#a9c94a",
+  "nose": "#e8899a",
+  "collar": "#3d6fb0",
+  "tag": "#f2c94c",
+  "size": 1.1
+}

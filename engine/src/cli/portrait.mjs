@@ -8,7 +8,8 @@ import { startServer } from "../server/serve.mjs";
 import { paths } from "../config.mjs";
 import { PRESETS } from "../branding/pfpPresets.mjs";
 
-const specs = Object.fromEntries(["martin", "sandra"].map((id) => [id, JSON.parse(fs.readFileSync(path.join(paths.root, "characters", `${id}.json`), "utf8"))]));
+const charDir = path.join(paths.root, "characters");
+const specs = Object.fromEntries(fs.readdirSync(charDir).filter((f) => f.endsWith(".json")).map((f) => [path.basename(f, ".json"), JSON.parse(fs.readFileSync(path.join(charDir, f), "utf8"))]));
 const want = process.argv.slice(2);
 const list = Object.entries(PRESETS).filter(([n]) => !want.length || want.includes(n));
 const outDir = path.join(paths.root, "output", "branding");

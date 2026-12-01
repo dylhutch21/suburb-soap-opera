@@ -10,8 +10,8 @@ const SHOT = { mcu: { dist: 3.1, fov: 30, side: 0.5, frame: 0.42 }, cu: { dist: 
 const UP = new THREE.Vector3(0, 1, 0);
 
 export class Director {
-  constructor(camera, shots, { heads, facing, hints }) {
-    this.camera = camera; this.shots = shots; this.heads = heads; this.facing = facing; this.hints = hints;
+  constructor(camera, shots, { heads, facing, hints, scales = {} }) {
+    this.camera = camera; this.shots = shots; this.heads = heads; this.facing = facing; this.hints = hints; this.scales = scales;
     this.current = null;
   }
   shotAt(t) { return this.shots.find((s) => t >= s.start && t < s.end) || this.shots.at(-1); }
@@ -31,7 +31,7 @@ export class Director {
       const A = this.heads[s.target].clone(), B = this.heads[s.other] ? this.heads[s.other].clone() : A.clone().add(new THREE.Vector3(1, 0, 0));
       const toOther = B.clone().sub(A).setY(0).normalize();
       const dir = this.facing[s.target].clone().multiplyScalar(1).add(toOther.multiplyScalar(cfg.side)).normalize();
-      const dist = cfg.dist * lerp(1, 0.9, p);
+      const dist = cfg.dist * lerp(1, 0.9, p) * Math.max(0.8, this.scales[s.target] ?? 1);
       pos.copy(A).addScaledVector(dir, dist); pos.y = A.y + 0.04;
       fov = cfg.fov;
       const half = Math.tan(THREE.MathUtils.degToRad(fov / 2)) * dist;

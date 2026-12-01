@@ -1,6 +1,7 @@
 // Enforces the [checked] rules in SCRIPT_GUIDE.md before any audio or frames are made.
 import { EXPRESSIONS } from "../../web/engine/animation/expressions.js";
 import { GESTURES } from "../../web/engine/animation/gestures.js";
+import { CAT_GESTURES } from "../../web/engine/animation/catGestures.js";
 
 export const RULES = {
   maxProfanity: 1,        // "fuck"/"fucking" per video
@@ -14,7 +15,13 @@ export const RULES = {
 };
 export const PROFANITY = /\bf+u+c+k+\w*/gi;
 const SHOTS = ["wide", "two", "mcu", "cu", "xcu", "full"];
-const ACTIONS = ["glitch"];
+// environments and their seat / spot names (keep in sync with web/engine/environments/*.js)
+const ENVIRONMENTS = {
+  livingRoom: ["sofa", "sofaLeft", "armchair", "rug", "coffeeTable"],
+  garden: ["bench", "benchLeft", "chair", "sofa", "sofaLeft", "armchair", "patio", "table"],
+};
+const ACTIONS = ["glitch"];                                            // human action beats
+const CAT_ACTIONS = Object.keys(CAT_GESTURES).filter((g) => g !== "none"); // what a silent (cat) cast member can do
 
 const words = (t) => t.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 
@@ -22,8 +29,12 @@ const words = (t) => t.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).lengt
 export function validateEpisode(ep, rules = RULES) {
   const errors = [], warnings = [];
   const cast = Object.keys(ep.cast || {});
+  const isCat = (id) => !!ep.cast?.[id]?.spec?.silent;
   const dialogue = (ep.beats || []).filter((b) => b.text);
   if (!dialogue.length) errors.push("script has no dialogue beats");
+  const env = ep.environment?.type || "livingRoom";
+  if (!ENVIRONMENTS[env]) errors.push(`unknown environment "${env}" (use: ${Object.keys(ENVIRONMENTS).join(", ")})`);
+  else for (const [id, c] of Object.entries(ep.cast || {})) if (c.seat && !ENVIRONMENTS[env].includes(c.seat)) errors.push(`${id}: no seat "${c.seat}" in ${env} (use: ${ENVIRONMENTS[env].join(", ")})`);
 
   let swears = 0, totalWords = 0, holdSecs = 0;
   ep.beats.forEach((b, i) => {
@@ -32,11 +43,18 @@ export function validateEpisode(ep, rules = RULES) {
     for (const [key, val] of [["emotion", b.emotion], ["listenerEmotion", b.listenerEmotion], ...Object.values(b.cast || {}).map((d) => ["cast.emotion", d.emotion])]) {
       if (val && !EXPRESSIONS[val]) errors.push(`${at}: unknown ${key} "${val}" (use: ${Object.keys(EXPRESSIONS).join(", ")})`);
     }
-    for (const [key, val] of [["gesture", b.gesture], ["listenerGesture", b.listenerGesture], ...Object.values(b.cast || {}).map((d) => ["cast.gesture", d.gesture])]) {
+    for (const [key, val] of [["gesture", b.gesture], ["listenerGesture", b.listenerGesture]]) {
       if (val && !GESTURES[val]) errors.push(`${at}: unknown ${key} "${val}" (use: ${Object.keys(GESTURES).join(", ")})`);
     }
+    for (const [cid, d] of Object.entries(b.cast || {})) {
+      if (!cast.includes(cid)) { errors.push(`${at}: cast direction for "${cid}", who isn't in cast`); continue; }
+      const lib = isCat(cid) ? CAT_GESTURES : GESTURES;
+      if (d.gesture && !lib[d.gesture]) errors.push(`${at}: unknown gesture "${d.gesture}" for ${cid} (use: ${Object.keys(lib).join(", ")})`);
+    }
+    if (b.speaker && isCat(b.speaker) && b.text) errors.push(`${at}: ${b.speaker} is a cat and can't talk. Use an action beat (${CAT_ACTIONS.join(", ")}) or "cast" directions`);
     if (b.action) {
-      if (!ACTIONS.includes(b.action)) errors.push(`${at}: unknown action "${b.action}" (use: ${ACTIONS.join(", ")})`);
+      const allowed = isCat(b.speaker) ? CAT_ACTIONS : ACTIONS;
+      if (!allowed.includes(b.action)) errors.push(`${at}: unknown action "${b.action}" for ${b.speaker} (use: ${allowed.join(", ")})`);
       if (!b.speaker) errors.push(`${at}: action "${b.action}" needs a speaker (the character performing it)`);
       if (b.text) errors.push(`${at}: an action beat can't also have text; split it into two beats`);
       holdSecs += b.action === "glitch" ? (b.freeze ?? 1) + (b.glitch ?? 1.3) + (b.settle ?? 0.45) : b.hold || 1;

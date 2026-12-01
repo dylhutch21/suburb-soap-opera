@@ -68,15 +68,17 @@ export class Performer {
     const near = partnerAngle >= 0 ? 1 : -1, far = -near;
 
     // gestures
-    const pose = { lean: face.lean || 0, twist: 0, sway: 0, headX: face.headX || 0, headY: 0, headZ: face.headZ || 0, arms: { 1: { ...REST_ARM }, [-1]: { ...REST_ARM } } };
+    const pose = { lean: face.lean || 0, twist: 0, sway: 0, headX: face.headX || 0, headY: 0, headZ: face.headZ || 0, arms: { 1: { ...REST_ARM }, [-1]: { ...REST_ARM } }, cat: {} };
+    const lib = this.char.gestures || GESTURES; // cats bring their own gesture library
     const ctx = { partnerAngle, near, far };
     let gestureArms = { 1: 0, [-1]: 0 };
     for (const g of this.track.gesture) {
       const u = t - g.t, end = g.hold + G_IN;
       if (u < 0 || u > end + G_OUT) continue;
       const w = smooth(u / G_IN) * (1 - smooth((u - end) / G_OUT));
-      const fn = GESTURES[g.name] || GESTURES.none, gp = fn(u, ctx);
+      const fn = lib[g.name] || lib.none, gp = fn(u, ctx);
       for (const k of ["lean", "twist", "headX", "headY", "headZ"]) if (gp[k] != null) pose[k] += gp[k] * w;
+      for (const [k, v] of Object.entries(gp.cat || {})) pose.cat[k] = (pose.cat[k] || 0) + v * w;
       for (const s of [1, -1]) {
         const a = gp.arms?.[s]; if (!a) continue;
         const base = pose.arms[s];
@@ -117,7 +119,7 @@ export class Performer {
   update(t) {
     const g = (this.track.glitch || []).find((e) => t >= e.t && t < e.t + e.freeze + e.glitch + e.settle);
     const s = g ? glitchState(this, g, t) : this.compute(t);
-    this.char.apply(s.pose, s.face);
+    this.char.apply(s.pose, s.face, t);
   }
 }
 

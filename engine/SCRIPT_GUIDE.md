@@ -7,8 +7,10 @@ Rules marked **[checked]** are enforced by `src/pipeline/validate.mjs`: a script
 
 - Vertical short-form. **[checked]** Minimum **33 seconds**. The length is chosen per video from **33s, 40s, 50s or 63s** (`format.duration`); don't pick one yourself, use what the brief says.
 - Growth plan: 33s and 40s episodes grow the account; 63s (1:03) episodes are for monetisation once it's big (they clear TikTok's 1-minute minimum for Creator Rewards).
-- Two-hander domestic sketch: two cast members, one reusable environment (currently `livingRoom`).
+- Two-hander domestic sketch: two speaking cast members in one environment.
 - Recurring cast: **Martin** (`martin`, armchair, voice `bm_george`) and **Sandra** (`sandra`, sofa, voice `bf_emma`).
+- **Brian** (`brian`): their ginger tabby cat. Optional; add him when he's part of the joke. **Martin hates Brian** (and Brian knows it); Sandra adores him and always takes his side. Brian never talks.
+- **[checked]** Environments (`environment.type`): `livingRoom` (indoors) and `garden` (the back garden: bench, white plastic patio chair, fence, washing line, gnome). Both use the same seat names (`sofa`, `sofaLeft`, `armchair`), so a script can switch between them by changing only the type.
 
 ## Voice and tone
 
@@ -59,6 +61,20 @@ Every dialogue beat sets:
 - **[checked]** `say` (optional): a phonetic respelling when the voice gets a word wrong, e.g. `"text": "That's where crumbs live.", "say": "That's where crumbs liv."` (verb "live", not "live music"). Captions still show `text`; word counts must match.
 - **[checked]** `shot` (optional override): `wide, two, mcu, cu, xcu, full`. Normally leave it to the automatic director; use `mcu` for variety mid-sketch and `xcu` for the punchline.
 - Don't repeat the same gesture on consecutive lines from the same character.
+
+## Brian the cat
+
+```json
+"cast": { "martin": {...}, "sandra": {...}, "brian": { "character": "brian", "seat": "rug", "emotion": "smug" } }
+```
+
+- **Where he sits** (`seat`): `rug` or `coffeeTable` in the living room, `patio` or `table` in the garden, or `sofaLeft` (next to Sandra) in either.
+- **[checked]** He can't have `text`. He performs **action beats** in the gaps between lines; the camera cuts to him automatically:
+  `{ "speaker": "brian", "action": "hiss", "hold": 1.3, "emotion": "angry", "listenerEmotion": "shocked" }`
+  (the listener is Martin by default, so `listenerEmotion` is Martin's reaction).
+- **[checked]** Cat actions: `hiss` (arched back, ears flat, fangs, puffed tail), `meow` (silent, mouth open), `groom` (licks paw), `tail_flick` (annoyed), `sleep`, `snub` (turns his head away, eyes shut). Emotions are the same list as the humans; `shocked` gives huge round pupils, `smug` half-lidded eyes.
+- **During someone else's line**, direct him with `cast`: `"cast": { "brian": { "gesture": "meow", "delay": 0.9, "hold": 0.8, "emotion": "happy", "look": "martin" } }`.
+- By default he watches whoever is talking. Action time counts against the length budget like any held beat.
 
 ## Example line
 

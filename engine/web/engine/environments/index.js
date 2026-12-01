@@ -1,5 +1,6 @@
 import * as livingRoom from "./livingRoom.js";
-export const ENVIRONMENTS = { livingRoom };
+import * as garden from "./garden.js";
+export const ENVIRONMENTS = { livingRoom, garden };
 export function buildEnvironment(scene, cfg = {}) {
   const env = ENVIRONMENTS[cfg.type || "livingRoom"];
   if (!env) throw new Error(`Unknown environment ${cfg.type}`);

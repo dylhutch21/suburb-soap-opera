@@ -126,6 +126,8 @@ export function build(scene, opts = {}) {
     seats: {
       sofa: seatAnchor(s.group, 0.31, s.seatTop), sofaLeft: seatAnchor(s.group, -0.31, s.seatTop),
       armchair: seatAnchor(a.group, 0, a.seatTop),
+      rug: { position: new THREE.Vector3(0.05, 0.018, 0.62), rotationY: 0 },          // cat spot: on the rug in front of the table
+      coffeeTable: { position: new THREE.Vector3(0.12, 0.36, 0.08), rotationY: 0 },  // cat spot: on the coffee table
     },
     cameraHints: { wide: { position: [0.02, 1.6, 3.6], look: [0.02, 0.72, -0.55], fov: 44 } },
   };
