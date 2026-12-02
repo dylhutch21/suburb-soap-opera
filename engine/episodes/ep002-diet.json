@@ -1,12 +1,7 @@
 {
   "id": "ep002-diet",
   "title": "The Diet",
-  "tags": {
-    "absurdity": 3,
-    "darkness": 1,
-    "mechanism": "false competence",
-    "dynamic": "Martin vs Sandra"
-  },
+  "tags": { "absurdity": 3, "darkness": 1, "relatability": 8, "mechanism": "false competence", "dynamic": "Martin vs Sandra", "subject": "diet and health", "hook": "announcement", "punchline": "doubling down" },
   "format": {
     "width": 1080,
     "height": 1920,

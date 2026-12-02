@@ -1,0 +1,205 @@
+{
+  "id": "ep019-the-risotto",
+  "title": "The Risotto",
+  "tags": {
+    "absurdity": 5,
+    "darkness": 7,
+    "relatability": 3,
+    "mechanism": "dramatic irony",
+    "dynamic": "Martin vs Sandra",
+    "subject": "marriage",
+    "hook": "absurd premise",
+    "punchline": "threat"
+  },
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 40
+  },
+  "environment": {
+    "type": "kitchen"
+  },
+  "cast": {
+    "martin": {
+      "character": "martin",
+      "seat": "chairRight",
+      "emotion": "happy"
+    },
+    "sandra": {
+      "character": "sandra",
+      "seat": "chairLeft",
+      "emotion": "deadpan"
+    }
+  },
+  "captions": {
+    "maxWords": 3,
+    "maxChars": 14,
+    "censor": true
+  },
+  "beats": [
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "Sandra, you've tripled my life insurance. That's so romantic.",
+      "emotion": "happy",
+      "gesture": "explain",
+      "listenerEmotion": "innocent",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "I just want you to be worth something.",
+      "emotion": "innocent",
+      "gesture": "shrug",
+      "listenerEmotion": "happy",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "And you've made me mushroom risotto.",
+      "emotion": "happy",
+      "gesture": "point",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "I picked the mushrooms myself. From the woods.",
+      "emotion": "smug",
+      "gesture": "nod",
+      "listenerEmotion": "happy",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "Which woods?",
+      "emotion": "innocent",
+      "gesture": "lean_in",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "The ones with the warning signs.",
+      "emotion": "deadpan",
+      "gesture": "explain",
+      "listenerEmotion": "happy",
+      "pauseAfter": 0.3,
+      "listenerDelay": "end"
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "You do spoil me.",
+      "emotion": "happy",
+      "gesture": "hands_up",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "Eat it all up. Don't let Brian have any.",
+      "emotion": "deadpan",
+      "gesture": "point",
+      "listenerEmotion": "happy",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "Why haven't you got any mushrooms?",
+      "emotion": "suspicious",
+      "gesture": "lean_in",
+      "listenerEmotion": "innocent",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "I'm allergic. Since Tuesday.",
+      "emotion": "innocent",
+      "gesture": "shrug",
+      "listenerEmotion": "suspicious",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "That's when you bought Widowhood for Beginners.",
+      "emotion": "suspicious",
+      "gesture": "point",
+      "listenerEmotion": "awkward",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "It's for Janet. She's thinking ahead.",
+      "emotion": "awkward",
+      "gesture": "cross_arms",
+      "listenerEmotion": "suspicious",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "Kevin's never been healthier. He's doing parkrun.",
+      "emotion": "suspicious",
+      "gesture": "head_shake",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "So are you.",
+      "emotion": "deadpan",
+      "gesture": "nod",
+      "listenerEmotion": "happy",
+      "pauseAfter": 0.3,
+      "listenerDelay": "end"
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "Honestly, Sandra. I'm the luckiest man alive.",
+      "emotion": "happy",
+      "gesture": "explain",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "For now.",
+      "emotion": "smug",
+      "look": "camera",
+      "gesture": "cross_arms",
+      "gestureHold": 0.8,
+      "shot": "xcu",
+      "pauseAfter": 0.3,
+      "pauseFixed": true
+    },
+    {
+      "speaker": "martin",
+      "action": "glitch",
+      "freeze": 0.7,
+      "glitch": 1.4,
+      "settle": 0.4,
+      "shot": "full",
+      "shotDelay": 0.7,
+      "listener": "sandra",
+      "listenerEmotion": "smug",
+      "listenerDelay": 0.5,
+      "pauseAfter": 0.4,
+      "pauseFixed": true
+    }
+  ]
+}

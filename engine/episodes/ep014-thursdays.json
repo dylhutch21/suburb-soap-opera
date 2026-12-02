@@ -1,12 +1,7 @@
 {
   "id": "ep014-thursdays",
   "title": "Thursdays",
-  "tags": {
-    "absurdity": 4,
-    "darkness": 4,
-    "mechanism": "misdirection",
-    "dynamic": "Martin vs Kevin"
-  },
+  "tags": { "absurdity": 4, "darkness": 4, "relatability": 4, "mechanism": "misdirection", "dynamic": "Martin vs Kevin", "subject": "secrets and lies", "hook": "rumour", "punchline": "callback" },
   "format": {
     "width": 1080,
     "height": 1920,

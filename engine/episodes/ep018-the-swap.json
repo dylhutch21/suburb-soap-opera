@@ -1,0 +1,187 @@
+{
+  "id": "ep018-the-swap",
+  "title": "The Swap",
+  "tags": {
+    "absurdity": 4,
+    "darkness": 3,
+    "relatability": 6,
+    "mechanism": "casual insanity",
+    "dynamic": "Sandra and Janet",
+    "subject": "marriage",
+    "hook": "absurd premise",
+    "punchline": "topper"
+  },
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 33
+  },
+  "environment": {
+    "type": "garden",
+    "options": {
+      "washingLine": false
+    }
+  },
+  "cast": {
+    "martin": {
+      "character": "martin",
+      "seat": "bench",
+      "emotion": "neutral"
+    },
+    "sandra": {
+      "character": "sandra",
+      "seat": "chair",
+      "emotion": "neutral"
+    },
+    "janet": {
+      "character": "janet",
+      "seat": "fenceLeft",
+      "emotion": "smug"
+    }
+  },
+  "captions": {
+    "maxWords": 3,
+    "maxChars": 14,
+    "censor": true
+  },
+  "beats": [
+    {
+      "speaker": "janet",
+      "listener": "sandra",
+      "text": "Sandra. I'll swap you Kevin for Martin. Straight swap.",
+      "emotion": "smug",
+      "gesture": "lean_in",
+      "listenerEmotion": "suspicious",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "janet",
+      "text": "What's wrong with Kevin?",
+      "emotion": "suspicious",
+      "gesture": "cross_arms",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "janet",
+      "listener": "sandra",
+      "text": "He snores. And he's started cutting his own hair.",
+      "emotion": "deadpan",
+      "gesture": "shrug",
+      "listenerEmotion": "awkward",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "janet",
+      "text": "Martin keeps a spreadsheet of the gas meter.",
+      "emotion": "deadpan",
+      "gesture": "explain",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "It's called budgeting, Sandra.",
+      "emotion": "smug",
+      "gesture": "cross_arms",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "janet",
+      "listener": "sandra",
+      "text": "Does he do DIY?",
+      "emotion": "innocent",
+      "gesture": "point",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "janet",
+      "text": "He thinks he does.",
+      "emotion": "smug",
+      "gesture": "nod",
+      "listenerEmotion": "happy",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "I'm sitting right here.",
+      "emotion": "angry",
+      "gesture": "hands_up",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "janet",
+      "listener": "sandra",
+      "text": "Does the chair come with him?",
+      "emotion": "innocent",
+      "gesture": "point",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "janet",
+      "text": "The chair's extra.",
+      "emotion": "deadpan",
+      "gesture": "shrug",
+      "listenerEmotion": "nervous",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "janet",
+      "text": "I'm not being swapped like a fridge.",
+      "emotion": "angry",
+      "gesture": "point",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "janet",
+      "listener": "sandra",
+      "text": "Final offer. Kevin and a strimmer.",
+      "emotion": "smug",
+      "gesture": "explain",
+      "listenerEmotion": "suspicious",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "janet",
+      "text": "Deal.",
+      "emotion": "happy",
+      "gesture": "nod",
+      "listenerEmotion": "happy",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "Sandra!",
+      "emotion": "shocked",
+      "gesture": "hands_up",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "janet",
+      "listener": "sandra",
+      "text": "Plus fifty quid. From you.",
+      "emotion": "smug",
+      "gesture": "cross_arms",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 1.5,
+      "listenerDelay": "end",
+      "reaction": true
+    }
+  ]
+}

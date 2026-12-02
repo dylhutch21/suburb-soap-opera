@@ -1,12 +1,7 @@
 {
   "id": "ep010-yoghurt",
   "title": "The Yoghurt",
-  "tags": {
-    "absurdity": 4,
-    "darkness": 2,
-    "mechanism": "false competence",
-    "dynamic": "Martin vs Sandra"
-  },
+  "tags": { "absurdity": 4, "darkness": 2, "relatability": 8, "mechanism": "false competence", "dynamic": "Martin vs Sandra", "subject": "food", "hook": "accusation", "punchline": "threat" },
   "format": {
     "width": 1080,
     "height": 1920,

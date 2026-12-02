@@ -1,12 +1,7 @@
 {
   "id": "ep011-the-fence",
   "title": "The Fence",
-  "tags": {
-    "absurdity": 5,
-    "darkness": 4,
-    "mechanism": "escalation",
-    "dynamic": "Martin vs Kevin"
-  },
+  "tags": { "absurdity": 5, "darkness": 4, "relatability": 6, "mechanism": "escalation", "dynamic": "Martin vs Kevin", "subject": "neighbour feud", "hook": "accusation", "punchline": "threat" },
   "format": {
     "width": 1080,
     "height": 1920,

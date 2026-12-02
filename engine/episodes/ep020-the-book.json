@@ -1,0 +1,220 @@
+{
+  "id": "ep020-the-book",
+  "title": "The Book",
+  "tags": {
+    "absurdity": 6,
+    "darkness": 4,
+    "relatability": 6,
+    "mechanism": "visual contradiction",
+    "dynamic": "Martin vs Brian",
+    "subject": "the cat",
+    "hook": "announcement",
+    "punchline": "doubling down"
+  },
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 33
+  },
+  "environment": {
+    "type": "livingRoom",
+    "options": {
+      "props": [
+        "book"
+      ]
+    }
+  },
+  "cast": {
+    "martin": {
+      "character": "martin",
+      "seat": "armchair",
+      "emotion": "smug"
+    },
+    "sandra": {
+      "character": "sandra",
+      "seat": "sofa",
+      "emotion": "deadpan"
+    },
+    "brian": {
+      "character": "brian",
+      "seat": "rug",
+      "emotion": "smug"
+    }
+  },
+  "captions": {
+    "maxWords": 3,
+    "maxChars": 14,
+    "censor": true
+  },
+  "beats": [
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "Sandra, I've read a book. Brian now respects me.",
+      "emotion": "smug",
+      "gesture": "explain",
+      "listenerEmotion": "suspicious",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "What book?",
+      "emotion": "suspicious",
+      "gesture": "cross_arms",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "Dominate Your Cat. Forty quid from a man in a car park.",
+      "emotion": "smug",
+      "gesture": "nod",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3,
+      "listenerDelay": "end",
+      "shot": "insert",
+      "shotTarget": "book"
+    },
+    {
+      "speaker": "martin",
+      "listener": "brian",
+      "text": "Watch this. Brian. Come.",
+      "emotion": "smug",
+      "gesture": "point",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "brian",
+      "listener": "martin",
+      "action": "snub",
+      "hold": 1.2,
+      "emotion": "smug",
+      "listenerEmotion": "awkward",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "He's processing.",
+      "emotion": "awkward",
+      "gesture": "hands_up",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "He's ignoring you.",
+      "emotion": "deadpan",
+      "gesture": "shrug",
+      "listenerEmotion": "awkward",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "brian",
+      "text": "Brian. Sit.",
+      "emotion": "angry",
+      "gesture": "point",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "brian",
+      "listener": "martin",
+      "action": "groom",
+      "hold": 1.3,
+      "emotion": "smug",
+      "listenerEmotion": "angry",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "See? He's sitting.",
+      "emotion": "smug",
+      "gesture": "explain",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "He was already sitting.",
+      "emotion": "deadpan",
+      "gesture": "head_shake",
+      "listenerEmotion": "awkward",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "brian",
+      "text": "Brian. Show Daddy some love.",
+      "emotion": "nervous",
+      "gesture": "lean_in",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "brian",
+      "listener": "martin",
+      "action": "hiss",
+      "hold": 1.3,
+      "emotion": "angry",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "He's shy in front of you.",
+      "emotion": "awkward",
+      "gesture": "shrug",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "He was sick in your slipper this morning.",
+      "emotion": "deadpan",
+      "gesture": "point",
+      "listenerEmotion": "nervous",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "It's a sign of respect.",
+      "emotion": "smug",
+      "gesture": "cross_arms",
+      "listenerEmotion": "suspicious",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "Says who?",
+      "emotion": "suspicious",
+      "gesture": "lean_in",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "Page four.",
+      "emotion": "smug",
+      "look": "camera",
+      "gesture": "explain",
+      "gestureHold": 1.4,
+      "shot": "xcu",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 1.4
+    }
+  ]
+}

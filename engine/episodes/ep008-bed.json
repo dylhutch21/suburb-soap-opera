@@ -1,12 +1,7 @@
 {
   "id": "ep008-bed",
   "title": "Martin's Side",
-  "tags": {
-    "absurdity": 3,
-    "darkness": 3,
-    "mechanism": "escalation",
-    "dynamic": "Martin vs Brian"
-  },
+  "tags": { "absurdity": 3, "darkness": 3, "relatability": 7, "mechanism": "escalation", "dynamic": "Martin vs Brian", "subject": "the cat", "hook": "complaint", "punchline": "reversal" },
   "format": {
     "width": 1080,
     "height": 1920,

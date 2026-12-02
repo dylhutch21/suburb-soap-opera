@@ -1,4 +1,5 @@
 // Reusable low-poly living room. build() returns seat anchors + camera hints.
+// Options: { props: ["book"] } puts a cheap "Dominate Your Cat" paperback on the coffee table, Martin's end (insert shot).
 import * as THREE from "three";
 import { rng, lerp } from "../util/math.js";
 
@@ -11,7 +12,7 @@ function box(w, h, d, color, pos, rot = [0, 0, 0], parent) {
 
 export const DEFAULTS = {
   wall: "#a9bf9f", wallSide: "#c9b28e", floor: "#b98a5e", skirting: "#f1ebe0", rug: "#c9644f", rugBorder: "#e8d3a8",
-  sofa: "#5d7fa3", armchair: "#c98b4a", wood: "#7a5232", lampShade: "#f4e3bf", sky: "#bfe3ff", seed: 7,
+  sofa: "#5d7fa3", armchair: "#c98b4a", wood: "#7a5232", lampShade: "#f4e3bf", sky: "#bfe3ff", seed: 7, props: [],
 };
 
 function sofa(color, seats = 2) {
@@ -32,6 +33,34 @@ function plant(parent, pos, r) {
     const leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(lerp(0.13, 0.2, r()), 0), M(i % 2 ? "#4f8a4a" : "#6aa35a"));
     leaf.position.set((r() - 0.5) * 0.3, 0.45 + r() * 0.45, (r() - 0.5) * 0.3); leaf.castShadow = true; g.add(leaf);
   }
+}
+
+function bookCover() { // self-published look: loud red, shouty title, clip-art cat, car-park price sticker
+  const c = document.createElement("canvas"); c.width = 384; c.height = 512; const g = c.getContext("2d");
+  g.fillStyle = "#d8352a"; g.fillRect(0, 0, 384, 512);
+  g.fillStyle = "#f4c430"; g.fillRect(0, 0, 384, 26); g.fillRect(0, 486, 384, 26);
+  g.fillStyle = "#fff6dc"; g.textAlign = "center"; g.font = "900 64px Arial Black, Impact, sans-serif";
+  g.fillText("DOMINATE", 192, 104); g.fillText("YOUR CAT", 192, 172);
+  g.fillStyle = "#f4c430"; g.font = "bold 22px Arial, sans-serif"; g.fillText("BE THE ALPHA. IN 7 DAYS.", 192, 212);
+  g.fillStyle = "#1d1d1d"; // cat silhouette
+  g.beginPath(); g.ellipse(192, 380, 78, 62, 0, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.arc(192, 290, 48, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.moveTo(150, 268); g.lineTo(158, 222); g.lineTo(184, 252); g.fill();
+  g.beginPath(); g.moveTo(234, 268); g.lineTo(226, 222); g.lineTo(200, 252); g.fill();
+  g.lineWidth = 16; g.strokeStyle = "#1d1d1d"; g.lineCap = "round"; g.beginPath(); g.moveTo(262, 410); g.quadraticCurveTo(320, 400, 306, 330); g.stroke();
+  g.fillStyle = "#f4c430"; g.beginPath(); g.arc(174, 288, 8, 0, Math.PI * 2); g.arc(210, 288, 8, 0, Math.PI * 2); g.fill();
+  g.fillStyle = "#fff6dc"; g.font = "bold 20px Arial, sans-serif"; g.fillText("by G. Pratt", 192, 474);
+  g.save(); g.translate(318, 300); g.rotate(0.25); // price sticker
+  g.fillStyle = "#fff"; g.beginPath(); g.arc(0, 0, 40, 0, Math.PI * 2); g.fill();
+  g.fillStyle = "#d8352a"; g.font = "900 30px Arial Black, Impact, sans-serif"; g.fillText("£40", 0, 11); g.restore();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+function book(parent, pos, rotY) {
+  const g = new THREE.Group(); g.position.set(...pos); g.rotation.y = rotY; parent.add(g);
+  const pages = M("#f3ecd6"), spine = M("#b52a21"), cover = new THREE.MeshLambertMaterial({ map: bookCover() });
+  const b = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.03, 0.2), [pages, spine, cover, spine, pages, pages]);
+  b.position.y = 0.015; b.castShadow = true; b.receiveShadow = true; g.add(b);
+  return g;
 }
 
 export function build(scene, opts = {}) {
@@ -100,6 +129,12 @@ export function build(scene, opts = {}) {
   const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.1, 0.02, 10), M("#f7f5ef")); plate.position.set(-0.12, 0.37, 0.02); plate.castShadow = true; table.add(plate);
   for (let i = 0; i < 6; i++) box(0.015, 0.01, 0.015, "#b07a3e", [-0.12 + (r() - 0.5) * 0.14, 0.385, 0.02 + (r() - 0.5) * 0.12], [0, r() * 3, 0], table); // crumbs
   const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.04, 0.1, 8), M("#e86f5b")); mug.position.set(0.22, 0.41, -0.05); mug.castShadow = true; table.add(mug);
+  const props = {}, inserts = {};
+  if (o.props.includes("book")) {
+    const p = new THREE.Vector3(0.34, 0.36, 0.2); // world: coffee table, Martin's end, front edge
+    props.book = book(room, p.toArray(), -0.12);
+    inserts.book = { position: [p.x + 0.02, p.y + 0.5, p.z + 0.4], look: [p.x, p.y + 0.02, p.z - 0.01], fov: 36 };
+  }
 
   // seating
   const s = sofa(o.sofa, 2); s.group.position.set(-0.78, 0, -0.8); s.group.rotation.y = 0.62; room.add(s.group);
@@ -129,6 +164,7 @@ export function build(scene, opts = {}) {
       rug: { position: new THREE.Vector3(0.05, 0.018, 0.62), rotationY: 0 },          // cat spot: on the rug in front of the table
       coffeeTable: { position: new THREE.Vector3(0.12, 0.36, 0.08), rotationY: 0 },  // cat spot: on the coffee table
     },
-    cameraHints: { wide: { position: [-0.12, 1.62, 3.75], look: [-0.12, 0.7, -0.6], fov: 47 } },
+    props,
+    cameraHints: { wide: { position: [-0.12, 1.62, 3.75], look: [-0.12, 0.7, -0.6], fov: 47 }, inserts },
   };
 }

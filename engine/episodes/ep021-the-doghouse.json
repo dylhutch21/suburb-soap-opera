@@ -1,0 +1,264 @@
+{
+  "id": "ep021-the-doghouse",
+  "title": "The Doghouse",
+  "tags": {
+    "absurdity": 4,
+    "darkness": 3,
+    "relatability": 8,
+    "mechanism": "literal interpretation",
+    "dynamic": "David exposes the family",
+    "subject": "marriage",
+    "hook": "innocent question",
+    "punchline": "threat"
+  },
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 50
+  },
+  "environment": {
+    "type": "livingRoom"
+  },
+  "cast": {
+    "martin": {
+      "character": "martin",
+      "seat": "armchair",
+      "emotion": "awkward"
+    },
+    "sandra": {
+      "character": "sandra",
+      "seat": "sofa",
+      "emotion": "deadpan"
+    },
+    "david": {
+      "character": "david",
+      "seat": "sofaLeft",
+      "emotion": "happy"
+    },
+    "brian": {
+      "character": "brian",
+      "seat": "rug",
+      "emotion": "smug"
+    }
+  },
+  "captions": {
+    "maxWords": 3,
+    "maxChars": 14,
+    "censor": true
+  },
+  "beats": [
+    {
+      "speaker": "david",
+      "listener": "sandra",
+      "text": "Mum, why did Dad sleep in Brian's bed last night?",
+      "emotion": "happy",
+      "gesture": "explain",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "david",
+      "text": "Your father's in the doghouse.",
+      "emotion": "deadpan",
+      "gesture": "shrug",
+      "listenerEmotion": "awkward",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "david",
+      "listener": "sandra",
+      "text": "But Brian's a cat.",
+      "emotion": "suspicious",
+      "gesture": "shrug",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "david",
+      "text": "He kicked me out at fucking four in the morning.",
+      "emotion": "angry",
+      "gesture": "point",
+      "listenerEmotion": "happy",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "brian",
+      "listener": "martin",
+      "action": "snub",
+      "hold": 1.1,
+      "emotion": "smug",
+      "listenerEmotion": "awkward",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "david",
+      "listener": "martin",
+      "text": "What did you do, Dad?",
+      "emotion": "happy",
+      "gesture": "lean_in",
+      "listenerEmotion": "awkward",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "david",
+      "text": "He opened his big mouth.",
+      "emotion": "deadpan",
+      "gesture": "cross_arms",
+      "listenerEmotion": "awkward",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "david",
+      "listener": "martin",
+      "text": "It's not that big.",
+      "emotion": "suspicious",
+      "gesture": "explain",
+      "listenerEmotion": "awkward",
+      "pauseAfter": 0.3,
+      "look": "martin"
+    },
+    {
+      "speaker": "sandra",
+      "listener": "david",
+      "text": "Big enough to fit his whole foot in.",
+      "emotion": "smug",
+      "gesture": "nod",
+      "listenerEmotion": "awkward",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "I said one thing.",
+      "emotion": "awkward",
+      "gesture": "hands_up",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "You told Janet I'd let myself go.",
+      "emotion": "suspicious",
+      "gesture": "point",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "david",
+      "listener": "sandra",
+      "text": "Go where?",
+      "emotion": "happy",
+      "gesture": "shrug",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "Exactly. She's right here.",
+      "emotion": "happy",
+      "gesture": "explain",
+      "listenerEmotion": "suspicious",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "You're on thin ice.",
+      "emotion": "suspicious",
+      "gesture": "lean_in",
+      "listenerEmotion": "awkward",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "david",
+      "listener": "sandra",
+      "text": "Can I watch him fall in?",
+      "emotion": "happy",
+      "gesture": "lean_in",
+      "listenerEmotion": "smug",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "david",
+      "text": "Front row.",
+      "emotion": "smug",
+      "gesture": "nod",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "sandra",
+      "text": "Fine. I'm sorry.",
+      "emotion": "awkward",
+      "gesture": "hands_up",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "david",
+      "listener": "sandra",
+      "text": "Dad said if he says sorry, you'll melt.",
+      "emotion": "happy",
+      "gesture": "explain",
+      "listenerEmotion": "suspicious",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "Did he now.",
+      "emotion": "suspicious",
+      "gesture": "cross_arms",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 0.3,
+      "look": "martin"
+    },
+    {
+      "speaker": "david",
+      "listener": "sandra",
+      "text": "Are you going to melt, Mum?",
+      "emotion": "happy",
+      "gesture": "shrug",
+      "listenerEmotion": "deadpan",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "sandra",
+      "listener": "martin",
+      "text": "No. Your dad's in Brian's bed till Christmas.",
+      "emotion": "smug",
+      "gesture": "point",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "brian",
+      "listener": "martin",
+      "action": "hiss",
+      "hold": 1.2,
+      "emotion": "smug",
+      "listenerEmotion": "shocked",
+      "pauseAfter": 0.3
+    },
+    {
+      "speaker": "martin",
+      "listener": "brian",
+      "text": "If you shit in there again, you're in huge trouble.",
+      "emotion": "angry",
+      "gesture": "point",
+      "listenerEmotion": "smug",
+      "pauseAfter": 1.4,
+      "look": "camera",
+      "shot": "xcu",
+      "gestureHold": 1.4
+    }
+  ]
+}

@@ -1,12 +1,7 @@
 {
   "id": "ep016-the-hearing",
   "title": "The Hearing",
-  "tags": {
-    "absurdity": 6,
-    "darkness": 4,
-    "mechanism": "role reversal",
-    "dynamic": "Martin vs Brian"
-  },
+  "tags": { "absurdity": 6, "darkness": 4, "relatability": 4, "mechanism": "role reversal", "dynamic": "Martin vs Brian", "subject": "the cat", "hook": "absurd premise", "punchline": "topper" },
   "format": {
     "width": 1080,
     "height": 1920,

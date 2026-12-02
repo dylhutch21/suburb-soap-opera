@@ -11,6 +11,7 @@ import { loadEpisode, buildTimeline } from "../pipeline/timeline.mjs";
 import { validateEpisode } from "../pipeline/validate.mjs";
 import { renderVideo, renderStills } from "../render/capture.mjs";
 import { writeCatalogue } from "../pipeline/tags.mjs";
+import { openDb, syncEpisodes } from "../analytics/store.mjs";
 
 const args = process.argv.slice(2);
 const epFile = args.find((a) => a.endsWith(".json")) || "episodes/ep001-biscuit.json";
@@ -50,4 +51,5 @@ console.log(`✔ ${out} (${((Date.now() - t0) / 1000).toFixed(1)}s total)`);
 // last step, after the video exists: the post caption sits next to it as output/<id>.txt (UTF-8, emojis fine)
 const captionFile = path.join(paths.output, `${ep.id}.txt`);
 writeCatalogue(); // keep output/catalogue.csv current with every render
+syncEpisodes(openDb()); // and classify the episode in the analytics database before it is published
 if (!fs.existsSync(captionFile)) console.log(`→ next: write the post caption to ${captionFile} (see SCRIPT_GUIDE.md "Post caption")`);

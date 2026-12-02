@@ -1,7 +1,7 @@
 {
   "id": "ep005-landing-light",
   "title": "The Landing Light",
-  "tags": { "absurdity": 7, "darkness": 3, "mechanism": "casual insanity", "dynamic": "Martin vs Sandra" },
+  "tags": { "absurdity": 7, "darkness": 3, "relatability": 7, "mechanism": "casual insanity", "dynamic": "Martin vs Sandra", "subject": "household bills", "hook": "accusation", "punchline": "doubling down" },
   "format": { "width": 1080, "height": 1920, "fps": 30, "duration": 35, "maxTail": 2.2 },
   "environment": { "type": "livingRoom", "options": {} },
   "cast": {

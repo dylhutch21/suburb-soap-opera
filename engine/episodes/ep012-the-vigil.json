@@ -1,12 +1,7 @@
 {
   "id": "ep012-the-vigil",
   "title": "The Vigil",
-  "tags": {
-    "absurdity": 6,
-    "darkness": 6,
-    "mechanism": "escalation",
-    "dynamic": "Martin vs Kevin"
-  },
+  "tags": { "absurdity": 6, "darkness": 6, "relatability": 4, "mechanism": "escalation", "dynamic": "Martin vs Kevin", "subject": "neighbour feud", "hook": "mid-situation", "punchline": "callback" },
   "format": {
     "width": 1080,
     "height": 1920,

@@ -1,7 +1,7 @@
 {
   "id": "ep004-bins",
   "title": "The Bin Rota",
-  "tags": { "absurdity": 3, "darkness": 3, "mechanism": "false competence", "dynamic": "Martin vs Sandra" },
+  "tags": { "absurdity": 3, "darkness": 3, "relatability": 9, "mechanism": "false competence", "dynamic": "Martin vs Sandra", "subject": "chores and rotas", "hook": "accusation", "punchline": "doubling down" },
   "format": { "width": 1080, "height": 1920, "fps": 30, "duration": 40, "maxTail": 2.2 },
   "environment": { "type": "livingRoom", "options": {} },
   "cast": {

@@ -1,12 +1,7 @@
 {
   "id": "ep001-biscuit",
   "title": "The Last Biscuit",
-  "tags": {
-    "absurdity": 2,
-    "darkness": 2,
-    "mechanism": "escalation",
-    "dynamic": "Martin vs Sandra"
-  },
+  "tags": { "absurdity": 2, "darkness": 2, "relatability": 8, "mechanism": "escalation", "dynamic": "Martin vs Sandra", "subject": "food", "hook": "accusation", "punchline": "comeback" },
   "format": {
     "width": 1080,
     "height": 1920,

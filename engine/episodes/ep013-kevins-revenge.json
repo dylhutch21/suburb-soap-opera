@@ -1,12 +1,7 @@
 {
   "id": "ep013-kevins-revenge",
   "title": "Kevin's Revenge",
-  "tags": {
-    "absurdity": 5,
-    "darkness": 5,
-    "mechanism": "escalation",
-    "dynamic": "Martin vs Kevin"
-  },
+  "tags": { "absurdity": 5, "darkness": 5, "relatability": 4, "mechanism": "escalation", "dynamic": "Martin vs Kevin", "subject": "neighbour feud", "hook": "accusation", "punchline": "threat" },
   "format": {
     "width": 1080,
     "height": 1920,

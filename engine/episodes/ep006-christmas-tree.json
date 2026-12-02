@@ -1,12 +1,7 @@
 {
   "id": "ep006-christmas-tree",
   "title": "The Christmas Tree",
-  "tags": {
-    "absurdity": 3,
-    "darkness": 2,
-    "mechanism": "misdirection",
-    "dynamic": "Martin vs Sandra"
-  },
+  "tags": { "absurdity": 3, "darkness": 2, "relatability": 7, "mechanism": "misdirection", "dynamic": "Martin vs Sandra", "subject": "occasions and holidays", "hook": "innocent question", "punchline": "callback" },
   "format": {
     "width": 1080,
     "height": 1920,

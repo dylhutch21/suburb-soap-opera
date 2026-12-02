@@ -8,7 +8,8 @@
     "voice": "node src/cli/voice.mjs",
     "preview": "node src/server/serve.mjs",
     "render": "node src/cli/render.mjs",
-    "make": "node src/cli/make.mjs"
+    "make": "node src/cli/make.mjs",
+    "analytics": "node --no-warnings src/cli/analytics.mjs"
   },
   "dependencies": {
     "kokoro-js": "^1.2.1",

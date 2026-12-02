@@ -1,12 +1,7 @@
 {
   "id": "ep009-show-and-tell",
   "title": "Show and Tell",
-  "tags": {
-    "absurdity": 5,
-    "darkness": 4,
-    "mechanism": "horrifying revelation",
-    "dynamic": "David exposes the family"
-  },
+  "tags": { "absurdity": 5, "darkness": 4, "relatability": 5, "mechanism": "horrifying revelation", "dynamic": "David exposes the family", "subject": "school and parenting", "hook": "innocent question", "punchline": "reveal" },
   "format": {
     "width": 1080,
     "height": 1920,

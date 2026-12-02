@@ -62,14 +62,41 @@ Calibration: The Last Biscuit is about 2/2, Kevin's Revenge about 5/5 and The Vi
 **[checked] Tags.** Every episode records its brief in a `tags` block, which the build requires:
 
 ```json
-"tags": { "absurdity": 5, "darkness": 4, "mechanism": "role reversal", "dynamic": "Martin vs Brian" }
+"tags": { "absurdity": 5, "darkness": 4, "relatability": 4, "mechanism": "role reversal", "dynamic": "Martin vs Brian", "subject": "the cat", "hook": "absurd premise", "punchline": "topper" }
 ```
 
 - `absurdity`, `darkness`: whole numbers 1–10 from Dylan's brief.
 - `mechanism`: the main comedy mechanism, written in lower case as in the table above (`escalation`, `horrifying revelation`, `anti-climax`, `literal interpretation`, `dramatic irony`, `role reversal`, `false competence`, `casual insanity`, `visual contradiction`, `misdirection`).
 - `dynamic`: the relationship the episode is about: `Martin vs Sandra`, `Martin vs Brian`, `Martin vs Kevin`, `David exposes the family` or `Sandra and Janet`.
+- `relatability`: 1–10, how familiar the situation is to an ordinary UK household (10 = everyone has had this row; 1 = nobody has).
+- `subject`: what it's about: `food`, `diet and health`, `household bills`, `chores and rotas`, `occasions and holidays`, `the cat`, `school and parenting`, `neighbour feud`, `secrets and lies`, `home and garden` or `marriage`.
+- `hook`: how the first line grabs:
 
-Everything else is worked out from the script: cast combination (e.g. "Martin + Sandra + Brian"), who speaks, set, night or day, length, word count, f-word, mild swears, glitch, props, and whether the video and caption exist. `node src/cli/catalogue.mjs` writes it all to `output/catalogue.csv` (opens in Excel or Google Sheets) and `output/catalogue.json`; every full render refreshes them.
+| Hook | First line | Example |
+|---|---|---|
+| `accusation` | Someone is blamed straight away. | "Sandra. Where's my last biscuit?" |
+| `innocent question` | A harmless question that opens a trapdoor. | "David, how was school today?" |
+| `announcement` | A character declares something. | "Right. I've officially started a diet." |
+| `complaint` | A grievance, often paranoid. | "Why is the cat staring at me?" |
+| `rumour` | Second-hand gossip. | "Janet says you've been seeing someone on Thursdays." |
+| `absurd premise` | The situation itself is already ridiculous. | "Why are you keeping a diary of Kevin's hot tub?" |
+| `mid-situation` | We join something already under way. | "Martin. It's three in the morning." |
+
+- `punchline`: what kind of last line lands it:
+
+| Punchline | What it does | Example |
+|---|---|---|
+| `comeback` | A sharp reply deflates the other person. | "Sandra. You live here." |
+| `doubling down` | Martin digs in after being caught. | "Those are diet crumbs." |
+| `topper` | A last detail makes it worse. | "Four." / "Both slippers." |
+| `callback` | Brings back something from earlier. | "The Victorians didn't have ladders." |
+| `reversal` | The tables turn on the speaker. | "Brian sleeps on the sofa." |
+| `reveal` | New information recasts everything. | "When Kevin got a hot tub." |
+| `confession` | Someone admits something awful. | "I've already done a poo in it." |
+| `threat` | An over-the-top threat. | "I'll make you into a crumble next." |
+| `outburst` | Pent-up feeling explodes. | "I fucking hate that cat. And he knows it." |
+
+Everything else is worked out from the script: cast combination (e.g. "Martin + Sandra + Brian"), who speaks, set, night or day, length, word count, f-word, mild swears, malfunction (a `glitch` action beat; tracked as a test in the weekly review), props, and whether the video and caption exist. `node src/cli/catalogue.mjs` writes it all to `output/catalogue.csv` (opens in Excel or Google Sheets) and `output/catalogue.json`; every full render refreshes them.
 
 ### Characters
 
@@ -183,10 +210,10 @@ The last step, once the full video has rendered: write the TikTok/Instagram capt
 Wait for the last line 😭
 <one specific question that invites comments>
 
-#suburbsoapopera #britishhumour #animation #<tag> #<tag>
+#suburbsoapopera #britishhumour #animation #fyp #<tag>
 ```
 
-Always `#animation`, never `#3danimation`. Don't repeat the video's first line word for word.
+Always `#animation` and `#fyp`, plus one episode-specific tag; never `#3danimation`. Don't repeat the video's first line word for word.
 
 ## Example line
 
@@ -195,3 +222,33 @@ Always `#animation`, never `#3danimation`. Don't repeat the video's first line w
 ```
 
 See `episodes/ep001-biscuit.json` (33s), `ep002-diet.json` (33s) and `ep004-bins.json` (40s) for complete scripts.
+
+## Analytics
+
+Free, local and automatic. It reads TikTok and Instagram numbers from Buffer, stores them in SQLite and writes briefings. `npm run analytics -- <command>` (or `node --no-warnings src/cli/analytics.mjs <command>`):
+
+| Command | What it does |
+|---|---|
+| `collect [--force]` | Fetch from Buffer if due (hourly while a post is under 82h old, else every 6h), update the database and dashboard |
+| `daily` / `weekly` | Write the daily briefing / weekly strategic review (collects first) |
+| `dashboard` | Rebuild `output/analytics/dashboard.html` (opens in any browser, works offline) |
+| `status` | What's collected, each post's 2/24/48/72h numbers, flags |
+| `import <file>` | Load posts saved from the Buffer MCP in a Claude session (when the scheduled collector can't run) |
+| `followers <tiktok\|instagram> <count>` | Record a follower count from the app; Buffer doesn't provide followers |
+| `link <post id> <episode id>` | Fix a post matched to the wrong episode, or not matched |
+| `schedule install [--export-dir <folder>]` / `uninstall` / `status` | The launchd jobs: hourly collection, daily briefing 07:30, weekly review Mondays 07:40. `--export-dir` also copies the latest briefing and review to a folder (e.g. a synced notes folder) |
+
+**Buffer key.** The scheduled jobs use Buffer's API (the same data as the Buffer MCP) with a personal key from Buffer → Settings → API, kept in the macOS Keychain, never in the repo. To store it, run this and paste the key at the prompt: `security add-generic-password -a "$USER" -s suburb-soap-opera-buffer -w`.
+
+**How it works.** Every episode is classified in the database (`output/analytics/analytics.db`) when it renders, before it's published. Each Buffer post is matched to its episode by uploaded file name or the caption's first line, and its tags at publication are frozen. Each Buffer measurement is stored with its age (hours from posting to when Buffer measured it). A post's 2/24/48/72h figures are the measurement nearest each age within a window (1–4h, 18–30h, 42–54h, 66–80h). If there is none, the figure is marked missed or pending; nothing is interpolated. Buffer refreshes about once a day, so 2h is often missed.
+
+**What's measured.**
+- Views, reach (Instagram), share rate, comment rate, like rate, save rate (Instagram), engagement rate, average watch time.
+- Completion: average watch ÷ length. Buffer has no retention curve.
+- Follower conversion: account-level, from recorded follower counts.
+- Breakout: at least 2× the median of the previous 10 posts on the same platform at the same age. Needs 5 earlier posts.
+- "What goes with stronger performance": each tag value against the rest, separately per platform and pooled, with sample sizes. Results are corrected for testing many tags at once, and nothing is judged with fewer than 5 episodes on either side.
+- Darkness vs performance, with posting order held constant, and vs follower growth where follower readings allow.
+- Fatigue: falling runs and heavy rotation. Possible restrictions: failed posts, no numbers after 30h, 24h views under 15% of typical.
+
+All of these are correlations, not causes. **Before pitching a new episode**, read the latest weekly review (or run `status`): mention what the evidence supports and what is still too thin to call, and offer one of its concepts. The suggested mix and concepts are suggestions; Dylan makes the creative calls and approves every script.
