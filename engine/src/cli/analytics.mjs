@@ -14,6 +14,7 @@ import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { paths } from "../config.mjs";
+import { SERIES } from "../series.mjs";
 import { openDb, syncEpisodes, storePosts, logRun, kvGet, kvSet, addFollowers, linkPost, ANALYTICS_DIR, DB_FILE } from "../analytics/store.mjs";
 import { apiKey, fetchPosts, fromFile, ACCOUNT } from "../analytics/buffer.mjs";
 import { analyse, SETTINGS, svcName, postLabel } from "../analytics/analyse.mjs";
@@ -63,7 +64,7 @@ function rebuild() {
 }
 
 const LABELS = { collect: "collect", daily: "daily", weekly: "weekly" };
-const plistPath = (job) => path.join(os.homedir(), "Library/LaunchAgents", `com.suburbsoapopera.analytics.${job}.plist`);
+const plistPath = (job) => path.join(os.homedir(), "Library/LaunchAgents", `${SERIES.scheduleLabel}.${job}.plist`);
 function plist(job, when, exportDir) {
   const logDir = path.join(ANALYTICS_DIR, "logs");
   const x = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -71,7 +72,7 @@ function plist(job, when, exportDir) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-  <key>Label</key><string>com.suburbsoapopera.analytics.${job}</string>
+  <key>Label</key><string>${SERIES.scheduleLabel}.${job}</string>
   <key>ProgramArguments</key><array><string>${x(process.execPath)}</string><string>--no-warnings</string><string>${x(path.join(paths.root, "src/cli/analytics.mjs"))}</string><string>${LABELS[job]}</string></array>
   <key>WorkingDirectory</key><string>${x(paths.root)}</string>
   <key>EnvironmentVariables</key><dict>${Object.entries(env).map(([k, v]) => `<key>${k}</key><string>${x(v)}</string>`).join("")}</dict>
@@ -112,7 +113,7 @@ function schedule(sub) {
   } else {
     for (const job of Object.keys(JOBS)) {
       let state = "not installed";
-      try { const o = execFileSync("launchctl", ["print", `gui/${uid}/com.suburbsoapopera.analytics.${job}`]).toString(); state = (o.match(/last exit code = (.*)/)?.[1] ?? "loaded"); state = `loaded, last exit ${state}`; } catch {}
+      try { const o = execFileSync("launchctl", ["print", `gui/${uid}/${SERIES.scheduleLabel}.${job}`], { stdio: ["ignore", "pipe", "ignore"] }).toString(); state = (o.match(/last exit code = (.*)/)?.[1] ?? "loaded"); state = `loaded, last exit ${state}`; } catch {}
       console.log(`${job.padEnd(8)} ${state}`);
     }
   }

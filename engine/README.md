@@ -12,6 +12,8 @@ node src/server/serve.mjs                                     # live preview: ht
 
 The first run downloads the Kokoro model (~90 MB) from Hugging Face. After that everything works offline. Synthesised lines are cached in `.cache/tts`.
 
+Series-specific settings (name, social account, analytics names, cast and tag vocabulary) live in `series.json`; see SCRIPT_GUIDE.md "Starting a new series" to spin up another show from this engine.
+
 ## Pipeline
 
 1. **Script** (`episodes/*.json`): cast, environment and beats. Each beat sets the speaker, text, emotion, gesture, listener reaction, pause, and optional shot or look overrides.

@@ -12,4 +12,5 @@ export const paths = {
   ttsCache: path.join(ROOT, ".cache", "tts"),
   three: path.join(ROOT, "node_modules", "three"),
 };
-export const SERVER_PORT = Number(process.env.ENGINE_PORT || 5178);
+import { SERIES } from "./series.mjs";
+export const SERVER_PORT = SERIES.port;

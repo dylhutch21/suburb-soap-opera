@@ -67,9 +67,9 @@ Calibration: The Last Biscuit is about 2/2, Kevin's Revenge about 5/5 and The Vi
 
 - `absurdity`, `darkness`: whole numbers 1–10 from Dylan's brief.
 - `mechanism`: the main comedy mechanism, written in lower case as in the table above (`escalation`, `horrifying revelation`, `anti-climax`, `literal interpretation`, `dramatic irony`, `role reversal`, `false competence`, `casual insanity`, `visual contradiction`, `misdirection`).
-- `dynamic`: the relationship the episode is about: `Martin vs Sandra`, `Martin vs Brian`, `Martin vs Kevin`, `David exposes the family` or `Sandra and Janet`.
+- `dynamic`: the relationship the episode is about: `Martin vs Sandra`, `Martin vs Brian`, `Martin vs Kevin`, `David exposes the family` or `Sandra and Janet`. (The list lives in `series.json` → `tags.dynamics`; add a new one there.)
 - `relatability`: 1–10, how familiar the situation is to an ordinary UK household (10 = everyone has had this row; 1 = nobody has).
-- `subject`: what it's about: `food`, `diet and health`, `household bills`, `chores and rotas`, `occasions and holidays`, `the cat`, `school and parenting`, `neighbour feud`, `secrets and lies`, `home and garden` or `marriage`.
+- `subject`: what it's about: `food`, `diet and health`, `household bills`, `chores and rotas`, `occasions and holidays`, `the cat`, `school and parenting`, `neighbour feud`, `secrets and lies`, `home and garden` or `marriage`. (From `series.json` → `tags.subjects`.)
 - `hook`: how the first line grabs:
 
 | Hook | First line | Example |
@@ -252,3 +252,39 @@ Free, local and automatic. It reads TikTok and Instagram numbers from Buffer, st
 - Fatigue: falling runs and heavy rotation. Possible restrictions: failed posts, no numbers after 30h, 24h views under 15% of typical.
 
 All of these are correlations, not causes. **Before pitching a new episode**, read the latest weekly review (or run `status`): mention what the evidence supports and what is still too thin to call, and offer one of its concepts. The suggested mix and concepts are suggestions; Dylan makes the creative calls and approves every script.
+
+## Starting a new series
+
+The engine is shared; everything that makes it *this* show is in `series.json` plus the creative files below. To spin up a new show (a new concept, or to jump on a trend), copy the engine into its own folder and repo, then open a fresh Claude Code chat there.
+
+```bash
+cp -R "/Users/dylanhutchinson/Repositories/3D Content/engine" ~/Repositories/<new-series>
+cd ~/Repositories/<new-series> && rm -rf episodes/* output build && git init
+```
+
+Keep `node_modules` and `.cache` (the voice model and cached lines), or run `npm install` again.
+
+**1. Edit `series.json`.** Every field must be unique to the new show, or the two series will collide:
+
+| Field | What it is | Collides if shared |
+|---|---|---|
+| `name` | Show name on the briefings, weekly review and dashboard | No, but confusing |
+| `account` | The Buffer channel name for this show's TikTok/Instagram (`SERIES_ACCOUNT` env overrides) | Analytics would mix both shows |
+| `keychainItem` | macOS Keychain item holding the Buffer API key. Same Buffer login: reuse the item; different login: new item | Only if the Buffer logins differ |
+| `scheduleLabel` | launchd label prefix for the hourly/daily/weekly jobs | **Yes: installing would overwrite the other show's jobs** |
+| `port` | Preview server port (`ENGINE_PORT` env overrides) | Only when both previews run at once |
+| `cast.order` | Character ids in the order cast lists are written | No |
+| `cast.tracked` | Characters whose presence the analytics test (`"id": "Label in it"`) | No |
+| `cast.groups` | Named sets of characters, e.g. `"neighbours": ["kevin", "janet"]` | No |
+| `tags.dynamics`, `tags.subjects` | The relationship and subject vocab the validator accepts | No |
+| `tags.mechanisms`, `tags.hooks`, `tags.punchlines` | Optional; leave out to use the shared defaults in `src/series.mjs` | No |
+| `tests` | Tags you're deliberately testing, reported weekly even with a small sample | No |
+
+**2. Replace the creative files:**
+- `characters/*.json`: the cast (look, voice, pitch). `Character.js` builds any human and `Cat.js` the cat; colours in `web/engine/characters/palettes.js`.
+- `web/engine/environments/*.js`: sets and props. Each `build()` returns seats, props and camera hints; register new ones in `environments/index.js` and the seat/prop lists in `src/pipeline/validate.mjs`.
+- `SCRIPT_GUIDE.md`: the creative direction, characters, caption format and hashtags for the new show. The format, pacing, performance directions and analytics sections carry over.
+- `src/branding/pfpPresets.mjs`: profile-picture designs.
+
+**3. Analytics.** Store the Buffer key under the new `keychainItem` if it's a different Buffer login (see "Analytics"), then `npm run analytics -- schedule install --export-dir "<vault folder for this show>"`. Each show has its own database in its own `output/analytics`, so comparisons stay within a show; a new show needs about 10 posts before correlations mean anything. Jeeves only reads the Suburb Soap Opera export folder; a second show needs its folder added on the Jeeves side.
+

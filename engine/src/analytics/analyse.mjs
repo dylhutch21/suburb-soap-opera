@@ -4,6 +4,7 @@
 //  - Every comparison reports its sample size; small samples are labelled insufficient and not acted on.
 //  - Findings are associations between tags and performance, not causes. Many tags are tested at once, so
 //    p-values are corrected (Benjamini-Hochberg) and only corrected results count as consistent.
+import { SERIES } from "../series.mjs";
 import { MECHANISMS, DYNAMICS, SUBJECTS, HOOKS, PUNCHLINES } from "../pipeline/tags.mjs";
 import { episodes, kvGet } from "./store.mjs";
 
@@ -143,7 +144,7 @@ function episodeScores(sent, T) {
 const FEATURES = [
   ["dynamic", "Dynamic"], ["mechanism", "Humour type"], ["subject", "Subject"], ["hook", "Hook type"], ["punchline", "Punchline type"],
   ["cast", "Cast"], ["set", "Set"], ["lengthBand", "Length"], ["darknessBand", "Darkness"], ["absurdityBand", "Absurdity"],
-  ["relatabilityBand", "Relatability"], ["brian", "Brian in it"], ["david", "David in it"], ["kevin", "Kevin in it"], ["janet", "Janet in it"],
+  ["relatabilityBand", "Relatability"], ...Object.entries(SERIES.cast.tracked),
   ["fbomb", "Has an f-word"], ["night", "Night-time"], ["malfunction", "Malfunction"],
 ];
 const NUMERIC = [["darkness", "Darkness"], ["absurdity", "Absurdity"], ["relatability", "Relatability"], ["length", "Length (s)"], ["words", "Words"]];
@@ -151,7 +152,7 @@ const featureOf = (ep, k) => ({ lengthBand: lenBand(ep.length), darknessBand: ba
   malfunction: ep.malfunction ?? ep.glitch }[k] ?? ep[k]); // tags frozen before 1 Dec 2026 called it "glitch"
 
 /** Dylan's running tests: one tag compared with everything else, reported even while the sample is too small to judge. */
-export const TESTS = [["malfunction", "Malfunction", true]];
+export const TESTS = SERIES.tests; // series.json "tests"
 export function testResults(rows) {
   return TESTS.map(([k, label, value]) => {
     const a = rows.filter((r) => featureOf(r.ep, k) === value), b = rows.filter((r) => featureOf(r.ep, k) !== value);

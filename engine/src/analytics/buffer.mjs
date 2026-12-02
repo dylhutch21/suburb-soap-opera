@@ -3,21 +3,22 @@
 // Two routes, both read only, both free:
 //  1. Buffer's GraphQL API (the same data the Buffer MCP serves) with a personal API key, which is what the
 //     scheduled jobs use. The key is read from the BUFFER_API_KEY environment variable or the macOS Keychain
-//     item "suburb-soap-opera-buffer"; it is never stored in the repo.
+//     item named by series.json "keychainItem"; it is never stored in the repo.
 //  2. A JSON file saved from the Buffer MCP inside a Claude session (`analytics import <file>`).
 // Both are normalised to the same shape before storing.
 //
 // Free plan limits are 150 requests / 15 min and 600 / day, shared with anything else using the key.
 // One collection is 3-6 requests.
+import { SERIES } from "../series.mjs";
 import { execFileSync } from "node:child_process";
 
-export const ACCOUNT = process.env.SERIES_ACCOUNT || "suburb.soap.opera";
+export const ACCOUNT = process.env.SERIES_ACCOUNT || SERIES.account;
 const SERVICES = ["tiktok", "instagram"];
 
 export function apiKey() {
   if (process.env.BUFFER_API_KEY) return process.env.BUFFER_API_KEY.trim();
   try {
-    return execFileSync("security", ["find-generic-password", "-s", "suburb-soap-opera-buffer", "-w"], { stdio: ["ignore", "pipe", "ignore"] }).toString().trim() || null;
+    return execFileSync("security", ["find-generic-password", "-s", SERIES.keychainItem, "-w"], { stdio: ["ignore", "pipe", "ignore"] }).toString().trim() || null;
   } catch {
     return null;
   }

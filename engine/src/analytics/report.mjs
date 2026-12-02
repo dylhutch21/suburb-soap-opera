@@ -1,5 +1,6 @@
 // Written outputs: the daily briefing, the weekly strategic review (Markdown) and the dashboard (one HTML file,
 // no internet needed). Everything is generated from the analysis; no language model, so no running cost.
+import { SERIES } from "../series.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { ANALYTICS_DIR } from "./store.mjs";
@@ -30,8 +31,8 @@ function findings(tests, limit = 6) {
 export function dailyBriefing(a) {
   const now = new Date(a.now), since = now - 24 * 3.6e6;
   const L = [];
-  L.push(`---\ndescription: "Suburb Soap Opera daily analytics briefing, ${today(now)}. Read it for how the page is doing."\n---\n`);
-  L.push(`# Suburb Soap Opera: daily analytics, ${new Date(now).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}\n`);
+  L.push(`---\ndescription: "${SERIES.name} daily analytics briefing, ${today(now)}. Read it for how the page is doing."\n---\n`);
+  L.push(`# ${SERIES.name}: daily analytics, ${new Date(now).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}\n`);
   L.push(`Buffer numbers as of ${day(a.lastFetch)}. Buffer refreshes them about once a day, so some milestones arrive late or not at all.\n`);
 
   const fresh = a.sent.filter((p) => new Date(p.sentAt) >= since);
@@ -67,8 +68,8 @@ export function dailyBriefing(a) {
 export function weeklyReview(a) {
   const now = new Date(a.now), weekAgo = now - 7 * 864e5;
   const L = [];
-  L.push(`---\ndescription: "Suburb Soap Opera weekly strategic review, week to ${today(now)}: what performed, what correlates, suggested content mix."\n---\n`);
-  L.push(`# Suburb Soap Opera: weekly review, week to ${new Date(now).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}\n`);
+  L.push(`---\ndescription: "${SERIES.name} weekly strategic review, week to ${today(now)}: what performed, what correlates, suggested content mix."\n---\n`);
+  L.push(`# ${SERIES.name}: weekly review, week to ${new Date(now).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}\n`);
   L.push(`These are suggestions. The creative calls and script approval stay with Dylan. ${sampleNote(a)}\n`);
 
   L.push("## This week, by platform (equal ages)");
@@ -226,7 +227,7 @@ svg{width:100%;height:auto}.grid{stroke:var(--line)}.ax{fill:var(--mut);font-siz
 .empty{color:var(--mut)}ul{margin:0;padding-left:18px}li{margin:4px 0}.conf{font-size:12px;color:var(--mut)}.consistent{color:var(--good);font-weight:600}.suggestive{color:var(--fg)}
 a{color:inherit}
 </style></head><body><main>
-<h1>Suburb Soap Opera analytics</h1>
+<h1>${SERIES.name} analytics</h1>
 <p class="sub">Generated ${day(a.now)} · Buffer numbers as of ${day(a.lastFetch)} · ${a.sent.length} sent posts, ${a.scheduled.length} scheduled · ${esc(sampleNote(a))}</p>
 <div class="kpis">
 ${kpi("TikTok views", num(totalViews(tt)), `${tt.length} posts`)}${kpi("Instagram views", num(totalViews(ig)), `${ig.length} posts`)}

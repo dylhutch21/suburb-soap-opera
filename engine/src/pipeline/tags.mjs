@@ -3,22 +3,17 @@
 import fs from "node:fs";
 import path from "node:path";
 import { paths } from "../config.mjs";
+import { SERIES } from "../series.mjs";
 
-// SCRIPT_GUIDE.md "Comedy mechanism" table
-export const MECHANISMS = ["escalation", "horrifying revelation", "anti-climax", "literal interpretation", "dramatic irony",
-  "role reversal", "false competence", "casual insanity", "visual contradiction", "misdirection"];
-// the relationship the episode is about
-export const DYNAMICS = ["Martin vs Sandra", "Martin vs Brian", "Martin vs Kevin", "David exposes the family", "Sandra and Janet"];
-// what the episode is about
-export const SUBJECTS = ["food", "diet and health", "household bills", "chores and rotas", "occasions and holidays", "the cat",
-  "school and parenting", "neighbour feud", "secrets and lies", "home and garden", "marriage"];
-// how the first line grabs: SCRIPT_GUIDE.md "Hook types"
-export const HOOKS = ["accusation", "innocent question", "announcement", "complaint", "rumour", "absurd premise", "mid-situation"];
-// what kind of last line lands it: SCRIPT_GUIDE.md "Punchline types"
-export const PUNCHLINES = ["comeback", "doubling down", "topper", "callback", "reversal", "reveal", "confession", "threat", "outburst"];
+// Tag vocabulary comes from series.json (dynamics, subjects) plus shared defaults (mechanisms, hooks, punchlines): src/series.mjs
+export const MECHANISMS = SERIES.tags.mechanisms;
+export const DYNAMICS = SERIES.tags.dynamics;     // the relationship the episode is about
+export const SUBJECTS = SERIES.tags.subjects;     // what the episode is about
+export const HOOKS = SERIES.tags.hooks;           // how the first line grabs: SCRIPT_GUIDE.md "Hook types"
+export const PUNCHLINES = SERIES.tags.punchlines; // what kind of last line lands it: SCRIPT_GUIDE.md "Punchline types"
 const ABSURDITY = ["", "observational", "observational", "exaggerated", "exaggerated", "ridiculous", "ridiculous", "surreal", "surreal", "deranged", "deranged"];
 const DARKNESS = ["", "harmless", "harmless", "uncomfortable", "uncomfortable", "morally questionable", "morally questionable", "dark comedy", "dark comedy", "extreme black comedy", "extreme black comedy"];
-const ORDER = ["martin", "sandra", "david", "brian", "kevin", "janet"]; // how cast lists are written
+const ORDER = SERIES.cast.order; // how cast lists are written
 const PROFANITY = /\bf+u+c+k+\w*/gi, MILD = /\b(bloody|bastard|prick|dick|shat|shit|sod|git|arse)\b/gi;
 
 /** Problems with an episode's hand-set tags (used by the validator). */
@@ -50,8 +45,8 @@ export function categorise(ep, file) {
     cast: ids.map(name).join(" + "),                                // e.g. "Martin + Sandra + Brian"
     characters: ids,
     speaking: ids.filter((c) => spoken.has(c)).map(name).join(" + "),
-    martin: ids.includes("martin"), sandra: ids.includes("sandra"), kevin: ids.includes("kevin"), janet: ids.includes("janet"),
-    brian: ids.includes("brian"), david: ids.includes("david"), neighbours: ids.includes("kevin") || ids.includes("janet"),
+    ...Object.fromEntries(ORDER.map((c) => [c, ids.includes(c)])),                     // one true/false per cast member
+    ...Object.fromEntries(Object.entries(SERIES.cast.groups).map(([g, m]) => [g, m.some((c) => ids.includes(c))])),
     set: env, night: env === "bedroom" || !!opts.night,
     props: (opts.props || []).join(" "),
     length: ep.format?.duration || null,
@@ -69,7 +64,7 @@ export function categorise(ep, file) {
 }
 
 const COLUMNS = ["episode", "title", "cast", "speaking", "set", "night", "length", "words", "absurdity", "absurdityLabel", "darkness",
-  "darknessLabel", "relatability", "mechanism", "dynamic", "subject", "hook", "punchline", "brian", "david", "neighbours", "fbomb", "mildSwears", "malfunction", "props", "rendered", "caption", "id"];
+  "darknessLabel", "relatability", "mechanism", "dynamic", "subject", "hook", "punchline", ...Object.keys(SERIES.cast.tracked), ...Object.keys(SERIES.cast.groups), "fbomb", "mildSwears", "malfunction", "props", "rendered", "caption", "id"];
 const cell = (v) => { const s = Array.isArray(v) ? v.join(" ") : String(v ?? ""); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
 
 /** Categorise every episode and write output/catalogue.csv + output/catalogue.json. */
