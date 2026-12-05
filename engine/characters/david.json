@@ -8,7 +8,10 @@
   "hair": {
     "style": "spiky",
     "color": "#b5562e",
-    "spikes": 36
+    "spikes": 36,
+    "spikeLength": 0.7,
+    "sideSpikes": 12,
+    "sculpted": true
   },
   "shirt": "#d9493b",
   "trousers": "#4a5d7a",

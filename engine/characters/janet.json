@@ -5,7 +5,8 @@
   "skin": "#f4d2b8",
   "hair": {
     "style": "bun",
-    "color": "#d9b45a"
+    "color": "#d9b45a",
+    "sculpted": true
   },
   "shirt": "#8a5fa8",
   "trousers": "#3f4a6a",

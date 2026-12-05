@@ -3,6 +3,8 @@
 import * as THREE from "three";
 import { rng, pick, lerp, clamp } from "../util/math.js";
 import { SKIN, HAIR, CLOTH, TROUSERS, HAIR_STYLES } from "./palettes.js";
+// hair styles that only exist in the sculpted builder: these switch it on by themselves
+const SCULPTED_ONLY = ["long", "pixie", "bangs", "wavy", "curly", "ponytail", "pigtails", "topknot", "shag", "waves", "crew", "crop"];
 
 const mats = new Map();
 export function flat(color, opts = {}) {
@@ -233,35 +235,44 @@ export class Character {
       const h = mesh(geo, mat); h.position.set(...pos); h.rotation.set(...rot); h.scale.set(...scl); this.face.add(h); return h;
     };
     if (style === "bald") return;
-    const cap = (k, tilt, len = 0.42) => add(new THREE.SphereGeometry(R * k, 11, 6, 0, Math.PI * 2, 0, Math.PI * len), m, [0, R * 0.02, -R * 0.02], [tilt, 0, 0]);
-    cap(1.07, -0.32);
-    // back of head: phi in (pi, 2pi) is the z<0 half in three's sphere parameterisation
-    add(new THREE.SphereGeometry(R * 1.06, 10, 6, Math.PI * 0.92, Math.PI * 1.16, Math.PI * 0.12, Math.PI * 0.55), m2, [0, 0, -R * 0.02]);
-    if (style === "buzz") return;
-    if (style === "short" || style === "quiff") {
-      add(new THREE.BoxGeometry(R * 1.3, R * 0.28, R * 0.45), m, [0, R * 0.78, R * 0.5], [0.55, 0, 0.06]);
-      if (style === "quiff") add(new THREE.DodecahedronGeometry(R * 0.45, 0), m, [0, R * 1.02, R * 0.35], [0.3, 0, 0], [1.4, 0.8, 1]);
-      for (const s of [1, -1]) add(new THREE.BoxGeometry(R * 0.2, R * 0.5, R * 0.5), m2, [s * R * 0.92, R * 0.28, -R * 0.1], [0, 0, s * 0.1]);
-    }
-    if (style === "bob" || style === "bun") {
-      add(new THREE.BoxGeometry(R * 1.55, R * 0.32, R * 0.5), m, [0, R * 0.74, R * 0.56], [0.62, 0, -0.08]); // fringe
-      for (const s of [1, -1]) {
-        add(new THREE.BoxGeometry(R * 0.36, R * (style === "bob" ? 1.45 : 0.8), R * 1.15), m, [s * R * 0.94, style === "bob" ? -R * 0.12 : R * 0.25, -R * 0.12], [0, 0, s * 0.08]);
+    // Two hair builders (see SCULPTED_ONLY at the top for the styles only the sculpted one has). Classic (default): stacked caps and boxes, as every existing episode was rendered.
+    // Sculpted (hair.sculpted: true, or style "long"): one Mii-style shell that hugs the skull, cuts into points
+    // across the forehead and, for longer styles, hangs and flares. Ported from the Thats-Interesting engine.
+    if (spec.hair.sculpted || SCULPTED_ONLY.includes(style)) this.#sculptedHair(spec, R, style, m, m2);
+    else {
+      const cap = (k, tilt, len = 0.42) => add(new THREE.SphereGeometry(R * k, 11, 6, 0, Math.PI * 2, 0, Math.PI * len), m, [0, R * 0.02, -R * 0.02], [tilt, 0, 0]);
+      cap(1.07, -0.32);
+      // back of head: phi in (pi, 2pi) is the z<0 half in three's sphere parameterisation
+      add(new THREE.SphereGeometry(R * 1.06, 10, 6, Math.PI * 0.92, Math.PI * 1.16, Math.PI * 0.12, Math.PI * 0.55), m2, [0, 0, -R * 0.02]);
+      if (style === "buzz") return;
+      if (style === "short" || style === "quiff") {
+        add(new THREE.BoxGeometry(R * 1.3, R * 0.28, R * 0.45), m, [0, R * 0.78, R * 0.5], [0.55, 0, 0.06]);
+        if (style === "quiff") add(new THREE.DodecahedronGeometry(R * 0.45, 0), m, [0, R * 1.02, R * 0.35], [0.3, 0, 0], [1.4, 0.8, 1]);
+        for (const s of [1, -1]) add(new THREE.BoxGeometry(R * 0.2, R * 0.5, R * 0.5), m2, [s * R * 0.92, R * 0.28, -R * 0.1], [0, 0, s * 0.1]);
       }
-      if (style === "bob") add(new THREE.BoxGeometry(R * 1.75, R * 1.0, R * 0.5), m2, [0, -R * 0.08, -R * 0.82]);
-      else add(new THREE.DodecahedronGeometry(R * 0.42, 0), m, [0, R * 1.05, -R * 0.45]);
+      if (style === "bob" || style === "bun") {
+        add(new THREE.BoxGeometry(R * 1.55, R * 0.32, R * 0.5), m, [0, R * 0.74, R * 0.56], [0.62, 0, -0.08]); // fringe
+        for (const s of [1, -1]) {
+          add(new THREE.BoxGeometry(R * 0.36, R * (style === "bob" ? 1.45 : 0.8), R * 1.15), m, [s * R * 0.94, style === "bob" ? -R * 0.12 : R * 0.25, -R * 0.12], [0, 0, s * 0.08]);
+        }
+        if (style === "bob") add(new THREE.BoxGeometry(R * 1.75, R * 1.0, R * 0.5), m2, [0, -R * 0.08, -R * 0.82]);
+        else add(new THREE.DodecahedronGeometry(R * 0.42, 0), m, [0, R * 1.05, -R * 0.45]);
+      }
     }
     this._spikeBudget = spec.hair.spikes || 0;
+    // with a sculpted shell, spikes only grow out of hair: never from skin (temples, sideburn gaps, nape)
+    const onHair = (d) => !this._hairline || Math.acos(clamp(d.y, -1, 1)) < this._hairline(Math.atan2(d.x, d.z)) - 0.2;
     if (style === "spiky" && spec.hair.spikes) {
       // dense spikes over the whole scalp (fibonacci spiral), each pointing straight out from the head
-      const n = spec.hair.spikes, r = rng(`${spec.seed ?? spec.name}-hair`), up = new THREE.Vector3(0, 1, 0);
+      const SL = spec.hair.spikeLength ?? 1, n = spec.hair.spikes, r = rng(`${spec.seed ?? spec.name}-hair`), up = new THREE.Vector3(0, 1, 0);
       for (let i = 0; i < n * 3; i++) {
         const y = 1 - (i / (n * 3 - 1)) * 1.4, rad = Math.sqrt(Math.max(0, 1 - y * y)), th = i * 2.39996;
         const dir = new THREE.Vector3(Math.cos(th) * rad, y, Math.sin(th) * rad);
         if (dir.y < -0.35 || (dir.z > 0.35 && dir.y < 0.62)) continue; // down the back and sides, clear of the face
         if (Math.abs(dir.x) > 0.75 && dir.y < 0.3 && dir.z > -0.45) continue; // and clear of the ears
+        if (!onHair(dir)) continue;
         if (--this._spikeBudget < 0) break;
-        const len = R * (0.42 + r() * 0.3), sp = mesh(new THREE.ConeGeometry(R * (0.15 + r() * 0.05), len, 4), r() > 0.3 ? m : m2);
+        const len = R * (0.42 + r() * 0.3) * SL, sp = mesh(new THREE.ConeGeometry(R * (0.15 + r() * 0.05), len, 4), r() > 0.3 ? m : m2);
         const tilt = dir.clone().add(new THREE.Vector3((r() - 0.5) * 0.3, 0.15, (r() - 0.5) * 0.3)).normalize();
         sp.quaternion.setFromUnitVectors(up, tilt);
         sp.position.copy(dir.multiplyScalar(R * 1.0)).add(tilt.clone().multiplyScalar(len * 0.32)).add(new THREE.Vector3(0, R * 0.02, -R * 0.02));
@@ -270,10 +281,24 @@ export class Character {
       // an arc of tufts around each ear, temple to the back, so the sides bristle too
       for (const side of [1, -1]) for (const deg of [55, 80, 105, 130, 155, 180, 205, 228]) {
         const a = (deg * Math.PI) / 180, dir = new THREE.Vector3(side * 0.8, 0.6 * Math.sin(a), 0.6 * Math.cos(a) - 0.08).normalize();
-        const len = R * (0.4 + r() * 0.22), sp = mesh(new THREE.ConeGeometry(R * (0.14 + r() * 0.04), len, 4), r() > 0.4 ? m : m2);
+        if (!onHair(dir)) continue;
+        const len = R * (0.4 + r() * 0.22) * SL, sp = mesh(new THREE.ConeGeometry(R * (0.14 + r() * 0.04), len, 4), r() > 0.4 ? m : m2);
         const tilt = dir.clone().add(new THREE.Vector3(0, 0.12, 0)).normalize();
         sp.quaternion.setFromUnitVectors(up, tilt);
         sp.position.copy(dir.multiplyScalar(R * 0.98)).add(tilt.clone().multiplyScalar(len * 0.3));
+        this.face.add(sp);
+      }
+      // sideSpikes: extra tufts per side filling the patch between the crown and the ears (its own random
+      // stream, so the spikes above don't move)
+      const ns = spec.hair.sideSpikes || 0, r2 = rng(`${spec.seed ?? spec.name}-hair-sides`);
+      for (const side of [1, -1]) for (let i = 0; i < ns; i++) {
+        const u = (i + 0.5) / ns, a = lerp(-0.55, 0.5, u) + (r2() - 0.5) * 0.12; // back to front
+        const dir = new THREE.Vector3(side * 0.85, 0.36 + (i % 2) * 0.26 + r2() * 0.1, a).normalize(); // two staggered rows
+        if (!onHair(dir)) continue;
+        const len = R * (0.42 + r2() * 0.22) * SL, sp = mesh(new THREE.ConeGeometry(R * (0.15 + r2() * 0.04), len, 4), r2() > 0.4 ? m : m2);
+        const tilt = dir.clone().add(new THREE.Vector3(0, 0.25, 0)).normalize();
+        sp.quaternion.setFromUnitVectors(up, tilt);
+        sp.position.copy(dir.multiplyScalar(R * 0.99)).add(tilt.clone().multiplyScalar(len * 0.3));
         this.face.add(sp);
       }
     } else if (style === "spiky") {
@@ -284,12 +309,161 @@ export class Character {
     }
   }
 
+  #sculptedHair(spec, R, style, m, m2) {
+    const H = spec.hair; // part: -1..1 sweeps the fringe to one side
+    const STYLES = { // F/S/B: hairline polar angle at front/side/back; zig, n: fringe points; thick: crown height; vol: side puff
+      buzz:   { F: 0.62, S: 1.4,  B: 2.25, fz: 0.9,  zig: 0,    n: 0, thick: 0.05, vol: 0.03, flare: 0 },
+      short:  { F: 0.62, S: 1.45, B: 2.35, fz: 0.95, zig: 0.3,  n: 3, thick: 0.17, vol: 0.1,  flare: 0 },
+      quiff:  { F: 0.42, S: 1.45, B: 2.35, fz: 0.9,  zig: 0.08, n: 2, thick: 0.13, vol: 0.09, flare: 0, lift: 0.5 },
+      spiky:  { F: 0.6,  S: 1.42, B: 1.95, fz: 0.62, zig: 0.2,  n: 3, thick: 0.08, vol: 0.06, flare: 0 },
+      bob:    { F: 0.68, S: 2.5,  B: 2.45, fz: 0.85, zig: 0.26, n: 4, thick: 0.16, vol: 0.13, flare: 0.08 },
+      bun:    { F: 0.66, S: 1.55, B: 2.3,  fz: 0.85, zig: 0.22, n: 4, thick: 0.1,  vol: 0.07, flare: 0 },
+      long:   { F: 0.7,  S: 3.2,  B: 3.35, fz: 0.85, zig: 0.26, n: 4, thick: 0.16, vol: 0.14, flare: 0.07, wave: 0.1 },
+      // more longer / feminine looks (tails, buns and curls are added after the shell, below)
+      pixie:    { F: 0.56, S: 1.4,  B: 2.2,  fz: 0.9,  zig: 0.16, n: 3, thick: 0.12, vol: 0.07, flare: 0, sweep: 0.9 },
+      bangs:    { F: 0.98, S: 3.2,  B: 3.35, fz: 0.8,  zig: 0,    n: 0, thick: 0.16, vol: 0.13, flare: 0.05 },
+      wavy:     { F: 0.68, S: 3.1,  B: 3.3,  fz: 0.85, zig: 0.18, n: 3, thick: 0.18, vol: 0.18, flare: 0.16, wave: 0.22, sweep: 0.6 },
+      curly:    { F: 0.62, S: 2.6,  B: 2.75, fz: 0.85, zig: 0.12, n: 5, thick: 0.3,  vol: 0.32, flare: 0.3 },
+      ponytail: { F: 0.6,  S: 1.5,  B: 2.2,  fz: 0.85, zig: 0.1,  n: 3, thick: 0.08, vol: 0.05, flare: 0, sweep: 0.5 },
+      pigtails: { F: 0.66, S: 1.52, B: 2.25, fz: 0.85, zig: 0.22, n: 4, thick: 0.08, vol: 0.05, flare: 0 },
+      topknot:  { F: 0.58, S: 1.48, B: 2.2,  fz: 0.85, zig: 0.06, n: 2, thick: 0.07, vol: 0.05, flare: 0 },
+      // peak (via hair.shape): a centre-parted point of hair down the forehead (pw = its half-width); jag/jf: zigzag layers
+      // down the sides (jtri: pointed, else smooth waves); tuft/tf: blade-like tufts stepping down from the crown
+      shag:     { F: 0.76, S: 2.75, B: 2.85, fz: 0.85, zig: 0,    n: 0, thick: 0.14, vol: 0.2,  flare: 0.04, jag: 0.07, jf: 2.2, jtri: 1, ns: 12 },
+      waves:    { F: 0.76, S: 3.2,  B: 3.35, fz: 0.85, zig: 0,    n: 0, thick: 0.15, vol: 0.17, flare: 0.03, jag: 0.09, jf: 1.07, ns: 14 },
+      crew:     { F: 0.8,  S: 1.62, B: 2.3,  fz: 0.95, zig: 0,    n: 0, thick: 0.12, vol: 0.12, flare: 0, tuft: 0.15, tf: 2.6, ns: 12 },
+      crop:     { F: 0.72, S: 1.5,  B: 2.3,  fz: 0.95, zig: 0.1,  n: 5, thick: 0.12, vol: 0.08, flare: 0, tuft: 0.09, tf: 3, ns: 14 },
+    };
+    const P = { ...(STYLES[style] || STYLES.short), ...(H.shape || {}) };
+    const sweep = H.part ?? P.sweep ?? 0;
+    const PH = 1.42; // polar angle where long hair stops following the skull and starts to hang
+    const ss = (e0, e1, x) => { const t = clamp((x - e0) / (e1 - e0)); return t * t * (3 - 2 * t); };
+    // hairline: polar angle (0 = crown) where the hair ends, as a function of azimuth (0 = front)
+    const hairline = (az) => {
+      let a = Math.atan2(Math.sin(az), Math.cos(az)); // -pi..pi
+      const A = Math.abs(a);
+      let phi;
+      const side = P.S + (P.B - P.S) * ss(Math.PI * 0.55, Math.PI * 0.85, A); // down to the nape at the back
+      if (A <= P.fz) {
+        let f = P.F;
+        if (P.n) { const u = ((a + P.fz) / (2 * P.fz)) * P.n, fr = u - Math.floor(u); f += P.zig * (1 - Math.abs(2 * fr - 1)); } // pointed fringe
+        if (P.peak) f += P.peak * Math.max(0, 1 - Math.abs(a) / P.pw) ** 1.3; // centre parting
+        phi = f + sweep * 0.22 * (a / P.fz + 1) * 0.5;
+      } else phi = P.F;
+      phi = phi + (side - phi) * ss(P.fz - 0.05, P.fz + 0.55, A);
+      if (P.wave && phi > PH + 0.3) phi += Math.sin(az * 7) * P.wave;
+      return phi;
+    };
+    // surface point at azimuth az, polar angle phi, radial offset k (outer shell k = 1, inner k = 0)
+    // outer-surface relief that varies down the head, so it shows in the silhouette: layers and tufts
+    const relief = (phi, az) => {
+      const ph = !P.smooth ? phi : phi + 0.12 * Math.sin(az * 3) + 0.06 * Math.sin(az * 7 + 1); // wobble the layers so they aren't neat rings (fine mesh only: in the blocky build the rows are the waves)
+      let f = 0;
+      if (P.jag) { const x = ph * P.jf, fr = x - Math.floor(x); f += P.jag * (P.jtri ? 1 - Math.abs(2 * fr - 1) : 0.5 - 0.5 * Math.cos(fr * Math.PI * 2)) * ss(0.75, 1.25, phi); }
+      if (P.tuft) { const x = ph * P.tf; f += P.tuft * (1 - (x - Math.floor(x))) ** 1.4 * ss(0.05, 0.25, phi) * (1 - ss(1.05, 1.4, phi)); }
+      return f;
+    };
+    const point = (az, phi, k) => {
+      const top = Math.cos(Math.min(phi, PH)), Rs = R * (1 + (0.05 + P.thick * Math.max(0, top) ** 1.5 + P.vol * Math.sin(Math.min(phi, PH)) ** 2 + relief(phi, az)) * k - 0.02 * (1 - k));
+      const lift = (P.lift || 0) * Math.max(0, Math.cos(az)) ** 2 * Math.sin(Math.PI * clamp(phi / 0.9)) * k; // quiff: a swell over the forehead
+      const sx = Math.sin(az), cz = Math.cos(az);
+      if (phi <= PH) {
+        const r = Math.sin(phi) * Rs + lift * R * 0.25 * Math.max(0, Math.cos(az)), y = Math.cos(phi) * Rs + lift * R * 0.35;
+        return [sx * r, y, cz * r];
+      }
+      const d = phi - PH, r = Math.sin(PH) * Rs * (1 + P.flare * d * d), y = Math.cos(PH) * Rs - d * R * 0.95;
+      const inset = (1 - k) * P.thick * R; // inner face of hanging hair sits just inside the outer one
+      return [sx * (r - inset), y, cz * (r - inset)];
+    };
+    // Blocky build: big flat panels, like the low-poly heads. Columns sit exactly on the fringe's points and
+    // notches (so they stay crisp), with wide columns round the rest of the head; each row is one step of any
+    // wave or tuft. shape.smooth: true gives the old fine mesh.
+    const azs = [];
+    if (P.smooth) for (let i = 0; i <= 72; i++) azs.push(-P.fz + (i / 72) * Math.PI * 2);
+    else {
+      const nf = P.n ? 2 * P.n : 4; // fringe: a point or notch per column
+      for (let i = 0; i < nf; i++) azs.push(-P.fz + (i / nf) * 2 * P.fz);
+      const back = Math.PI * 2 - 2 * P.fz, nb = Math.max(6, Math.round(back / 0.3));
+      for (let i = 0; i <= nb; i++) azs.push(P.fz + (i / nb) * back);
+    }
+    const NA = azs.length - 1, NS = P.smooth ? (P.jag || P.tuft ? 48 : 16) : P.ns || Math.round(clamp(P.B / 0.26, 7, 13)), pos = [], idx = [];
+    const ring = (k, s) => azs.map((az) => point(az, hairline(az) * s, k));
+    this._hairline = hairline; // spikes only grow where this shell is
+    const rows = []; // outer crown->edge, then inner edge->crown, so the rim between them closes the shell
+    for (let j = 0; j <= NS; j++) rows.push(ring(1, Math.max(1e-3, j / NS)));
+    for (let j = NS; j >= 0; j--) rows.push(ring(0, Math.max(1e-3, j / NS)));
+    for (const row of rows) for (const p of row) pos.push(...p);
+    const W = NA + 1;
+    for (let j = 0; j < rows.length - 1; j++) for (let i = 0; i < NA; i++) {
+      const a = j * W + i, b = a + 1, c = a + W, d = c + 1;
+      idx.push(a, c, b, b, c, d);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+    const shell = mesh(geo, flat(spec.hair.color, { side: THREE.DoubleSide }));
+    shell.position.set(0, R * 0.02, -R * 0.03); this.face.add(shell);
+    if (style === "bun") {
+      const bun = mesh(new THREE.IcosahedronGeometry(R * 0.36, 1), m); bun.position.set(0, R * 0.98, -R * 0.55); bun.scale.set(1, 0.9, 0.9); this.face.add(bun);
+    }
+    if (style === "topknot") {
+      const bun = mesh(new THREE.IcosahedronGeometry(R * 0.34, 1), m); bun.position.set(0, R * 1.3, -R * 0.12); bun.scale.set(1, 0.85, 1); this.face.add(bun);
+    }
+    // a tail of hair: a lathed teardrop from the hair tie (y = 0) down to the tip (y = -len)
+    const tie = flat(H.tie || "#d6455d");
+    const tail = (anchor, len, w, rx, rz) => {
+      const prof = [];
+      for (let i = 0; i <= 10; i++) { const u = i / 10; prof.push(new THREE.Vector2(w * (0.45 + 0.75 * Math.sin(Math.PI * Math.min(1, u * 1.35)) ** 0.8) * (1 - u * 0.75) + 1e-3, -u * len)); }
+      prof.push(new THREE.Vector2(1e-3, -len));
+      const t = mesh(new THREE.LatheGeometry(prof, 9), m); t.position.set(...anchor); t.rotation.set(rx, 0, rz); this.face.add(t);
+      const band = mesh(new THREE.TorusGeometry(w * 0.45, w * 0.13, 5, 10), tie, { shadow: false });
+      band.position.set(...anchor); band.rotation.set(rx + Math.PI / 2, 0, rz); this.face.add(band);
+    };
+    if (style === "ponytail") tail([0, R * 0.55, -R * 1.05], R * 1.55, R * 0.42, 0.42, 0);
+    if (style === "pigtails") for (const s of [1, -1]) tail([s * R * 0.95, R * 0.12, -R * 0.38], R * 1.2, R * 0.33, 0.12, s * 0.38);
+    if (style === "curly") {
+      // curls: little balls studded over the outer shell, two shades
+      const r = rng(`${spec.seed ?? spec.name}-curls`), n = H.curls || 90;
+      for (let i = 0; i < n; i++) {
+        const az = i * 2.39996 + r() * 0.3, phi = hairline(az) * (0.12 + 0.86 * Math.sqrt((i + 0.5) / n));
+        const [x, y, z] = point(az, phi, 1), c = mesh(new THREE.IcosahedronGeometry(R * (0.15 + r() * 0.08), 0), r() > 0.35 ? m : m2, { shadow: false });
+        c.position.set(x, y + R * 0.02, z - R * 0.03); c.rotation.set(r() * 3, r() * 3, 0); this.face.add(c);
+      }
+    }
+  }
+
+  // Full beard: a thick shell over the jaw, chin and cheeks, up the sideburns to the hair, with a window
+  // left round the mouth (sized for it wide open) and a band of moustache above it.
+  #buildBeard(spec, R) {
+    const ss = (e0, e1, x) => { const t = clamp((x - e0) / (e1 - e0)); return t * t * (3 - 2 * t); };
+    const AZ = 1.72, NA = 44, NP = 26, pos = [], idx = [];
+    const topAt = (A) => 1.76 - 0.5 * ss(1.05, 1.5, A);  // across the cheeks, rising up the sideburns
+    const botAt = (A) => 2.9 - 0.55 * ss(0.9, 1.6, A);   // under the chin, back along the jaw
+    const vtx = (az, phi) => {
+      const k = R * (1.035 + 0.09 * ss(1.95, 2.75, phi) * Math.cos(az * 0.8)); // fuller at the chin
+      return [Math.sin(az) * Math.sin(phi) * k, Math.cos(phi) * k, Math.cos(az) * Math.sin(phi) * k];
+    };
+    for (let i = 0; i <= NA; i++) for (let j = 0; j <= NP; j++) {
+      const az = -AZ + (2 * AZ * i) / NA, A = Math.abs(az);
+      pos.push(...vtx(az, topAt(A) + (botAt(A) - topAt(A)) * (j / NP)));
+    }
+    const at = (i, j) => pos.slice((i * (NP + 1) + j) * 3, (i * (NP + 1) + j) * 3 + 3);
+    for (let i = 0; i < NA; i++) for (let j = 0; j < NP; j++) {
+      const a = i * (NP + 1) + j, b = a + NP + 1, p = at(i, j), q = at(i + 1, j + 1), x = (p[0] + q[0]) / 2, y = (p[1] + q[1]) / 2;
+      if (Math.abs(x) < R * 0.4 && y < -R * 0.29 && y > -R * 0.86) continue; // mouth window
+      idx.push(a, a + 1, b, b, a + 1, b + 1);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+    this.face.add(mesh(geo, flat(spec.beardColor || spec.hair.color, { side: THREE.DoubleSide }), { shadow: false }));
+  }
+
   #buildExtras(spec, R) {
     const ex = spec.extras || [];
     if (ex.includes("moustache")) {
       const mm = mesh(new THREE.BoxGeometry(0.11, 0.028, 0.03), flat(shade(spec.hair.color, 0.9)), { shadow: false });
       mm.position.set(0, -R * 0.27, R * 0.97); mm.rotation.x = -0.25; this.face.add(mm);
     }
+    if (ex.includes("beard")) this.#buildBeard(spec, R);
     if (ex.includes("stubble")) {
       const st = mesh(new THREE.SphereGeometry(R * 1.004, 12, 6, Math.PI * 0.12, Math.PI * 0.76, Math.PI * 0.64, Math.PI * 0.26), new THREE.MeshLambertMaterial({ color: spec.hair.color, transparent: true, opacity: 0.22, flatShading: true }), { shadow: false });
       st.rotation.y = 0; this.face.add(st);
