@@ -3,8 +3,13 @@
 // Seats (standing): "driveLeft" (Martin) and "driveRight" (Sandra), in front of the car, turned towards each other.
 // Options: { props: ["sockPhone"] } adds an insert corner: a phone half inside a grey sock on the Corsa's passenger
 // seat (insert shot "sockPhone"). Fixed two-shot: cameraHints.wide.
+//   { house: "kevin" }  Kevin and Janet's house next door instead (darker brick, mirrored front, anthracite composite door)
+//   { car: "corsa" (default) | "audi" (Kevin's white Audi) | "none" }
+//   { night: true }     after dark: moonlight, porch light, lamplit bay window, a streetlamp behind the camera
+//   { scooter: true }   Doris's mobility scooter at the left mark; seat "scooter" (Doris sits on it)
 import * as THREE from "three";
 import { sock } from "../props/sock.js";
+import { scooter } from "../props/scooter.js";
 import { rng } from "../util/math.js";
 import { smartphone } from "../props/phone.js";
 
@@ -21,10 +26,11 @@ function canvasTex(w, h, draw, rx = 1, ry = 1) {
   const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 8; return t;
 }
-const brick = (rx, ry) => canvasTex(256, 256, (g, w, h) => {
-  const r = rng(7); g.fillStyle = "#d9cfc0"; g.fillRect(0, 0, w, h); // mortar
+const BRICK = { martin: { mortar: "#d9cfc0", bricks: ["#a8553c", "#b5603f", "#9a4a35"] }, kevin: { mortar: "#b9afa2", bricks: ["#6f3328", "#7b3a2d", "#622c23"] } };
+const brick = (rx, ry, house = "martin") => canvasTex(256, 256, (g, w, h) => {
+  const r = rng(7), p = BRICK[house] || BRICK.martin; g.fillStyle = p.mortar; g.fillRect(0, 0, w, h); // mortar
   for (let y = 0, row = 0; y < h; y += 32, row++) for (let x = row % 2 ? -32 : 0; x < w; x += 64) {
-    const k = r(); g.fillStyle = k < 0.33 ? "#a8553c" : k < 0.66 ? "#b5603f" : "#9a4a35"; g.fillRect(x + 3, y + 3, 58, 26);
+    const k = r(); g.fillStyle = k < 0.33 ? p.bricks[0] : k < 0.66 ? p.bricks[1] : p.bricks[2]; g.fillRect(x + 3, y + 3, 58, 26);
   }
 }, rx, ry);
 const tarmac = (rx, ry) => canvasTex(256, 256, (g, w, h) => {
@@ -84,41 +90,125 @@ function sockPhone(parent, at) {
   return g;
 }
 
+/** Kevin's white Audi A3-style hatchback on finance: clean, glossy, low and sleek, black grille, no badges. Front faces -x. */
+function audi(parent, pos) {
+  const g = new THREE.Group(); g.position.set(...pos); parent.add(g);
+  const white = M("#f2f3f5", { flatShading: false }), whiteShade = M("#dfe1e5"), glass = M("#1f2a35", { flatShading: false }), black = M("#141518"), rubber = M("#1d1d1f"), alloy = M("#c3c7cc");
+  const L = 3.1, W = 1.3;
+  box(L, 0.44, W, white, [0, 0.42, 0], g);                                          // lower body
+  box(0.7, 0.14, W * 0.98, white, [-L / 2 + 0.38, 0.68, 0], g, [0, 0, -0.12]);      // long low bonnet
+  box(L * 0.55, 0.42, W * 0.88, white, [0.3, 0.86, 0], g);                          // cabin
+  box(0.42, 0.4, W * 0.88, white, [-0.6, 0.84, 0], g, [0, 0, 0.75]);               // raked windscreen pillar
+  box(0.36, 0.38, W * 0.88, white, [1.18, 0.84, 0], g, [0, 0, -0.5]);              // sloping hatch
+  box(0.85, 0.28, 0.02, glass, [-0.05, 0.9, W * 0.44 + 0.005], g, [0, 0, 0], false); // side glass (camera side +z)
+  box(0.62, 0.26, 0.02, glass, [0.78, 0.9, W * 0.44 + 0.005], g, [0, 0, 0], false);
+  box(0.02, 0.3, W * 0.8, glass, [-0.74, 0.85, 0], g, [0, 0, 0.75], false);
+  box(0.03, 0.05, W * 0.9, black, [-L / 2 - 0.01, 0.42, 0], g);                     // grille bar
+  box(0.03, 0.22, 0.5, black, [-L / 2 - 0.01, 0.38, 0], g);                         // big single-frame grille
+  for (const s of [1, -1]) {
+    box(0.03, 0.06, 0.3, M("#e9f3ff"), [-L / 2 - 0.01, 0.56, s * 0.42], g);         // slim LED headlights
+    box(0.03, 0.07, 0.26, M("#b3202a"), [L / 2 + 0.01, 0.62, s * 0.44], g);
+  }
+  box(L - 0.4, 0.015, 0.02, whiteShade, [0, 0.6, W / 2 + 0.006], g, [0, 0, 0], false); // shoulder crease
+  for (const x of [-0.05, 0.72]) box(0.16, 0.03, 0.03, whiteShade, [x, 0.62, W / 2 + 0.02], g); // door handles
+  box(L + 0.04, 0.1, W + 0.03, M("#2a2b2e"), [0, 0.2, 0], g);                       // sills
+  for (const [x, z] of [[-1.0, 1], [1.0, 1], [-1.0, -1], [1.0, -1]]) {
+    cyl(0.29, 0.29, 0.21, rubber, [x, 0.29, z * (W / 2 - 0.06)], g, [Math.PI / 2, 0, 0], 16);
+    cyl(0.2, 0.2, 0.22, alloy, [x, 0.29, z * (W / 2 - 0.05)], g, [Math.PI / 2, 0, 0], 10);
+  }
+  return g;
+}
+
+/** Front lawn: a mown, striped grass texture on the ground plus thousands of short 3D blades (one instanced mesh,
+ * seeded so every render is identical), and a stone edging strip where it meets the drive. */
+function lawn(parent, [x, y, z], w, d) {
+  const tex = canvasTex(256, 256, (g, W, H) => {
+    const r = rng(11); g.fillStyle = "#5f9a43"; g.fillRect(0, 0, W, H);
+    for (let i = 0; i < 4; i++) { g.fillStyle = i % 2 ? "rgba(255,255,220,0.07)" : "rgba(0,40,0,0.06)"; g.fillRect(0, (i * H) / 4, W, H / 4); } // mowing stripes
+    for (let i = 0; i < 5000; i++) { const v = r(); g.fillStyle = v < 0.33 ? "#4f8a37" : v < 0.66 ? "#6fae4d" : "#7fbf58"; g.fillRect(r() * W, r() * H, 1.5, 3); }
+  }, w * 1.2, d * 1.2);
+  const ground = new THREE.Mesh(new THREE.BoxGeometry(w, 0.03, d), new THREE.MeshLambertMaterial({ map: tex })); ground.position.set(x, y + 0.0, z); ground.receiveShadow = true; parent.add(ground);
+  box(0.08, 0.05, d, "#b8b2a6", [x + w / 2 + 0.04, 0.01, z], parent);                      // edging stones along the drive
+  // blades: a thin tapered triangle, randomly placed, turned, leaned and tinted
+  const blade = new THREE.BufferGeometry();
+  blade.setAttribute("position", new THREE.Float32BufferAttribute([-0.006, 0, 0, 0.006, 0, 0, 0, 1, 0], 3)); blade.computeVertexNormals();
+  const N = 14000, mesh = new THREE.InstancedMesh(blade, new THREE.MeshLambertMaterial({ side: THREE.DoubleSide }), N), r = rng(23);
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), c = new THREE.Color();
+  for (let i = 0; i < N; i++) {
+    const h = 0.035 + r() * 0.05;
+    e.set((r() - 0.5) * 0.6, r() * Math.PI * 2, (r() - 0.5) * 0.6); q.setFromEuler(e);
+    m.compose(new THREE.Vector3(x + (r() - 0.5) * w * 0.97, y + 0.014, z + (r() - 0.5) * d * 0.98), q, new THREE.Vector3(1 + r(), h, 1));
+    mesh.setMatrixAt(i, m); mesh.setColorAt(i, c.setHSL(0.27 + r() * 0.05, 0.45 + r() * 0.15, 0.32 + r() * 0.14));
+  }
+  mesh.receiveShadow = true; parent.add(mesh);
+  return ground;
+}
+
 export function build(scene, opts = {}) {
   const o = { props: [], ...opts }, room = new THREE.Group(); room.name = "env:driveway"; scene.add(room);
   // ground: tarmac drive, pavement, lawn strip
-  box(9, 0.04, 12, new THREE.MeshLambertMaterial({ map: tarmac(6, 8) }), [0, -0.02, 1.5], room).castShadow = false;
+  box(26, 0.04, 14, new THREE.MeshLambertMaterial({ map: tarmac(17, 9) }), [0, -0.02, 1.5], room).castShadow = false; // reaches the side walls
   box(9, 0.05, 1.2, "#c3c0b8", [0, 0, 5.6], room).castShadow = false;                     // pavement (behind the camera)
-  box(1.4, 0.05, 5, "#7cb15b", [-3.6, 0, -0.4], room).castShadow = false;                 // lawn
+  lawn(room, [-3.95, 0, 0.05], 2.3, 5.9);                                                // front lawn: mown-grass texture + 3D blades
   // house front
-  const wall = new THREE.MeshLambertMaterial({ map: brick(8, 6) });
-  box(9, 4.2, 0.2, wall, [0, 2.1, -3.0], room).castShadow = false;
-  box(1.0, 2.05, 0.06, "#f7f7f4", [1.45, 1.03, -2.88], room);                             // uPVC door
-  box(0.7, 0.7, 0.02, "#bcd6e8", [1.45, 1.45, -2.84], room, [0, 0, 0], false);             // door glass
-  box(0.12, 0.04, 0.04, "#c8a64b", [1.82, 1.0, -2.83], room);                              // letterbox/handle
-  box(2.2, 1.4, 0.3, "#f7f7f4", [-1.2, 1.55, -2.85], room);                                 // bay window frame
-  for (const x of [-1.85, -1.2, -0.55]) box(0.56, 1.2, 0.02, "#bcd6e8", [x, 1.55, -2.69], room, [0, 0, 0], false);
-  box(2.2, 0.12, 0.4, "#e8e4da", [-1.2, 0.8, -2.8], room);                                  // sill
-  box(1.1, 0.08, 0.5, "#4b4f57", [1.45, 2.2, -2.75], room);                                 // porch canopy
-  box(0.5, 0.75, 0.5, "#2f5f3a", [2.5, 0.38, -2.6], room);                                  // wheelie bin
-  box(0.52, 0.06, 0.55, "#24492d", [2.5, 0.78, -2.6], room);
+  const kevin = o.house === "kevin", front = new THREE.Group(); room.add(front);
+  const wall = new THREE.MeshLambertMaterial({ map: brick(8, 6, kevin ? "kevin" : "martin") }); // Kevin's: darker brick
+  box(26, 4.6, 0.2, wall, [0, 2.3, -3.0], room).castShadow = false;                    // house front (wide, so angled close-ups never run off its end)
+  // the neighbouring semis' side walls either side of the drive: brick behind every camera angle, never open sky
+  const side = new THREE.MeshLambertMaterial({ map: brick(8, 5, kevin ? "kevin" : "martin") });
+  for (const sx of [-1, 1]) {
+    box(0.2, 5.2, 9, side, [sx * 5.2, 2.6, 1.4], room).castShadow = false;
+    box(0.08, 4.8, 0.08, "#2b2d30", [sx * 5.08, 2.4, -1.2], room);                   // downpipe
+    box(0.05, 0.9, 0.7, "#bcd6e8", [sx * 5.08, 1.6, 2.2], room, [0, 0, 0], false);   // small side window
+  }
+  if (kevin) front.scale.x = -1; // next door: the same semi, mirrored
+  box(1.0, 2.05, 0.06, kevin ? "#3c4047" : "#f7f7f4", [1.45, 1.03, -2.88], front);        // door: white uPVC (Martin) / anthracite composite (Kevin)
+  if (kevin) for (const y of [0.7, 1.05, 1.4, 1.75]) box(0.08, 0.16, 0.02, "#bcd6e8", [1.45, y, -2.84], front, [0, 0, 0], false); // slim glazing strip
+  else box(0.7, 0.7, 0.02, "#bcd6e8", [1.45, 1.45, -2.84], front, [0, 0, 0], false);      // door glass
+  box(0.12, 0.04, 0.04, kevin ? "#c9ccd1" : "#c8a64b", [1.82, 1.0, -2.83], front);                              // letterbox/handle
+  box(2.2, 1.4, 0.3, "#f7f7f4", [-1.2, 1.55, -2.85], front);                                 // bay window frame
+  for (const x of [-1.85, -1.2, -0.55]) box(0.56, 1.2, 0.02, "#bcd6e8", [x, 1.55, -2.69], front, [0, 0, 0], false);
+  box(2.2, 0.12, 0.4, "#e8e4da", [-1.2, 0.8, -2.8], front);                                  // sill
+  box(1.1, 0.08, 0.5, "#4b4f57", [1.45, 2.2, -2.75], front);                                 // porch canopy
+  box(0.5, 0.75, 0.5, "#2f5f3a", [2.5, 0.38, -2.6], front);                                  // wheelie bin
+  box(0.52, 0.06, 0.55, "#24492d", [2.5, 0.78, -2.6], front);
   // front wall and hedge
   box(9, 0.45, 0.25, wall, [0, 0.22, 5.0], room); // front wall (behind the camera, for reverse angles)
   for (let i = 0; i < 6; i++) { const h = new THREE.Mesh(new THREE.IcosahedronGeometry(0.45, 0), M("#4f8a3f")); h.position.set(-4.4 + i * 0.5, 0.55, 0.9); h.scale.set(1, 0.9, 0.7); room.add(h); }
   // the Corsa, side-on behind the two of them
-  corsa(room, [0.1, 0, -1.35]);
-  // lighting: overcast-bright British daytime
-  scene.add(new THREE.HemisphereLight("#f4f7ff", "#8d8578", 1.45));
-  const key = new THREE.DirectionalLight("#fff2dc", 2.0); key.position.set(3, 5, 4); key.target.position.set(0, 0.6, -0.8);
-  key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 5; key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02;
-  Object.assign(key.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 0.5, far: 14 });
+  const car = o.car || "corsa";
+  if (car === "corsa") corsa(room, [0.1, 0, -1.35]);
+  else if (car === "audi") audi(room, [0.1, 0, -1.4]);
+  // lighting: overcast-bright British daytime, or { night: true }: dark blue sky, cool moonlight, a warm porch
+  // light over the door and lamplight glowing through the bay window
+  const night = !!o.night;
+  scene.add(new THREE.HemisphereLight(night ? "#4a5b8c" : "#f4f7ff", night ? "#1c1a22" : "#8d8578", night ? 0.75 : 1.45));
+  const key = new THREE.DirectionalLight(night ? "#9fb4e6" : "#fff2dc", night ? 0.7 : 2.0); key.position.set(3, 5, 4); key.target.position.set(0, 0.6, -0.8);
+  // high sun: short shadows that sit under people, tight shadow bias so feet meet their shadows (no floating)
+  key.position.set(1.4, 8, 3.2);
+  key.castShadow = true; key.shadow.mapSize.set(4096, 4096); key.shadow.radius = 2.5; key.shadow.bias = -0.0002; key.shadow.normalBias = 0.004;
+  Object.assign(key.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 16 });
   scene.add(key, key.target);
-  const fill = new THREE.DirectionalLight("#d8e6ff", 0.7); fill.position.set(-3, 2.5, 3); scene.add(fill);
-  scene.background = new THREE.Color("#b9d7ee");
-  scene.fog = new THREE.Fog("#c9dcec", 9, 18);
+  const fill = new THREE.DirectionalLight(night ? "#ffc98a" : "#d8e6ff", night ? 0.55 : 0.7); fill.position.set(-3, 2.5, 3); scene.add(fill);
+  scene.background = new THREE.Color(night ? "#0f1630" : "#b9d7ee");
+  scene.fog = new THREE.Fog(night ? "#121a33" : "#c9dcec", 9, 18);
+  if (night) {
+    const doorX = kevin ? -1.45 : 1.45, bayX = kevin ? 1.2 : -1.2;
+    const porch = new THREE.PointLight("#ffcf8a", 3.2, 6, 1.6); porch.position.set(doorX, 2.05, -2.3); scene.add(porch);
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), new THREE.MeshBasicMaterial({ color: "#fff1c4" })); bulb.position.set(doorX, 2.1, -2.62); room.add(bulb);
+    for (const x of [bayX - 0.65, bayX, bayX + 0.65]) { // lamplit window panes
+      const pane = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 1.2), new THREE.MeshBasicMaterial({ color: "#f2b866" })); pane.position.set(x, 1.55, -2.675); room.add(pane);
+    }
+    const glow = new THREE.PointLight("#ffb661", 1.6, 4, 1.8); glow.position.set(bayX, 1.5, -2.0); scene.add(glow);
+    const street = new THREE.PointLight("#ffd9a0", 2.2, 9, 1.4); street.position.set(2.5, 3.2, 3.2); scene.add(street); // streetlamp behind the camera
+  }
 
-  const stand = (x, rotY) => ({ position: new THREE.Vector3(x, STAND_Y, 0.15), rotationY: rotY, legs: "stand" });
+  const stand = (x, rotY) => ({ position: new THREE.Vector3(x, STAND_Y, 0.15), rotationY: rotY, legs: "stand", floor: 0 });
   const seats = { driveLeft: stand(-0.42, 0.75), driveRight: stand(0.42, -0.75) };
+  if (o.scooter) { // Doris parked on her scooter at the left mark, angled towards whoever stands on the right
+    const sc = scooter(room, [-0.32, 0, -0.15], { rotY: 0.55 });
+    seats.scooter = { position: new THREE.Vector3(0, sc.seatTop, -0.14).applyAxisAngle(new THREE.Vector3(0, 1, 0), 0.55).add(sc.group.position), rotationY: 0.55 };
+  }
   const props = {}, inserts = {};
   if (o.props.includes("sockPhone")) {
     const at = [30, 0.5, 0];

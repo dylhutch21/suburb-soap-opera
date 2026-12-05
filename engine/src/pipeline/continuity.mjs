@@ -23,7 +23,7 @@ export function epPos(x) {
 }
 export const epId = (series, episode) => `s${series}e${String(episode).padStart(2, "0")}`;
 
-export function checkItem(item, exp, story = loadStory()) {
+export function checkItem(item, exp, story = loadStory(), { designReview = false } = {}) {
   const errors = [], warnings = [], kind = exp.kind, c = item.continuity || {};
   const events = Object.fromEntries(story.events.map((e) => [e.id, e]));
   const asOf = kind === "anchor" ? epId(item.meta?.series ?? 1, item.meta?.episode ?? 0) : c.asOf;
@@ -33,7 +33,11 @@ export function checkItem(item, exp, story = loadStory()) {
   for (const who of new Set(exp.scenes.flatMap((s) => Object.keys(s.cast || {})))) {
     const ch = story.characters[who];
     if (!ch) errors.push(`"${who}" isn't in the character bible (story/continuity.json)`);
-    else if (!ch.model || !fs.existsSync(path.join(paths.root, ch.model))) errors.push(`${who} has no approved model yet (${ch.modelNote || "add characters/" + who + ".json"})`);
+    else if (!ch.model || !fs.existsSync(path.join(paths.root, ch.model))) {
+      // a design awaiting approval (characters/<id>.json exists, not yet in the bible) may appear in review stills only
+      if (designReview && fs.existsSync(path.join(paths.root, "characters", `${who}.json`))) warnings.push(`${who}: design not approved yet (review stills only)`);
+      else errors.push(`${who} has no approved model yet (${ch.modelNote || "add characters/" + who + ".json"})`);
+    }
   }
   if (kind === "meme") {
     if ((c.reveals || []).length) errors.push("memes never reveal story (they are non-canonical)");

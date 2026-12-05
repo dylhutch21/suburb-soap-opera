@@ -42,7 +42,7 @@ for (const [k, s] of scenes.entries()) {
   bad += c.errors.length;
   if (!c.errors.length) console.log(`${tag}script ok: ${c.stats.lines} lines, ${c.stats.words} words (~${c.stats.estSpeech}s speech), profanity ${c.stats.profanity}/1`);
 }
-const fmt = validateItem(item, exp), cont = kind === "pilot" ? { errors: [], warnings: [] } : continuityCheck(item, exp);
+const fmt = validateItem(item, exp), cont = kind === "pilot" ? { errors: [], warnings: [] } : continuityCheck(item, exp, undefined, { designReview: !!flag("--stills") && !flag("--test") });
 for (const w of [...fmt.warnings, ...cont.warnings]) console.log(`  ⚠ ${w}`);
 for (const e of [...fmt.errors, ...cont.errors]) console.error(`  ✖ ${e}`);
 bad += fmt.errors.length + cont.errors.length;

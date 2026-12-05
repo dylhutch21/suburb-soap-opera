@@ -27,7 +27,10 @@ export class Director {
     } else if (s.type === "wide" || s.type === "two" || !this.heads[s.target]) {
       const h = this.hints.wide;
       look.fromArray(h.look); pos.fromArray(h.position);
-      pos.lerp(look, lerp(0, s.type === "two" ? 0.3 : 0.07, p) + (s.type === "two" ? 0.25 : 0));
+      if (s.type === "two") { // the varied wide: the same set swung ~13° round to one side (s.orbit = ±1), a touch further back so nobody is cropped
+        const off = pos.clone().sub(look).applyAxisAngle(UP, 0.23 * (s.orbit || 1)).multiplyScalar(1.03); pos.copy(look).add(off);
+      }
+      pos.lerp(look, lerp(0, 0.04, p)); // barely-there drift: no visible push, no jump at the next cut
       fov = h.fov;
     } else {
       let cfg = SHOT[s.type] || SHOT.cu;
@@ -39,7 +42,7 @@ export class Director {
       const A = this.heads[s.target].clone(), B = this.heads[s.other] ? this.heads[s.other].clone() : A.clone().add(new THREE.Vector3(1, 0, 0));
       const toOther = B.clone().sub(A).setY(0).normalize();
       const dir = this.facing[s.target].clone().multiplyScalar(1).add(toOther.multiplyScalar(cfg.side)).normalize();
-      const dist = cfg.dist * (s.type === "zoom" ? 0.9 : lerp(1, 0.9, p)) * Math.max(0.8, this.scales[s.target] ?? 1);
+      const dist = cfg.dist * (s.type === "zoom" ? 0.9 : lerp(1, 0.95, p)) * Math.max(0.8, this.scales[s.target] ?? 1); // slow 5% push-in through each close-up (fine now the framing varies between wides and close-ups)
       pos.copy(A).addScaledVector(dir, dist); pos.y = A.y + 0.04;
       fov = cfg.fov;
       const half = Math.tan(THREE.MathUtils.degToRad(fov / 2)) * dist;

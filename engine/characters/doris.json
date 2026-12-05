@@ -1,0 +1,20 @@
+{
+  "name": "Doris",
+  "seed": "doris-01",
+  "voice": "bf_isabella",
+  "pitch": 0.84,
+  "speed": 0.88,
+  "skin": "#f1d5c4",
+  "hair": { "style": "curly", "color": "#e2dfe8", "curls": 120, "shape": { "S": 1.8, "B": 2.4, "thick": 0.32, "vol": 0.3, "flare": 0.12 } },
+  "shirt": "#c86f8a",
+  "trousers": "#b9a98f",
+  "shoes": "#4a3b33",
+  "sleeves": "long",
+  "build": { "head": 1.04, "girth": 1.05, "height": 0.86 },
+  "nose": "button",
+  "eyes": { "size": 0.96, "spacing": 1.0 },
+  "brows": { "thickness": 0.6 },
+  "extras": ["glasses"],
+  "glassesColor": "#7a4b2a",
+  "blush": true
+}

@@ -5,6 +5,7 @@
 //   badge      thumbnail-only label (rendered into stills, never into video)
 //   phone      full-screen phone graphic (dimmed scene behind). screen: { from, messages: [text | { text, out: true }],
 //              divider?, scroll?: true (scrolls up to older messages), buzz?: true (shakes as it vibrates) }
+//              or a booking confirmation: { type: "booking", title?: "My booking", lines: ["PREMIER INN · SWINDON", ...] }
 // Every overlay: { type, text, sub?, from, until, fade, style? }. Times in seconds; fade in and out over `fade`.
 const SAFE = { top: 0.05, side: 0.06, bottom: 0.2 }; // TikTok/Reels UI covers roughly the bottom fifth and the right edge
 const clamp01 = (x) => Math.max(0, Math.min(1, x));
@@ -18,7 +19,7 @@ const CSS = `
 .ov-strap .sub { display:block; margin-top:6px; background:rgba(12,12,14,.82); color:#fff; padding:10px 26px; font-size:34px; font-family:"Helvetica Neue",Arial,sans-serif; font-weight:700; letter-spacing:1px; width:fit-content; }
 .ov-badge { left:50%; transform:translateX(-50%); padding:18px 40px; border-radius:22px; background:#111; color:#fff; font-size:84px; letter-spacing:4px; white-space:nowrap; box-shadow:0 10px 30px rgba(0,0,0,.35); }
 .ov-badge.anchor { background:#d8352a; } .ov-badge.confessional { background:#ffd83a; color:#111; } .ov-badge.meme { background:#111; }
-#captions { z-index: 5; }
+#captions { z-index: 5; } .ov-indicator { z-index: 4; }
 .ov-phone { inset:0; background:rgba(8,8,10,.62); display:flex; align-items:flex-start; justify-content:center; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif; }
 .ov-phone .body { margin-top:13%; width:64%; aspect-ratio: 9 / 19.2; background:#111; border-radius:96px; padding:16px; box-shadow:0 30px 80px rgba(0,0,0,.55), inset 0 0 0 4px #3a3b3f; }
 .ov-phone .scr { position:relative; width:100%; height:100%; background:#fff; border-radius:80px; overflow:hidden; }
@@ -32,6 +33,11 @@ const CSS = `
 .ov-phone .b { max-width:76%; padding:20px 30px; border-radius:40px; font-size:42px; line-height:1.22; }
 .ov-phone .b.in { align-self:flex-start; background:#e9e9eb; color:#000; }
 .ov-phone .b.out { align-self:flex-end; background:#1e8bff; color:#fff; }
+.ov-phone .bk-head { position:absolute; top:0; left:0; right:0; height:250px; background:#2b2f6b; color:#fff; display:flex; align-items:flex-end; padding:0 0 30px 54px; font-size:46px; font-weight:700; }
+.ov-phone .bk-card { position:absolute; top:300px; left:40px; right:40px; background:#f4f4f7; border-radius:40px; padding:46px 44px; display:flex; flex-direction:column; gap:30px; }
+.ov-phone .bk-card .l { font-size:46px; font-weight:700; color:#111; letter-spacing:1px; line-height:1.15; }
+.ov-phone .bk-card .l:first-child { color:#2b2f6b; }
+.ov-phone .bk-card hr { border:none; border-top:3px dashed #c9c9d1; margin:0; }
 `;
 
 export class Overlays {
@@ -54,6 +60,12 @@ export class Overlays {
       el.innerHTML = `<span class="name"></span>${o.sub ? '<span class="sub"></span>' : ""}`;
       el.querySelector(".name").textContent = String(o.text).toUpperCase();
       if (o.sub) el.querySelector(".sub").textContent = o.sub;
+    } else if (o.type === "phone" && o.screen?.type === "booking") {
+      const sc = o.screen, esc = (x) => String(x).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+      el.innerHTML = `<div class="body"><div class="scr"><div class="island"></div><div class="sb" style="color:#fff"><span>${esc(sc.clock || "9:41")}</span><span>▮▮▮ ▭</span></div>
+        <div class="bk-head">${esc(sc.title || "My booking")}</div>
+        <div class="bk-card">${(sc.lines || []).map((l, i) => `${i ? "<hr>" : ""}<div class="l">${esc(l)}</div>`).join("")}</div></div></div>`;
+      o.anim = { list: null, body: el.querySelector(".body"), scroll: false, buzz: !!sc.buzz };
     } else if (o.type === "phone") {
       const sc = o.screen || {}, esc = (x) => String(x).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
       const msgs = (sc.messages || []).map((m) => (typeof m === "string" ? { text: m } : m));

@@ -138,9 +138,10 @@
         "neighbourhood surveillance"
       ],
       "confessional": "peeking through net curtains",
-      "model": null,
-      "modelNote": "NO MODEL YET: needs a character design and voice approved before she can appear",
-      "voice": null
+      "model": "characters/doris.json",
+      "voice": "bf_isabella, pitch 0.84, speed 0.88 (option B)",
+      "look": "white curly perm, round tortoiseshell glasses, pink cardigan, beige trousers; red mobility scooter",
+      "approvedOn": "2026-12-05"
     },
     "brian": {
       "role": "Martin and Sandra's ragged ginger cat (pilot canon)",
@@ -314,6 +315,71 @@
         "martin": "s1e01"
       },
       "audience": "s1e01",
+      "approvedOn": "2026-12-05"
+    },
+    {
+      "id": "a1-double-room",
+      "arc": "arc1",
+      "episode": "s1e02",
+      "status": "canon",
+      "fact": "Martin has booked a double room at the Premier Inn, Swindon, for Friday (one night). Sandra finds the booking.",
+      "knownBy": {
+        "martin": "s1e01",
+        "sandra": "s1e02"
+      },
+      "audience": "s1e02",
+      "approvedOn": "2026-12-05"
+    },
+    {
+      "id": "a1-conference-lie",
+      "arc": "arc1",
+      "episode": "s1e02",
+      "status": "canon",
+      "fact": "Martin's cover story is the 'Global Leaders Exchange' business conference, with a speech. The hotel says there's no conference; Martin admits he made it up, insists Janet is 'just a friend' and denies cheating.",
+      "knownBy": {
+        "martin": "s1e01",
+        "sandra": "s1e02"
+      },
+      "audience": "s1e02",
+      "approvedOn": "2026-12-05"
+    },
+    {
+      "id": "a1-billionaire",
+      "arc": "arc1",
+      "episode": "s1e02",
+      "status": "canon",
+      "fact": "Martin wants to be 'the first billionaire born in Swindon' (confessional).",
+      "knownBy": {
+        "martin": "s1e01"
+      },
+      "audience": "s1e02",
+      "approvedOn": "2026-12-05"
+    },
+    {
+      "id": "a1-kevin-friday",
+      "arc": "arc1",
+      "episode": "s1e02",
+      "status": "canon",
+      "fact": "Janet told Kevin she's away on business Friday, out of town, and turned down the Audi so as not to draw attention. Kevin suggests he and Sandra follow them.",
+      "knownBy": {
+        "kevin": "s1e02",
+        "sandra": "s1e02",
+        "janet": "s1e01"
+      },
+      "audience": "s1e02",
+      "approvedOn": "2026-12-05"
+    },
+    {
+      "id": "a1-doris-photos",
+      "arc": "arc1",
+      "episode": "s1e02",
+      "status": "canon",
+      "fact": "Doris has photos of Martin and Janet together last Friday.",
+      "knownBy": {
+        "doris": "s1e02",
+        "sandra": "s1e02"
+      },
+      "audience": "s1e02",
       "approvedOn": "2026-12-05"
     },
     {

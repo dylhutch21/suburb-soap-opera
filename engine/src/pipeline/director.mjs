@@ -2,7 +2,7 @@
 // -> reaction shots in long pauses -> punch-in reaction on the final beat.
 const MIN_SHOT = 0.7;
 
-export function planShots(lines, duration, beatsMeta = [], actions = [], { base } = {}) {
+export function planShots(lines, duration, beatsMeta = [], actions = [], { base, plan } = {}) {
   // base: "wide" keeps one fixed framing (confessionals) and only cuts where a beat asks for a shot
   const shots = [];
   const push = (s) => {
@@ -13,7 +13,7 @@ export function planShots(lines, duration, beatsMeta = [], actions = [], { base 
         if (shots.length === 1 && prev.type === "wide") s.start = prev.start + MIN_SHOT; else { shots.pop(); s.start = prev.start; }
       }
       const p2 = shots.at(-1);
-      if (p2 && p2.type === s.type && p2.target === s.target) return; // continuous
+      if (p2 && p2.type === s.type && (p2.target === s.target || s.type === "wide" || s.type === "two")) return; // continuous (a wide is the same framing whoever speaks)
     }
     shots.push(s);
   };
@@ -31,6 +31,15 @@ export function planShots(lines, duration, beatsMeta = [], actions = [], { base 
     const cutIn = Math.max(0, l.start - 0.15);
     if (meta.shot) push({ start: cutIn, type: meta.shot, target: meta.shotTarget || l.speaker, other: l.listener });
     else if (base) push({ start: i === 0 ? 0 : cutIn, type: base, target: l.speaker, other: l.listener });
+    else if (plan === "series") {
+      // Series 1 anchors: open wide to establish who's there, then medium close-ups of whoever speaks,
+      // dropping back to a slightly tighter wide ("two") every fourth line so it never sits on faces for long
+      if (i === 0) {
+        push({ start: 0, type: "wide" });
+        if (l.end - (l.start + 2.0) >= 0.8) push({ start: l.start + 2.0, type: "mcu", target: l.speaker, other: l.listener });
+      } else if (i % 4 === 0) push({ start: cutIn, type: "two", orbit: (i / 4) % 2 ? 1 : -1 }); // alternate the angle each time
+      else push({ start: cutIn, type: "mcu", target: l.speaker, other: l.listener });
+    }
     else if (i === 0) {
       push({ start: 0, type: "wide" });
       if (l.end - (l.start + 1.2) >= 0.7) push({ start: l.start + 1.2, type: "cu", target: l.speaker, other: l.listener });

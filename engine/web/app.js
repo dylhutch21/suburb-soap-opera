@@ -44,6 +44,12 @@ for (const [id, c] of Object.entries(tl.cast)) {
   if (seat.tilt) ch.root.rotation.x = seat.tilt; // e.g. propped up against pillows
   if (seat.legs) ch.legMode = seat.legs;          // e.g. "bed": legs straight out under the covers
   scene.add(ch.root); chars[id] = ch;
+  if (seat.legs === "stand" && seat.floor != null && c.spec.kind !== "cat") {
+    // plant the soles on the floor: thigh + shin + half a shoe reach 0.525*height + 0.035 below the hips (0.07 above root)
+    const s = c.spec.scale || 1, h = ch.spec?.build?.height ?? c.spec.build?.height ?? 1;
+    ch.root.position.y = seat.floor + s * (0.525 * h + 0.035 - 0.07);
+    scene.add(contactShadow(seat.position, seat.floor)); // soft dark patch under standing feet: grounds them
+  }
   for (const [hand, prop] of Object.entries(c.hold || {})) { // props held in a hand (the arm is locked by the Performer)
     const mesh = heldProp(prop); if (mesh) ch.arms[hand === "left" ? 1 : -1].hand.add(mesh);
   }
@@ -75,6 +81,19 @@ const applyEntrances = (t) => {
     e.ch.root.position.y = e.rise ? e.y - (1 - ease) * 0.55 : e.y; // "cut" entrances: just there when the camera cuts to them
   }
 };
+
+// soft contact shadow: a radial-gradient decal on the floor under a standing character
+function contactShadow(p, floor) {
+  let blobTex = contactShadow.tex;
+  if (!blobTex) {
+    const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d");
+    const grd = g.createRadialGradient(64, 64, 4, 64, 64, 62); grd.addColorStop(0, "rgba(0,0,0,0.55)"); grd.addColorStop(0.55, "rgba(0,0,0,0.25)"); grd.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = grd; g.fillRect(0, 0, 128, 128); blobTex = contactShadow.tex = new THREE.CanvasTexture(c);
+  }
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.42), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2; m.position.set(p.x, floor + 0.004, p.z); m.renderOrder = 1;
+  return m;
+}
 
 function heldProp(name) {
   const g = new THREE.Group();

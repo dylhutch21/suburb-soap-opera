@@ -78,6 +78,7 @@ export function expand(item) {
       const id = `${item.id}--s${k + 1}`;
       const common = { ...base, id, title: `${item.title} (scene ${k + 1})`, kind: "scene", parent: item.id, format: { ...base.format, duration: "auto", maxTail: sc.tail ?? 0.3, minTail: sc.tail ?? (k < item.scenes.length - 1 ? 0.25 : undefined) } };
       const s = sc.confessional ? confessionalScene(sc, sc.confessional, common, false) : { ...common, ...sc, kind: "scene", format: common.format };
+      if (!sc.confessional && !sc.shotBase && !sc.shots && !s.shotPlan) s.shotPlan = "series"; // wide opener, speaker close-ups, varied wides
       s.overlays = [...(s.overlays || [])];
       if (k === 0 && m.indicator !== false) s.overlays.unshift({ type: "indicator", text: label, from: 0, until: ind.until, fade: ind.fade, style: { top: ind.top, left: ind.left, size: ind.size } });
       return s;

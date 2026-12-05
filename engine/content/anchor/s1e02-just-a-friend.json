@@ -1,0 +1,422 @@
+{
+  "id": "s1e02-just-a-friend",
+  "kind": "anchor",
+  "title": "Just a Friend",
+  "tags": {
+    "absurdity": 4,
+    "darkness": 4,
+    "relatability": 7,
+    "mechanism": "false competence",
+    "dynamic": "Martin vs Sandra",
+    "subject": "secrets and lies",
+    "hook": "accusation",
+    "punchline": "reveal"
+  },
+  "meta": {
+    "series": 1,
+    "episode": 2,
+    "arc": "arc1",
+    "arcEpisode": 2,
+    "theme": "secrets",
+    "conflict": "Martin has booked a double room at a Swindon Premier Inn for Friday",
+    "hook": "accusation",
+    "rehook": "Kevin: Janet's away on business Friday too",
+    "payoff": "confession",
+    "cliffhanger": "witness",
+    "comedy": "deadpan",
+    "question": "Why has Martin booked a double room for Friday?",
+    "newQuestion": "What has Doris seen?",
+    "cta": {
+      "type": "speculation",
+      "text": "What has Doris seen?"
+    }
+  },
+  "scenes": [
+    {
+      "environment": {
+        "type": "kitchen",
+        "options": {
+          "wide": {
+            "position": [
+              0.08,
+              1.22,
+              3.95
+            ],
+            "look": [
+              0.08,
+              0.8,
+              -0.6
+            ],
+            "fov": 40
+          }
+        }
+      },
+      "cast": {
+        "sandra": {
+          "character": "sandra",
+          "seat": "chairRight",
+          "emotion": "angry",
+          "hold": {
+            "right": "phone"
+          }
+        },
+        "martin": {
+          "character": "martin",
+          "seat": "chairLeft",
+          "emotion": "nervous"
+        }
+      },
+      "beats": [
+        {
+          "speaker": "sandra",
+          "listener": "martin",
+          "text": "Why the fuck have you booked a double room?",
+          "emotion": "angry",
+          "phone": {
+            "type": "booking",
+            "title": "My booking",
+            "lines": [
+              "PREMIER INN · SWINDON",
+              "FRIDAY · 1 NIGHT",
+              "1 DOUBLE ROOM"
+            ]
+          }
+        },
+        {
+          "speaker": "martin",
+          "listener": "sandra",
+          "text": "It's an international business conference.",
+          "emotion": "innocent",
+          "gesture": "explain"
+        },
+        {
+          "speaker": "sandra",
+          "listener": "martin",
+          "text": "In Swindon?",
+          "emotion": "deadpan"
+        },
+        {
+          "speaker": "martin",
+          "listener": "sandra",
+          "text": "People come from all over the world.",
+          "emotion": "smug",
+          "gesture": "shrug"
+        },
+        {
+          "speaker": "sandra",
+          "listener": "martin",
+          "text": "Where from?",
+          "emotion": "suspicious"
+        },
+        {
+          "speaker": "martin",
+          "listener": "sandra",
+          "text": "One's coming from Slough.",
+          "emotion": "innocent"
+        },
+        {
+          "speaker": "sandra",
+          "listener": "martin",
+          "text": "What's it called?",
+          "emotion": "deadpan"
+        },
+        {
+          "speaker": "martin",
+          "listener": "sandra",
+          "text": "Global Leaders Exchange. I'm doing a speech.",
+          "emotion": "smug",
+          "gesture": "nod"
+        },
+        {
+          "speaker": "sandra",
+          "listener": "martin",
+          "text": "Janet texted your secret phone about Friday. Is she doing a speech as well?",
+          "emotion": "suspicious"
+        },
+        {
+          "speaker": "martin",
+          "listener": "sandra",
+          "text": "Leave Janet out of it.",
+          "emotion": "nervous",
+          "gesture": "hands_up"
+        },
+        {
+          "hold": 2.0,
+          "phone": {
+            "from": "Hotel help chat",
+            "messages": [
+              {
+                "text": "Is Global Leaders Exchange at your hotel this Friday?",
+                "out": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "confessional": "martin",
+      "beats": [
+        {
+          "text": "I'm a businessman.",
+          "emotion": "smug"
+        },
+        {
+          "text": "I'm going to be the first billionaire born in Swindon.",
+          "emotion": "smug",
+          "gesture": "explain"
+        },
+        {
+          "text": "A double room is standard for a man at my level.",
+          "emotion": "deadpan",
+          "gesture": "nod"
+        }
+      ]
+    },
+    {
+      "environment": {
+        "type": "driveway",
+        "options": {
+          "house": "kevin",
+          "car": "audi"
+        }
+      },
+      "cast": {
+        "kevin": {
+          "character": "kevin",
+          "seat": "driveLeft",
+          "emotion": "smug"
+        },
+        "sandra": {
+          "character": "sandra",
+          "seat": "driveRight",
+          "emotion": "suspicious"
+        }
+      },
+      "beats": [
+        {
+          "speaker": "kevin",
+          "listener": "sandra",
+          "text": "Janet's away on business Friday.",
+          "emotion": "smug"
+        },
+        {
+          "speaker": "sandra",
+          "listener": "kevin",
+          "text": "So's Martin.",
+          "emotion": "deadpan"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "sandra",
+          "text": "We should follow them.",
+          "emotion": "suspicious",
+          "gesture": "point"
+        },
+        {
+          "speaker": "sandra",
+          "listener": "kevin",
+          "text": "Did she tell you where?",
+          "emotion": "suspicious"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "sandra",
+          "text": "Out of town. I offered her the Audi. She said she didn't want to draw attention.",
+          "emotion": "innocent",
+          "gesture": "explain"
+        },
+        {
+          "speaker": "sandra",
+          "listener": "kevin",
+          "text": "To what?",
+          "emotion": "deadpan"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "sandra",
+          "text": "My beautiful Audi of course.",
+          "emotion": "smug",
+          "gesture": "nod"
+        }
+      ]
+    },
+    {
+      "environment": {
+        "type": "livingRoom",
+        "options": {
+          "wide": {
+            "position": [
+              0.26,
+              1.2,
+              3.6
+            ],
+            "look": [
+              0.26,
+              0.75,
+              -0.72
+            ],
+            "fov": 40
+          }
+        }
+      },
+      "cast": {
+        "martin": {
+          "character": "martin",
+          "seat": "armchair",
+          "emotion": "smug"
+        },
+        "sandra": {
+          "character": "sandra",
+          "seat": "sofa",
+          "emotion": "suspicious",
+          "hold": {
+            "right": "phone"
+          }
+        }
+      },
+      "overlays": [
+        {
+          "type": "text",
+          "text": "Later that night...",
+          "from": 0,
+          "until": 2.9,
+          "fade": 0.2,
+          "style": {
+            "top": 0.1,
+            "size": 66
+          }
+        }
+      ],
+      "beats": [
+        {
+          "speaker": "sandra",
+          "listener": "martin",
+          "text": "This speech. Are you doing it at the hotel?",
+          "emotion": "suspicious"
+        },
+        {
+          "speaker": "martin",
+          "listener": "sandra",
+          "text": "Obviously.",
+          "emotion": "smug"
+        },
+        {
+          "hold": 2.0,
+          "sfx": "buzz",
+          "phone": {
+            "from": "Hotel help chat",
+            "buzz": true,
+            "messages": [
+              {
+                "text": "Is Global Leaders Exchange at your hotel this Friday?",
+                "out": true
+              },
+              "We have no conference at this hotel on Friday."
+            ]
+          },
+          "phoneFor": 3.0
+        },
+        {
+          "speaker": "sandra",
+          "listener": "martin",
+          "text": "The hotel says there's no conference. Are you sleeping with her?",
+          "emotion": "angry"
+        },
+        {
+          "speaker": "martin",
+          "listener": "sandra",
+          "text": "Fine. I made up the conference. Janet's just a friend.",
+          "emotion": "awkward",
+          "gesture": "shrug"
+        },
+        {
+          "speaker": "sandra",
+          "listener": "martin",
+          "text": "So why are you seeing Janet in a Premier Inn. Are you cheating on me?",
+          "emotion": "angry",
+          "gesture": "point"
+        },
+        {
+          "speaker": "martin",
+          "listener": "sandra",
+          "text": "No Sandra I'm not. You have to believe me.",
+          "emotion": "nervous",
+          "gesture": "hands_up"
+        }
+      ]
+    },
+    {
+      "environment": {
+        "type": "driveway",
+        "options": {
+          "scooter": true,
+          "night": true
+        }
+      },
+      "overlays": [
+        {
+          "type": "text",
+          "text": "That night...",
+          "from": 0,
+          "until": 2.6,
+          "fade": 0.2,
+          "style": {
+            "top": 0.1,
+            "size": 66
+          }
+        }
+      ],
+      "cast": {
+        "doris": {
+          "character": "doris",
+          "seat": "scooter",
+          "emotion": "smug",
+          "hold": {
+            "right": "phone"
+          }
+        },
+        "sandra": {
+          "character": "sandra",
+          "seat": "driveRight",
+          "emotion": "suspicious"
+        }
+      },
+      "beats": [
+        {
+          "speaker": "doris",
+          "listener": "sandra",
+          "text": "Sandra, I need to speak to you... I've got photos of them both together last Friday.",
+          "emotion": "smug",
+          "listenerEmotion": "shocked",
+          "pauseAfter": 0.2
+        }
+      ]
+    }
+  ],
+  "continuity": {
+    "references": [
+      "a1-burner-phone",
+      "a1-janet-texts",
+      "a1-sandra-knows-contact"
+    ],
+    "reveals": [
+      "a1-double-room",
+      "a1-conference-lie",
+      "a1-billionaire",
+      "a1-kevin-friday",
+      "a1-doris-photos"
+    ],
+    "introduces": [
+      "Doris's first appearance (model approved 2026-12-05)",
+      "All E02 story facts approved with the script on 2026-12-05"
+    ]
+  },
+  "status": {
+    "script": "approved",
+    "approvedOn": "2026-12-05",
+    "runtimeApproved": 75.5,
+    "revised": "2026-12-05: Dylan's changes (camera, night scene, Doris line)",
+    "source": "Dylan's script (SSO-Episode-02-Just-a-Friend.md), converted line for line"
+  }
+}

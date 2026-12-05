@@ -88,7 +88,7 @@ export function build(scene, opts = {}) {
   sky.position.z = 0.035; win.add(sky);
   box(0.05, 1.0, 0.04, o.skirting, [0, 0, 0.05], [0, 0, 0], win); box(1.14, 0.05, 0.04, o.skirting, [0, 0.05, 0.05], [0, 0, 0], win);
   box(1.4, 0.06, 0.16, o.skirting, [0, -0.6, 0.07], [0, 0, 0], win);
-  for (const s of [1, -1]) box(0.32, 1.45, 0.06, "#d98f6a", [s * 0.82, -0.05, 0.12], [0, 0, s * 0.02], win); // curtains
+  for (const s of [1, -1]) box(0.32, 1.45, 0.06, "#d98f6a", [s * 0.82, -0.05, 0.19], [0, 0, s * 0.02], win); // curtains, hung just in front of the sill so it never pokes through
 
   // picture frames
   const frame = (x, y, w, h, art) => { box(w, h, 0.04, "#3c2c22", [x, y, D0 + 0.03], [0, 0, 0], room); box(w - 0.08, h - 0.08, 0.02, art, [x, y, D0 + 0.055], [0, 0, 0], room); };

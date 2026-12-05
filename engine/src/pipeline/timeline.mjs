@@ -155,7 +155,8 @@ export async function buildTimeline(ep, { log = console.log } = {}) {
       actions.push({ index: i, action: b.action, speaker, listener, start: at, end: +(t + d).toFixed(3), shot: b.shot ?? (silent.includes(speaker) ? "cu" : undefined), shotTarget: b.shotTarget, shotDelay: b.shotDelay ?? 0 });
     }
     // "phone": a full-screen phone graphic over this beat (and its pause), e.g. a message arriving or being read out
-    if (b.phone) phoneOverlays.push({ type: "phone", screen: b.phone, from: +(t - 0.02).toFixed(3), until: +(t + d + (i < ep.beats.length - 1 ? pauses[i] : 0) + 0.02).toFixed(3), fade: 0.001 });
+    // phoneFor: show the phone for exactly this many seconds from the beat's start (it may run on over the next line)
+    if (b.phone) phoneOverlays.push({ type: "phone", screen: b.phone, from: +(t - 0.02).toFixed(3), until: +(b.phoneFor != null ? t + b.phoneFor : t + d + (i < ep.beats.length - 1 ? pauses[i] : 0) + 0.02).toFixed(3), fade: 0.001 });
     if (b.sfx) sfxBeats.push({ name: b.sfx, t: +(t + (b.sfxDelay ?? 0)).toFixed(3), hold: 2 }); // e.g. "sfx": "sting" on a revelation
     // entrances: hidden until the camera cuts to them on this line (the director cuts 0.15s before it), so they're simply there.
     // "enterStyle": "rise" keeps the old pop-up (e.g. someone bobbing up over a fence).
@@ -223,7 +224,7 @@ export async function buildTimeline(ep, { log = console.log } = {}) {
   // shots: hand-written list ("shots": [{ "start" | "at" (fraction of the run), "type", "target" }]) or the automatic plan
   const soleTarget = castIds.filter((id) => !ep.cast[id].spec.silent).length === 1 ? castIds.find((id) => !ep.cast[id].spec.silent) : undefined; // one-person scenes: shots without a target frame that person
   let shots = ep.shots ? ep.shots.map((s) => ({ ...(s.type !== "wide" && soleTarget ? { target: soleTarget } : {}), ...s, start: +(s.start ?? (s.at ?? 0) * duration).toFixed(3) })).sort((a, b) => a.start - b.start)
-    : planShots(lines, duration, ep.beats.filter((b) => b.text), actions, { base: ep.shotBase });
+    : planShots(lines, duration, ep.beats.filter((b) => b.text), actions, { base: ep.shotBase, plan: ep.shotPlan });
   if (ep.shots) shots.forEach((s, i) => { delete s.at; s.end = +(i < shots.length - 1 ? shots[i + 1].start : duration).toFixed(3); });
   if (!shots.length) shots = [{ start: 0, end: duration, type: "wide" }];
   const overlays = [...(ep.overlays || []), ...phoneOverlays].map((o) => ({ ...o, from: o.from ?? 0, until: o.until === "end" || o.until == null ? duration + 1 : o.until }));

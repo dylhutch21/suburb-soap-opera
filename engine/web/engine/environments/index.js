@@ -8,5 +8,8 @@ export const ENVIRONMENTS = { livingRoom, garden, bedroom, kitchen, confessional
 export function buildEnvironment(scene, cfg = {}) {
   const env = ENVIRONMENTS[cfg.type || "livingRoom"];
   if (!env) throw new Error(`Unknown environment ${cfg.type}`);
-  return env.build(scene, cfg.options || {});
+  const built = env.build(scene, cfg.options || {});
+  // options.wide: { position, look, fov } replaces the set's fixed wide framing (e.g. a tighter waist-up two-shot)
+  if (cfg.options?.wide) built.cameraHints = { ...built.cameraHints, wide: cfg.options.wide };
+  return built;
 }

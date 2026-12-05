@@ -45,7 +45,9 @@ else {
   check(!!as && as.codec_name === "aac", "AAC audio track", as ? `${as.codec_name} ${as.sample_rate} Hz ${as.channels}ch` : "missing");
   const dur = probeDuration(video);
   const range = kind === "anchor" ? [FORMAT.anchor.minDuration, FORMAT.anchor.maxDuration] : kind === "pilot" ? [33, 63.5] : [FORMAT[kind].minDuration, FORMAT[kind].maxDuration + 0.99];
-  check(dur >= range[0] && dur <= range[1], `Runtime ${range[0]}–${range[1]}s`, `${dur.toFixed(2)}s`);
+  // Dylan can approve a longer cut for one item: status.runtimeApproved = the longest runtime he signed off (seconds)
+  const okMax = item.status?.runtimeApproved ? Math.max(range[1], item.status.runtimeApproved) : range[1];
+  check(dur >= range[0] && dur <= okMax, `Runtime ${range[0]}–${range[1]}s${okMax > range[1] ? ` (up to ${okMax}s approved)` : ""}`, `${dur.toFixed(2)}s`);
   if (kind === "anchor") check(dur >= 61, "Over 61s (monetised programmes)", `${dur.toFixed(2)}s`);
   // loudness: integrated LUFS (memes are silent on purpose unless a licensed file is supplied: sound is added in-app)
   const lufs = Number((runErr(["-hide_banner", "-nostats", "-i", video, "-af", "ebur128", "-f", "null", "-"]).match(/I:\s+(-?[\d.]+) LUFS/g) || []).at(-1)?.match(/-?[\d.]+/)?.[0]);

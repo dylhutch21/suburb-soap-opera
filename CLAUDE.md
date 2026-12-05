@@ -13,7 +13,7 @@ Britain's most unhinged animated soap opera. A serialised British animated soap 
 7. **Don't claim it works until it's tested.** Report what was verified (render, stills, QA) and what wasn't.
 8. **Secrets.** Never read `alfred.secrets.local`. Never request or display the Buffer API key (Keychain only). Nothing Jeeves-related goes in this repo.
 9. **Audience.** Keep it suitable for a broad audience, including younger viewers. Max one f-word per video. Don't stereotype viewers, and not every storyline is about cheating.
-10. **David** gets no confessional without approval. **Doris** has no model yet; don't use her until one is approved.
+10. **David** gets no confessional without approval. **Doris** was approved on 2026-12-05 (`characters/doris.json`). **Graham** has no model yet; don't use him until one is approved.
 
 ## Daily schedule (UK time)
 

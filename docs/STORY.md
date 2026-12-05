@@ -11,11 +11,11 @@ The single source of truth is `engine/story/continuity.json`. This page explains
 | **David** | Their eight-year-old son. Brutally honest, unimpressed by adults. | None without approval | ✔ |
 | **Kevin** | Next-door neighbour and rival. Sweaty, insecure, territorial, financially irresponsible, status-obsessed. | Driver's seat of his Audi | ✔ |
 | **Janet** | Kevin's wife. Polished, intimidating, out of Kevin's league, dismantles his excuses. | Immaculate conservatory | ✔ |
-| **Doris** | 82, neighbourhood-watch menace. Knows more than she admits. | Behind net curtains | **No model yet** |
+| **Doris** | 82, neighbourhood-watch menace. Knows more than she admits. | Behind net curtains | Approved 2026-12-05: white perm, tortoiseshell glasses, pink cardigan, red mobility scooter; voice bf_isabella (low, slow) |
 | **Graham** | 63, lives three streets away; the real "Bella_VIP" (Arc 2). Bowls with Doris. | – | **No model yet** |
 | **Brian** | The cat (pilot canon). Silent, contemptuous of Martin. Use sparingly. | – | ✔ |
 
-**Vehicles:** Martin's battered silver Vauxhall Corsa (no set yet). Kevin's white leased Audi A3 on finance (interior only, as his confessional). Doris's mobility scooter (no model yet).
+**Vehicles:** Martin's battered silver Vauxhall Corsa (driveway set). Kevin's white leased Audi A3 on finance (driveway set with { house: "kevin", car: "audi" }; interior as his confessional). Doris's red mobility scooter (props/scooter.js).
 
 ## Canon status
 
