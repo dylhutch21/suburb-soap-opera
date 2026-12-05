@@ -1,0 +1,8 @@
+{ "label": "Sandra's disappointed stare", "character": "sandra",
+  "environment": { "type": "livingRoom" }, "seat": "sofa", "startEmotion": "neutral",
+  "beats": [
+    { "emotion": "neutral", "weight": 0.18 },
+    { "emotion": "deadpan", "weight": 0.32 },
+    { "emotion": "deadpan", "gesture": "cross_arms", "weight": 0.5 }
+  ],
+  "shots": [ { "at": 0, "type": "mcu" }, { "at": 0.5, "type": "zoom" } ] }

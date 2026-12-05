@@ -12,6 +12,8 @@ node src/server/serve.mjs                                     # live preview: ht
 
 The first run downloads the Kokoro model (~90 MB) from Hugging Face. After that everything works offline. Synthesised lines are cached in `.cache/tts`.
 
+**Series 1 formats** (meme, confessional, anchor) live in `content/<kind>/` and use the same command. See `../docs/ENGINE.md` for the profiles and limitations, `../docs/FORMATS.md` for the standards and `../CLAUDE.md` for the non-negotiable rules. Pilot episodes in `episodes/` are unchanged.
+
 Series-specific settings (name, social account, analytics names, cast and tag vocabulary) live in `series.json`; see SCRIPT_GUIDE.md "Starting a new series" to spin up another show from this engine.
 
 ## Pipeline

@@ -6,7 +6,7 @@
 //    p-values are corrected (Benjamini-Hochberg) and only corrected results count as consistent.
 import { SERIES } from "../series.mjs";
 import { MECHANISMS, DYNAMICS, SUBJECTS, HOOKS, PUNCHLINES } from "../pipeline/tags.mjs";
-import { episodes, kvGet } from "./store.mjs";
+import { episodes, kvGet, seriesItems } from "./store.mjs";
 
 export const SETTINGS = {
   milestones: [2, 24, 48, 72],
@@ -77,6 +77,7 @@ function rates(s, duration, service) {
 
 export function buildPosts(db, now = new Date()) {
   const eps = new Map(episodes(db).map((e) => [e.id, e]));
+  const items = seriesItems();
   const snaps = db.prepare("select * from snapshots order by age_h").all();
   const byPost = new Map();
   for (const s of snaps) byPost.set(s.post_id, [...(byPost.get(s.post_id) || []), s]);
@@ -96,6 +97,7 @@ export function buildPosts(db, now = new Date()) {
     return {
       id: p.id, service: p.service, status: p.status, sentAt: p.sent_at, dueAt: p.due_at, link: p.link, text: p.text,
       error: p.error, episodeId: p.episode_id, matchMethod: p.match_method, ep, duration, ageNow,
+      format: eps.has(p.episode_id) ? "pilot" : items.get(p.episode_id) ?? null, // pilot | meme | confessional | anchor | null (unmatched)
       classifiedLate: !!(current && p.sent_at && current.classifiedAt > p.sent_at),
       latest: rates(list.at(-1), duration, p.service), snapshots: list.length, milestones,
     };
@@ -125,6 +127,30 @@ export function benchmark(posts) {
     }
   }
   return sent;
+}
+
+// ── per format (meme / confessional / anchor / pilot) ───────────────────────────
+// Each format has a different job (memes: discovery, anchors: loyalty, confessionals: attachment), so each is
+// judged on its own numbers and never ranked against the others on raw views.
+// Per 1,000 views at the same age. Follows per post, profile visits, non-follower reach, retention curves,
+// returning viewers and search traffic are NOT available from Buffer, so they are not shown.
+export function byFormat(sent, T = 24) {
+  const out = {};
+  for (const p of sent) {
+    const m = p.milestones[T]; if (m?.status !== "ok") continue;
+    const k = `${p.format ?? "unmatched"}|${p.service}`;
+    (out[k] ||= { format: p.format ?? "unmatched", service: p.service, rows: [] }).rows.push(m);
+  }
+  const per1k = (r) => (r == null ? null : r * 1000);
+  return Object.values(out).map(({ format, service, rows }) => ({
+    format, service, n: rows.length, age: T,
+    medianViews: median(rows.map((r) => r.views)),
+    sharesPer1k: per1k(median(rows.map((r) => r.shareRate))),
+    commentsPer1k: per1k(median(rows.map((r) => r.commentRate))),
+    likesPer1k: per1k(median(rows.map((r) => r.likeRate))),
+    savesPer1k: service === "instagram" ? per1k(median(rows.map((r) => r.saveRate))) : null,
+    medianCompletion: median(rows.map((r) => r.completion)),
+  })).sort((a, b) => a.format.localeCompare(b.format) || a.service.localeCompare(b.service));
 }
 
 // one row per episode for analysis: its relative performance at age T on each platform, and averaged
@@ -381,6 +407,7 @@ export function analyse(db, now = new Date()) {
   const scheduled = posts.filter((p) => p.status === "scheduled").sort((a, b) => (a.dueAt || "").localeCompare(b.dueAt || ""));
   return {
     now: now.toISOString(), lastFetch: kvGet(db, "lastFetchOk"), eps, posts, sent, scheduled, followers, conversion, byAge, mainAge,
+    formats: byFormat(sent, 24),
     darkness: darknessStudy(main, followers, sent),
     tests: testResults(main),
     flags: flags(db, posts, sent, main, eps, now),

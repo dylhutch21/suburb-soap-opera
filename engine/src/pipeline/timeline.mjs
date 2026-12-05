@@ -7,12 +7,22 @@ import { alignLine, envelope, ENV_RATE } from "../tts/align.mjs";
 import { writeWav, readWav } from "../audio/wav.mjs";
 import { planShots } from "./director.mjs";
 import { buildCaptions, toSRT } from "./captions.mjs";
+import { stingFile, buzzFile } from "../audio/sting.mjs";
+import { execFileSync } from "node:child_process";
 
+// arm poses for holding props (see Performer: flex = forward raise, abd = outward, yaw = inward/outward swing, bend = elbow)
+const HOLD_POSES = {
+  phone: { flex: 0.62, abd: 0.12, yaw: -0.45, bend: 1.75, lift: 0, reach: 1 },   // held up in front of the chest, screen towards her
+  sock: { flex: 0.32, abd: 0.16, yaw: 0.05, bend: 0.75, lift: 0, reach: 1 },     // dangling from a hand by her side
+  default: { flex: 0.5, abd: 0.12, yaw: -0.2, bend: 1.4, lift: 0, reach: 1 },
+};
 const LEAD_IN = 0.04, MIN_PAUSE = 0.12, MIN_TAIL = 0.7;
 export const MAX_STRETCHED_PAUSE = 0.6; // fitting never slows the back-and-forth beyond this
 
-export function loadEpisode(file) {
-  const ep = JSON.parse(fs.readFileSync(file, "utf8"));
+export function loadEpisode(file) { return prepareEpisode(JSON.parse(fs.readFileSync(file, "utf8"))); }
+
+/** Fill format defaults and resolve each cast member's character spec and voice (works on in-memory scenes too). */
+export function prepareEpisode(ep) {
   ep.format = { width: 1080, height: 1920, fps: 30, duration: 15, ...ep.format };
   for (const [id, c] of Object.entries(ep.cast)) {
     const specFile = path.join(paths.characters, `${c.character || id}.json`);
@@ -31,10 +41,12 @@ function repitch(a, p) {
 }
 
 // gesture name -> sound file in assets/sfx, its level relative to the loudest speech, and when it starts after the gesture
-const SFX = { hiss: { file: "hiss.wav", gain: 0.55, delay: 0.08, min: 0.5, max: 2.3 } };
+const SFX = { hiss: { file: "hiss.wav", gain: 0.55, delay: 0.08, min: 0.5, max: 2.3 }, sting: { file: "sting.wav", gain: 0.7, delay: 0, min: 1.9, max: 1.9 }, buzz: { file: "buzz.wav", gain: 0.45, delay: 0, min: 1.05, max: 1.05 } };
 const sfxCache = {};
 function mixSfx(mix, sr, e, level) {
   const spec = SFX[e.name];
+  if (e.name === "sting") stingFile(sr);
+  if (e.name === "buzz") buzzFile(sr);
   const clip = (sfxCache[e.name] ||= readWav(path.join(paths.root, "assets", "sfx", spec.file)));
   if (clip.sampleRate !== sr) throw new Error(`sfx ${spec.file} is ${clip.sampleRate} Hz, voices are ${sr} Hz`);
   const src = clip.samples;
@@ -48,6 +60,8 @@ export async function buildTimeline(ep, { log = console.log } = {}) {
   const outDir = path.join(paths.build, ep.id);
   fs.mkdirSync(outDir, { recursive: true });
   const castIds = Object.keys(ep.cast);
+  // a "cut" entrance needs the camera on the newcomer when they first speak, so nobody sees them appear
+  for (const b of ep.beats) if (b.enter && b.text && !b.shot && b.enterStyle !== "rise") b.shot = "mcu";
   const people = castIds.filter((id) => !ep.cast[id].spec.silent); // silent cast (Brian the cat) never speaks or "listens"
   const silent = castIds.filter((id) => ep.cast[id].spec.silent);
   const otherOf = (id) => people.find((c) => c !== id);
@@ -78,9 +92,11 @@ export async function buildTimeline(ep, { log = console.log } = {}) {
   const pauses = ep.beats.map((b) => b.pauseAfter ?? 0.3);
   const fixed = ep.beats.map((b) => !!b.pauseFixed); // exact holds: never stretched or squeezed
   const speechTotal = ep.beats.reduce((s, _, i) => s + dur(i), 0);
-  const target = ep.format.duration;
+  const minTail = ep.format.minTail ?? MIN_TAIL; // anchor scenes that cut to another scene use a short tail, so nobody freezes before the cut
+  const natural = LEAD_IN + speechTotal + pauses.slice(0, -1).reduce((s, p) => s + p, 0) + Math.max(minTail, pauses.at(-1));
+  const target = ep.format.duration === "auto" ? natural : ep.format.duration; // "auto": scenes inside an anchor episode run at their natural length
   let pauseTotal = pauses.slice(0, -1).reduce((s, p) => s + p, 0);
-  let tail = Math.max(MIN_TAIL, pauses.at(-1));
+  let tail = Math.max(minTail, pauses.at(-1));
   let total = LEAD_IN + speechTotal + pauseTotal + tail;
   if (total > target) { // compress pauses proportionally, never below MIN_PAUSE
     const over = total - target, flex = pauses.slice(0, -1).reduce((s, p, i) => s + (fixed[i] ? 0 : Math.max(0, p - MIN_PAUSE)), 0);
@@ -112,11 +128,11 @@ export async function buildTimeline(ep, { log = console.log } = {}) {
   // 3. place clips, mix audio, build per-character tracks
   const mix = new Float32Array(Math.ceil(duration * sr));
   const tracks = Object.fromEntries(castIds.map((id) => [id, { emotion: [], gesture: [], look: [], glitch: [], visemes: [], speaking: [], env: new Float32Array(Math.ceil(duration * ENV_RATE)) }]));
-  const lines = [], actions = [];
+  const lines = [], actions = [], sfxBeats = [], phoneOverlays = [];
   let t = LEAD_IN;
   ep.beats.forEach((b, i) => {
     const c = clips[i], d = dur(i);
-    const speaker = b.speaker, listener = b.listener || otherOf(speaker);
+    const speaker = b.speaker, listener = speaker ? b.listener || otherOf(speaker) : null; // screen-only beats (a phone insert) have no speaker
     if (c) {
       const off = Math.round((t - c.speech.start) * sr); // clip sample 0 lands here
       const s0 = Math.max(0, Math.round((c.speech.start - 0.04) * sr)), s1 = Math.min(c.samples.length, Math.round((c.speech.end + 0.08) * sr));
@@ -138,7 +154,12 @@ export async function buildTimeline(ep, { log = console.log } = {}) {
       else tracks[speaker].gesture.push({ t: at, name: b.action, hold: Math.max(0.3, d - 0.35) }); // e.g. Brian hisses during a held beat
       actions.push({ index: i, action: b.action, speaker, listener, start: at, end: +(t + d).toFixed(3), shot: b.shot ?? (silent.includes(speaker) ? "cu" : undefined), shotTarget: b.shotTarget, shotDelay: b.shotDelay ?? 0 });
     }
-    if (b.enter && speaker) tracks[speaker].appear = +Math.max(0, at - 0.3).toFixed(3); // hidden until now, then pops up into place
+    // "phone": a full-screen phone graphic over this beat (and its pause), e.g. a message arriving or being read out
+    if (b.phone) phoneOverlays.push({ type: "phone", screen: b.phone, from: +(t - 0.02).toFixed(3), until: +(t + d + (i < ep.beats.length - 1 ? pauses[i] : 0) + 0.02).toFixed(3), fade: 0.001 });
+    if (b.sfx) sfxBeats.push({ name: b.sfx, t: +(t + (b.sfxDelay ?? 0)).toFixed(3), hold: 2 }); // e.g. "sfx": "sting" on a revelation
+    // entrances: hidden until the camera cuts to them on this line (the director cuts 0.15s before it), so they're simply there.
+    // "enterStyle": "rise" keeps the old pop-up (e.g. someone bobbing up over a fence).
+    if (b.enter && speaker) { const rise = b.enterStyle === "rise"; tracks[speaker].appear = +Math.max(0, at - (rise ? 0.3 : 0.15)).toFixed(3); tracks[speaker].enterStyle = rise ? "rise" : "cut"; }
     if (speaker) {
       if (b.emotion) tracks[speaker].emotion.push({ t: at, v: b.emotion });
       if (b.gesture && !b.action) tracks[speaker].gesture.push({ t: +(at + (b.gestureDelay ?? 0.05)).toFixed(3), name: b.gesture, hold: b.gestureHold ?? Math.max(0.6, d - 0.3) });
@@ -180,7 +201,18 @@ export async function buildTimeline(ep, { log = console.log } = {}) {
   const sfx = [];
   if (ep.sfx !== false) {
     for (const cid of silent) for (const g of tracks[cid].gesture) if (SFX[g.name]) sfx.push({ name: g.name, t: g.t, hold: g.hold });
+    for (const e of sfxBeats) if (SFX[e.name]) sfx.push(e); else log(`  ! unknown sfx "${e.name}" (use: ${Object.keys(SFX).join(", ")})`);
     for (const e of sfx) mixSfx(mix, sr, e, (pk || 0.5) * SFX[e.name].gain);
+  }
+  // audio bed: a licensed local file (memes: the chosen sound; anchors: optional score), ducked under dialogue
+  if (ep.music?.file) {
+    const src = path.resolve(paths.root, ep.music.file), tmp = path.join(outDir, "music.wav");
+    execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-ss", String(ep.music.offset ?? 0), "-i", src, "-ac", "1", "-ar", String(sr), "-c:a", "pcm_s16le", tmp]);
+    const m = readWav(tmp).samples, gain = ep.music.gain ?? (lines.length ? 0.35 : 1), duck = ep.music.duck ?? 0.35, at = Math.round((ep.music.start ?? 0) * sr);
+    const talking = new Float32Array(mix.length); for (const l of lines) for (let k = Math.round((l.start - 0.15) * sr); k < Math.round((l.end + 0.2) * sr); k++) if (k >= 0 && k < mix.length) talking[k] = 1;
+    let d = 1; const step = 1 / (0.12 * sr); // ~120ms duck ramps
+    for (let k = 0; k < mix.length; k++) { d += talking[k] ? Math.max(-step, duck - d) : Math.min(step, 1 - d); const j = k - at; if (j >= 0 && j < m.length) mix[k] += m[j] * gain * d; }
+    log(`  audio bed: ${ep.music.file}${lines.length ? `, ducked to ${duck} under dialogue` : ""}`);
   }
   pk = 0; for (const v of mix) pk = Math.max(pk, Math.abs(v));
   // peak-normalise the mix to -1 dBFS
@@ -188,15 +220,36 @@ export async function buildTimeline(ep, { log = console.log } = {}) {
   const audioFile = path.join(outDir, "voice.wav");
   writeWav(audioFile, mix, sr);
 
-  const shots = planShots(lines, duration, ep.beats.filter((b) => b.text), actions);
+  // shots: hand-written list ("shots": [{ "start" | "at" (fraction of the run), "type", "target" }]) or the automatic plan
+  const soleTarget = castIds.filter((id) => !ep.cast[id].spec.silent).length === 1 ? castIds.find((id) => !ep.cast[id].spec.silent) : undefined; // one-person scenes: shots without a target frame that person
+  let shots = ep.shots ? ep.shots.map((s) => ({ ...(s.type !== "wide" && soleTarget ? { target: soleTarget } : {}), ...s, start: +(s.start ?? (s.at ?? 0) * duration).toFixed(3) })).sort((a, b) => a.start - b.start)
+    : planShots(lines, duration, ep.beats.filter((b) => b.text), actions, { base: ep.shotBase });
+  if (ep.shots) shots.forEach((s, i) => { delete s.at; s.end = +(i < shots.length - 1 ? shots[i + 1].start : duration).toFixed(3); });
+  if (!shots.length) shots = [{ start: 0, end: duration, type: "wide" }];
+  const overlays = [...(ep.overlays || []), ...phoneOverlays].map((o) => ({ ...o, from: o.from ?? 0, until: o.until === "end" || o.until == null ? duration + 1 : o.until }));
+  // opening state: everyone starts already looking where they'll look and feeling what they'll feel, so the first
+  // frames don't snap from a neutral face-front pose into the scene (very visible on scene changes inside anchors)
+  const startEmotion = {};
+  for (const id of castIds) {
+    const tr = tracks[id]; tr.look.sort((a, b) => a.t - b.t); tr.emotion.sort((a, b) => a.t - b.t);
+    const first = ep.cast[id].lookAt || tr.look[0]?.target;
+    if (first && !(tr.look[0]?.t <= 0)) tr.look.unshift({ t: -10, target: first });
+    startEmotion[id] = tr.emotion[0] && tr.emotion[0].t < 0.6 ? tr.emotion[0].v : ep.cast[id].emotion || "neutral";
+  }
+  // held props ("hold": { "right": "phone", "left": "sock" } on a cast member): that arm is locked in a holding pose all scene
+  for (const id of castIds) {
+    const h = ep.cast[id].hold; if (!h) continue;
+    tracks[id].hold = {};
+    for (const [hand, prop] of Object.entries(h)) tracks[id].hold[hand === "left" ? 1 : -1] = HOLD_POSES[prop] || HOLD_POSES.default;
+  }
   const captions = buildCaptions(lines, ep.captions || {});
   fs.writeFileSync(path.join(outDir, "captions.srt"), toSRT(captions));
 
   const timeline = {
     id: ep.id, title: ep.title, ...ep.format, duration,
     environment: ep.environment, captionStyle: ep.captionStyle || {},
-    cast: Object.fromEntries(castIds.map((id) => [id, { spec: ep.cast[id].spec, seat: ep.cast[id].seat, startEmotion: ep.cast[id].emotion || "neutral" }])),
-    lines, captions, shots, tracks, sfx, audio: "voice.wav",
+    cast: Object.fromEntries(castIds.map((id) => [id, { spec: ep.cast[id].spec, seat: ep.cast[id].seat, startEmotion: startEmotion[id], hold: ep.cast[id].hold }])),
+    lines, captions, shots, overlays, tracks, sfx, audio: "voice.wav",
   };
   fs.writeFileSync(path.join(outDir, "timeline.json"), JSON.stringify(timeline));
   log(`  timeline: ${duration.toFixed(2)}s, ${lines.length} lines, ${shots.length} shots, ${captions.length} caption chunks`);

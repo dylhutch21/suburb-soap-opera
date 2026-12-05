@@ -24,14 +24,14 @@ async function openEngine(epId, { width, height }, extra = "") {
 }
 
 /** Render selected timestamps to PNG stills (for visual review). */
-export async function renderStills(timeline, times, outDir, { cam } = {}) {
-  const { page, close } = await openEngine(timeline.id, timeline, cam ? `&cam=${cam}` : "");
+export async function renderStills(timeline, times, outDir, { cam, query = "", ext = "png", names } = {}) {
+  const { page, close } = await openEngine(timeline.id, timeline, (cam ? `&cam=${cam}` : "") + query);
   fs.mkdirSync(outDir, { recursive: true });
   const files = [];
   for (const t of times) {
     await page.evaluate((f) => window.__engine.renderFrame(f), Math.round(t * timeline.fps));
-    const file = path.join(outDir, `still_${t.toFixed(2)}.png`);
-    await page.screenshot({ path: file, type: "png" });
+    const file = path.join(outDir, names?.[files.length] ?? `still_${t.toFixed(2)}.${ext}`);
+    await page.screenshot({ path: file, type: ext === "jpg" ? "jpeg" : "png", ...(ext === "jpg" ? { quality: 92 } : {}) });
     files.push(file);
   }
   await close();
@@ -39,6 +39,10 @@ export async function renderStills(timeline, times, outDir, { cam } = {}) {
 }
 
 /** Render the full video with audio muxed in. */
+/** The exact x264/AAC settings every piece uses, so scenes and the end card join without re-encoding video. */
+export const VIDEO_ARGS = (t) => ["-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p", "-profile:v", "high",
+  "-r", String(t.fps), "-vf", `scale=${t.width}:${t.height}:flags=lanczos:in_range=pc:out_range=tv,format=yuv420p`, "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709"];
+
 export async function renderVideo(timeline, audioFile, outFile, { log = console.log, crf = 18 } = {}) {
   const { page, close } = await openEngine(timeline.id, timeline);
   const frames = Math.round(timeline.duration * timeline.fps);
@@ -48,8 +52,7 @@ export async function renderVideo(timeline, audioFile, outFile, { log = console.
     "-f", "image2pipe", "-framerate", String(timeline.fps), "-c:v", "mjpeg", "-i", "-",
     "-i", audioFile,
     "-map", "0:v", "-map", "1:a",
-    "-c:v", "libx264", "-preset", "slow", "-crf", String(crf), "-pix_fmt", "yuv420p", "-profile:v", "high",
-    "-r", String(timeline.fps), "-vf", `scale=${timeline.width}:${timeline.height}:flags=lanczos:in_range=pc:out_range=tv,format=yuv420p`, "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+    ...VIDEO_ARGS(timeline),
     "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
     "-t", timeline.duration.toFixed(3), "-movflags", "+faststart", outFile,
   ], { stdio: ["pipe", "inherit", "inherit"] });

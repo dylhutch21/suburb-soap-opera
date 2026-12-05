@@ -1,5 +1,5 @@
 // Interprets the shot list (from the pipeline) into camera placement each frame.
-// Shot types: wide | two | mcu | cu | xcu. Framing is computed from character
+// Shot types: wide | two | mcu | cu | xcu | full | insert | zoom (reality-TV punch-in: mcu -> xcu in ~0.35s, then holds). Framing is computed from character
 // rest head positions so it is stable and deterministic.
 import * as THREE from "three";
 import { smooth, lerp, noise1 } from "../util/math.js";
@@ -30,11 +30,16 @@ export class Director {
       pos.lerp(look, lerp(0, s.type === "two" ? 0.3 : 0.07, p) + (s.type === "two" ? 0.25 : 0));
       fov = h.fov;
     } else {
-      const cfg = SHOT[s.type] || SHOT.cu;
+      let cfg = SHOT[s.type] || SHOT.cu;
+      if (s.type === "zoom") { // fast snap-zoom from mcu to xcu, then hold: the "did she just say that" push
+        const z = smooth(Math.min(1, (t - s.start) / (s.zoomTime ?? 0.35)));
+        const a = SHOT.mcu, b = SHOT.xcu;
+        cfg = { dist: lerp(a.dist, b.dist, z) / 0.9, fov: lerp(a.fov, b.fov, z), side: lerp(a.side, b.side, z), frame: lerp(a.frame, b.frame, z) };
+      }
       const A = this.heads[s.target].clone(), B = this.heads[s.other] ? this.heads[s.other].clone() : A.clone().add(new THREE.Vector3(1, 0, 0));
       const toOther = B.clone().sub(A).setY(0).normalize();
       const dir = this.facing[s.target].clone().multiplyScalar(1).add(toOther.multiplyScalar(cfg.side)).normalize();
-      const dist = cfg.dist * lerp(1, 0.9, p) * Math.max(0.8, this.scales[s.target] ?? 1);
+      const dist = cfg.dist * (s.type === "zoom" ? 0.9 : lerp(1, 0.9, p)) * Math.max(0.8, this.scales[s.target] ?? 1);
       pos.copy(A).addScaledVector(dir, dist); pos.y = A.y + 0.04;
       fov = cfg.fov;
       const half = Math.tan(THREE.MathUtils.degToRad(fov / 2)) * dist;

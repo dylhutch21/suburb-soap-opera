@@ -14,6 +14,7 @@ export class Performer {
     this.id = id; this.char = character; this.track = track; this.resolveTarget = resolveTarget;
     this.seed = (hash(id) % 1000) / 10;
     this.emotions = [{ t: -10, v: startEmotion }, ...track.emotion];
+    this.hold = track.hold || {}; // side (1 = left, -1 = right) -> locked arm pose while holding a prop (gestures leave that arm alone)
     // deterministic blink schedule (+ blinks on emotion changes)
     const r = rng(id + ":blink"); this.blinks = [];
     for (let t = 0.6 + r() * 1.5; t < 120; t += 1.8 + r() * 2.8) this.blinks.push(t);
@@ -68,7 +69,7 @@ export class Performer {
     const near = partnerAngle >= 0 ? 1 : -1, far = -near;
 
     // gestures
-    const pose = { lean: face.lean || 0, twist: 0, sway: 0, headX: face.headX || 0, headY: 0, headZ: face.headZ || 0, arms: { 1: { ...REST_ARM }, [-1]: { ...REST_ARM } }, cat: {} };
+    const pose = { lean: face.lean || 0, twist: 0, sway: 0, headX: face.headX || 0, headY: 0, headZ: face.headZ || 0, arms: { 1: { ...REST_ARM, ...this.hold[1] }, [-1]: { ...REST_ARM, ...this.hold[-1] } }, cat: {} };
     const lib = this.char.gestures || GESTURES; // cats bring their own gesture library
     const ctx = { partnerAngle, near, far };
     let gestureArms = { 1: 0, [-1]: 0 };
@@ -80,7 +81,7 @@ export class Performer {
       for (const k of ["lean", "twist", "headX", "headY", "headZ"]) if (gp[k] != null) pose[k] += gp[k] * w;
       for (const [k, v] of Object.entries(gp.cat || {})) pose.cat[k] = (pose.cat[k] || 0) + v * w;
       for (const s of [1, -1]) {
-        const a = gp.arms?.[s]; if (!a) continue;
+        const a = gp.arms?.[s]; if (!a || this.hold[s]) continue;
         const base = pose.arms[s];
         for (const key of Object.keys(REST_ARM)) base[key] = lerp(base[key], a[key] ?? REST_ARM[key], w);
         gestureArms[s] = Math.max(gestureArms[s], w);
@@ -89,7 +90,7 @@ export class Performer {
 
     // talking beats: small hand + head motion following the voice
     const id = idleLayer(t, this.seed, talk.amp);
-    if (talk.amp > 0) {
+    if (talk.amp > 0 && !this.hold[near]) {
       const arm = pose.arms[near], k = (1 - gestureArms[near]) * talk.amp;
       arm.flex += k * 0.25 + Math.sin(t * 7 + this.seed) * 0.06 * k;
       arm.bend += k * 0.35;

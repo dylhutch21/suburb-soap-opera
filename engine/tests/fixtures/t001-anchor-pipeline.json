@@ -1,0 +1,20 @@
+{
+  "id": "t001-anchor-pipeline",
+  "kind": "anchor",
+  "title": "Anchor pipeline test (not an episode)",
+  "meta": { "series": 1, "episode": 99, "arc": "test", "arcEpisode": 1, "hook": "accusation", "payoff": "reveal", "cliffhanger": "new evidence",
+            "cta": { "type": "follow", "text": "FOLLOW FOR EPISODE 100." }, "question": "Does the pipeline work?", "newQuestion": "Does the end card join cleanly?", "rehook": "the cutaway at scene 2" },
+  "scenes": [
+    { "environment": { "type": "kitchen" },
+      "cast": { "sandra": { "character": "sandra", "seat": "chairRight", "emotion": "suspicious" }, "martin": { "character": "martin", "seat": "chairLeft", "emotion": "innocent" } },
+      "beats": [
+        { "speaker": "sandra", "listener": "martin", "text": "Martin, this is a test of the opening.", "emotion": "suspicious", "gesture": "point" },
+        { "speaker": "martin", "listener": "sandra", "text": "It's working perfectly, love.", "emotion": "innocent", "gesture": "shrug", "sfx": "sting" }
+      ] },
+    { "confessional": "kevin", "beats": [ { "text": "This is the confessional cutaway test.", "emotion": "nervous", "gesture": "explain" } ] },
+    { "confessional": "janet", "beats": [ { "text": "And this is the conservatory.", "emotion": "smug", "shot": "zoom" } ] },
+    { "confessional": "sandra", "beats": [ { "text": "And the kitchen island.", "emotion": "deadpan" } ] }
+  ],
+  "continuity": {},
+  "status": { "script": "draft" }
+}

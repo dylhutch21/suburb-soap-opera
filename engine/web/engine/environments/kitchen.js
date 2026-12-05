@@ -1,8 +1,9 @@
 // Reusable low-poly kitchen, daytime. Martin and Sandra sit on chairs at a round kitchen table, in the same
 // spots as the sofa/armchair, with the units, sink, dishwasher, hob and fridge along the back wall.
-// Options: { props: ["dishwasher"] } opens the dishwasher door with the bottom rack pulled out (insert shot); "yoghurt" puts a furry 2019 yoghurt pot on the table (insert shot).
+// Options: { props: ["dishwasher"] } opens the dishwasher door with the bottom rack pulled out (insert shot); "yoghurt" puts a furry 2019 yoghurt pot on the table (insert shot); "phone" puts a smartphone face-up on the table (insert shot "phone"; screen from options.phoneScreen, see props/phone.js).
 import * as THREE from "three";
 import { rng, lerp } from "../util/math.js";
+import { smartphone, phoneInsert } from "../props/phone.js";
 
 const M = (color, o = {}) => new THREE.MeshLambertMaterial({ color, flatShading: true, ...o });
 function box(w, h, d, color, pos, rot = [0, 0, 0], parent, shadow = true) {
@@ -196,6 +197,13 @@ export function build(scene, opts = {}) {
     inserts.dishwasher = { position: [0.5, 0.95, FRONT + 1.0], look: [0.1, 0.25, FRONT + 0.2], fov: 38 };
   }
 
+  if (o.props.includes("phone") || o.props.includes("burnerPhone")) { // "burnerPhone" kept as an alias
+    const p = new THREE.Vector3(0.12, 0.737, -0.02); // on the table, front edge, between them
+    props.phone = smartphone(room, p.toArray(), { rotY: 0, screen: opts.phoneScreen || opts.phoneLines });
+    props.burnerPhone = props.phone;
+    inserts.phone = inserts.burnerPhone = phoneInsert(p);
+  }
+
   if (o.props.includes("yoghurt")) {
     const p = new THREE.Vector3(-0.02, 0.737, -0.08); // on the table, Sandra's side, front edge
     props.yoghurt = yoghurt(room, p.toArray(), r);
@@ -219,5 +227,11 @@ export function build(scene, opts = {}) {
     floor: { position: new THREE.Vector3(1.25, 0.01, 0.35), rotationY: -0.4 },               // cat spot: on the floor by Martin
   };
   Object.assign(seats, { sofa: left, armchair: right, sofaLeft: side }); // living-room names still work
-  return { root: room, seats, props, cameraHints: { wide: { position: [-0.2, 1.5, 4.45], look: [-0.2, 0.86, -0.7], fov: 49 }, inserts } };
+  const cameraHints = { wide: { position: [-0.2, 1.5, 4.45], look: [-0.2, 0.86, -0.7], fov: 49 }, inserts };
+  if (opts.confessional) { // Martin's confessional: a chair pulled out in front of the table, facing the camera
+    const c = chair(o.chair); c.group.position.set(0.15, 0, 0.55); room.add(c.group);
+    seats.confessional = seatAnchor(c.group, c.seatTop);
+    cameraHints.confessional = { position: [0.55, 1.2, 3.0], look: [0.1, 0.85, 0], fov: 40 };
+  }
+  return { root: room, seats, props, cameraHints };
 }

@@ -5,14 +5,175 @@
   "scheduleLabel": "com.suburbsoapopera.analytics",
   "port": 5178,
   "cast": {
-    "order": ["martin", "sandra", "david", "brian", "kevin", "janet"],
-    "tracked": { "brian": "Brian in it", "david": "David in it", "kevin": "Kevin in it", "janet": "Janet in it" },
-    "groups": { "neighbours": ["kevin", "janet"] }
+    "order": [
+      "martin",
+      "sandra",
+      "david",
+      "brian",
+      "kevin",
+      "janet",
+      "doris"
+    ],
+    "tracked": {
+      "brian": "Brian in it",
+      "david": "David in it",
+      "kevin": "Kevin in it",
+      "janet": "Janet in it",
+      "doris": "Doris in it"
+    },
+    "groups": {
+      "neighbours": [
+        "kevin",
+        "janet"
+      ]
+    }
   },
   "tags": {
-    "dynamics": ["Martin vs Sandra", "Martin vs Brian", "Martin vs Kevin", "David exposes the family", "Sandra and Janet"],
-    "subjects": ["food", "diet and health", "household bills", "chores and rotas", "occasions and holidays", "the cat",
-      "school and parenting", "neighbour feud", "secrets and lies", "home and garden", "marriage"]
+    "dynamics": [
+      "Martin vs Sandra",
+      "Martin vs Brian",
+      "Martin vs Kevin",
+      "David exposes the family",
+      "Sandra and Janet"
+    ],
+    "subjects": [
+      "food",
+      "diet and health",
+      "household bills",
+      "chores and rotas",
+      "occasions and holidays",
+      "the cat",
+      "school and parenting",
+      "neighbour feud",
+      "secrets and lies",
+      "home and garden",
+      "marriage"
+    ]
   },
-  "tests": [{ "key": "malfunction", "label": "Malfunction", "value": true }]
+  "tests": [
+    {
+      "key": "malfunction",
+      "label": "Malfunction",
+      "value": true
+    }
+  ],
+  "schedule": {
+    "timezone": "Europe/London",
+    "slots": [
+      {
+        "time": "13:00",
+        "format": "meme",
+        "goal": "discovery"
+      },
+      {
+        "time": "17:00",
+        "format": "anchor",
+        "goal": "loyalty"
+      },
+      {
+        "time": "19:00",
+        "format": "confessional",
+        "goal": "attachment"
+      }
+    ]
+  },
+  "formats": {
+    "pilot": {
+      "label": "Pilot standalone",
+      "lengths": [
+        33,
+        40,
+        50,
+        63
+      ],
+      "captions": {
+        "maxWords": 3,
+        "maxChars": 14
+      }
+    },
+    "meme": {
+      "label": "Trending audio meme",
+      "minDuration": 7,
+      "maxDuration": 12,
+      "numbered": false,
+      "overlay": {
+        "top": 0.14,
+        "size": 74,
+        "maxChars": 70,
+        "color": "#ffffff",
+        "box": "rgba(0,0,0,0.0)"
+      },
+      "captions": {
+        "maxWords": 3,
+        "maxChars": 14,
+        "top": 0.7
+      }
+    },
+    "confessional": {
+      "label": "Confessional / spin-off",
+      "minDuration": 15,
+      "maxDuration": 20,
+      "numbered": false,
+      "strap": {
+        "show": true,
+        "from": 0.3,
+        "until": 4.5
+      },
+      "captions": {
+        "maxWords": 3,
+        "maxChars": 14,
+        "top": 0.72
+      }
+    },
+    "anchor": {
+      "label": "Anchor episode",
+      "targetDuration": 65,
+      "minDuration": 62,
+      "maxDuration": 68,
+      "numbered": true,
+      "indicator": {
+        "format": "SERIES {series} • EP {episode}",
+        "until": 4.0,
+        "fade": 0.4,
+        "top": 0.055,
+        "left": 0.06,
+        "size": 34
+      },
+      "endCard": {
+        "duration": 2.0,
+        "background": "#080808",
+        "color": "#ffffff",
+        "kickerColor": "#bdbdbd",
+        "footerColor": "#8c8c8c",
+        "size": 104,
+        "sting": true,
+        "byCta": {
+          "follow": {
+            "kicker": "TO BE CONTINUED",
+            "footer": "{series}"
+          },
+          "speculation": {
+            "kicker": "THE VERDICT",
+            "footer": "LET US KNOW IN THE COMMENTS"
+          },
+          "discussion": {
+            "kicker": "THE VERDICT",
+            "footer": "LET US KNOW IN THE COMMENTS"
+          },
+          "judgement": {
+            "kicker": "THE VERDICT",
+            "footer": "LET US KNOW IN THE COMMENTS"
+          },
+          "loyalty": {
+            "kicker": "CHOOSE YOUR SIDE",
+            "footer": "{series}"
+          }
+        }
+      },
+      "captions": {
+        "maxWords": 3,
+        "maxChars": 14
+      }
+    }
+  }
 }

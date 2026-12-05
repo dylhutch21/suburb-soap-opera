@@ -8,6 +8,9 @@ import { Cat } from "/engine/characters/Cat.js";
 import { Performer } from "/engine/animation/Performer.js";
 import { Director } from "/engine/camera/Director.js";
 import { Captions } from "/engine/ui/Captions.js";
+import { Overlays } from "/engine/ui/Overlays.js";
+import { sock } from "/engine/props/sock.js";
+import { smartphone } from "/engine/props/phone.js";
 
 const q = new URLSearchParams(location.search);
 const epId = q.get("ep") || "ep001-biscuit";
@@ -41,6 +44,9 @@ for (const [id, c] of Object.entries(tl.cast)) {
   if (seat.tilt) ch.root.rotation.x = seat.tilt; // e.g. propped up against pillows
   if (seat.legs) ch.legMode = seat.legs;          // e.g. "bed": legs straight out under the covers
   scene.add(ch.root); chars[id] = ch;
+  for (const [hand, prop] of Object.entries(c.hold || {})) { // props held in a hand (the arm is locked by the Performer)
+    const mesh = heldProp(prop); if (mesh) ch.arms[hand === "left" ? 1 : -1].hand.add(mesh);
+  }
 }
 scene.updateMatrixWorld(true);
 const ids = Object.keys(chars);
@@ -61,17 +67,30 @@ for (const id of ids) {
 }
 
 // "enter" beats: a character stays hidden until their entrance, then pops up into place (e.g. over the fence)
-const entrances = ids.filter((id) => tl.tracks[id]?.appear != null).map((id) => ({ ch: chars[id], t: tl.tracks[id].appear, y: chars[id].root.position.y }));
+const entrances = ids.filter((id) => tl.tracks[id]?.appear != null).map((id) => ({ ch: chars[id], t: tl.tracks[id].appear, y: chars[id].root.position.y, rise: tl.tracks[id].enterStyle !== "cut" }));
 const applyEntrances = (t) => {
   for (const e of entrances) {
     const k = Math.min(1, Math.max(0, (t - e.t) / 0.3)), ease = 1 - Math.pow(1 - k, 3);
     e.ch.root.visible = t >= e.t;
-    e.ch.root.position.y = e.y - (1 - ease) * 0.55;
+    e.ch.root.position.y = e.rise ? e.y - (1 - ease) * 0.55 : e.y; // "cut" entrances: just there when the camera cuts to them
   }
 };
 
+function heldProp(name) {
+  const g = new THREE.Group();
+  if (name === "phone") { // upright in the palm, screen facing the holder; scaled up a touch so it reads at two-shot size
+    const p = smartphone(g, [0, 0, 0], { screen: { type: "lock" } }); p.scale.setScalar(1.25); p.rotation.set(Math.PI / 2 - 0.35, Math.PI, 0); p.position.set(0, -0.02, 0.05);
+  } else if (name === "sock") { // grey sock pinched at the cuff, hanging from the fingers
+    const k = sock({ flat: 0.42 }); k.scale.setScalar(1.3); k.position.set(0, -0.01, 0.02); g.add(k);
+  } else return null;
+  g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+  return g;
+}
 const director = new Director(camera, tl.shots, { heads, facing, scales, hints: env.cameraHints });
 const captions = new Captions(document.getElementById("captions"), tl.captions, tl.captionStyle);
+// timed graphics (episode indicator, meme text, confessional strap); ?badge=TEXT&variant=anchor adds a thumbnail label to stills
+const badge = q.get("badge") ? [{ type: "badge", text: q.get("badge"), variant: q.get("variant") || "anchor", from: -1, until: Infinity, fade: 0.001 }] : [];
+const overlays = new Overlays(stage, [...(tl.overlays || []), ...badge], { W, H });
 
 function renderAt(t) {
   if (!window.__engine?.freeCam) director.update(t); // freeCam: inspection tools drive the camera
@@ -79,6 +98,7 @@ function renderAt(t) {
   for (const p of Object.values(performers)) p.update(t);
   applyEntrances(t);
   captions.update(t);
+  overlays.update(t);
   renderer.render(scene, camera);
 }
 

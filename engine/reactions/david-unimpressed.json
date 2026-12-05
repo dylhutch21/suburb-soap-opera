@@ -1,0 +1,8 @@
+{ "label": "David looking completely unimpressed", "character": "david",
+  "environment": { "type": "livingRoom" }, "seat": "sofaLeft", "startEmotion": "deadpan",
+  "beats": [
+    { "emotion": "deadpan", "weight": 0.4 },
+    { "emotion": "deadpan", "gesture": "shrug", "weight": 0.3 },
+    { "emotion": "deadpan", "weight": 0.3 }
+  ],
+  "shots": [ { "at": 0, "type": "cu" }, { "at": 0.7, "type": "zoom" } ] }

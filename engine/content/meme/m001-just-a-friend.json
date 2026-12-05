@@ -1,0 +1,17 @@
+{
+  "id": "m001-just-a-friend",
+  "kind": "meme",
+  "title": "He says she's just a friend",
+  "duration": 9,
+  "reaction": "sandra-disappointed-stare",
+  "overlay": { "text": "POV: he says she's \"just a friend\"" },
+  "audio": {
+    "requirement": "Pick in-app: a currently trending UK reaction sound with a slow, sceptical beat drop or a reality-TV 'mm-hm' style line. The zoom lands at 4.5s, so the beat or punch of the sound should hit there. Check the sound is available for reuse on each platform separately.",
+    "source": "platform-native"
+  },
+  "loop": true,
+  "canon": "non-canonical",
+  "meta": { "theme": "relationship red flags", "hook": "absurd premise", "comedy": "deadpan" },
+  "continuity": { "asOf": null, "references": [] },
+  "status": { "script": "draft", "publish": {} }
+}

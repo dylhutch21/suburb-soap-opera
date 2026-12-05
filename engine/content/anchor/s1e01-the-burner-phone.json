@@ -1,0 +1,77 @@
+{
+  "id": "s1e01-the-burner-phone",
+  "kind": "anchor",
+  "title": "The Burner Phone",
+  "meta": {
+    "series": 1, "episode": 1, "arc": "arc1", "arcEpisode": 1,
+    "theme": "secrets", "conflict": "Sandra finds a burner phone in a sock on Martin's car seat",
+    "hook": "suspicious object", "rehook": "Janet's text: \"Does Sandra suspect anything?\"",
+    "payoff": "reveal", "cliffhanger": "suspicious message", "comedy": "deadpan",
+    "question": "Whose phone is it, and why won't Martin unlock it?", "newQuestion": "What is Martin doing with Janet on Friday?",
+    "cta": { "type": "judgement", "text": "Would you trust him?" }
+  },
+  "scenes": [
+    { "environment": { "type": "driveway", "options": { "props": ["sockPhone"] } },
+      "cast": {
+        "sandra": { "character": "sandra", "seat": "driveRight", "emotion": "suspicious", "hold": { "right": "phone", "left": "sock" } },
+        "martin": { "character": "martin", "seat": "driveLeft", "emotion": "innocent" }
+      },
+      "shots": [ { "start": 0, "type": "insert", "target": "sockPhone" }, { "start": 1.5, "type": "wide" } ],
+      "beats": [
+        { "speaker": "sandra", "listener": "martin", "text": "Martin, why is there a burner phone on your car seat?", "emotion": "suspicious" },
+        { "speaker": "martin", "listener": "sandra", "text": "It's my work phone. The spare one.", "emotion": "innocent", "gesture": "shrug" },
+        { "speaker": "sandra", "listener": "martin", "text": "It was inside a sock.", "emotion": "deadpan" },
+        { "speaker": "martin", "listener": "sandra", "text": "To stop it rattling.", "emotion": "innocent", "gesture": "explain" },
+        { "speaker": "sandra", "listener": "martin", "text": "I don't believe you.", "emotion": "suspicious" },
+        { "speaker": "sandra", "listener": "martin", "text": "Unlock it.", "emotion": "angry" },
+        { "speaker": "martin", "listener": "sandra", "text": "I can't. My Face ID doesn't work.", "emotion": "nervous", "gesture": "hands_up" },
+        { "speaker": "sandra", "listener": "martin", "text": "You can turn the screen away from me.", "emotion": "deadpan" },
+        { "speaker": "martin", "listener": "sandra", "text": "Trust me Sandra, it's for your own protection.", "emotion": "smug", "gesture": "nod" }
+      ] },
+    { "confessional": "martin", "beats": [
+        { "text": "Sandra and I have an open marriage.", "emotion": "smug", "gesture": "explain" },
+        { "text": "That's the arrangement we've always had.", "emotion": "innocent" },
+        { "text": "If she asks me an open question, she gets an open answer.", "emotion": "smug", "gesture": "nod" }
+      ] },
+    { "environment": { "type": "driveway" },
+      "cast": {
+        "sandra": { "character": "sandra", "seat": "driveRight", "emotion": "suspicious", "hold": { "right": "phone", "left": "sock" } },
+        "martin": { "character": "martin", "seat": "driveLeft", "emotion": "nervous" }
+      },
+      "shotBase": "wide",
+      "tail": 0.35,
+      "beats": [
+        { "speaker": "sandra", "listener": "martin", "text": "What's the pin code.", "emotion": "suspicious" },
+        { "speaker": "martin", "listener": "sandra", "text": "Why?", "emotion": "nervous" },
+        { "hold": 3.0, "sfx": "buzz", "phone": { "from": "Janet", "buzz": true, "messages": ["Does Sandra suspect anything?"] } },
+        { "speaker": "sandra", "listener": "martin", "text": "Janet? As in, Janet from next door.", "emotion": "shocked", "listenerEmotion": "awkward" },
+        { "speaker": "sandra", "listener": "martin", "text": "Why's Kevin's wife asking if I suspect anything?", "emotion": "angry" },
+        { "speaker": "martin", "listener": "sandra", "text": "Well, you do tend to jump to conclusions.", "emotion": "innocent", "gesture": "shrug" },
+        { "speaker": "sandra", "listener": "martin", "text": "I found a phone in a sock, Martin. I've been very open-minded about this.", "emotion": "deadpan" },
+        { "speaker": "martin", "listener": "sandra", "text": "She's going through a difficult time.", "emotion": "awkward" },
+        { "speaker": "sandra", "listener": "martin", "text": "Why is that anything to do with you?", "emotion": "suspicious" },
+        { "speaker": "sandra", "listener": "martin", "text": "\"Use this number from now on.\" That's you. \"Delete the old chat.\" Also you.", "emotion": "deadpan",
+          "phone": { "from": "Janet", "scroll": true, "messages": [ { "text": "Use this number from now on.", "out": true }, { "text": "Delete the old chat.", "out": true }, "Does Sandra suspect anything?" ] } },
+        { "speaker": "martin", "listener": "sandra", "text": "Sandra, I can explain.", "emotion": "nervous", "gesture": "hands_up" },
+        { "speaker": "sandra", "listener": "martin", "text": "Well, start explaining.", "emotion": "angry" },
+        { "hold": 2.0, "sfx": "buzz", "phone": { "from": "Janet", "buzz": true, "messages": [ { "text": "Use this number from now on.", "out": true }, { "text": "Delete the old chat.", "out": true }, "Does Sandra suspect anything?", "Same place Friday? Don't tell your wife." ] } },
+        { "speaker": "sandra", "listener": "martin", "text": "What the fuck are you doing with Janet on Friday Martin?", "emotion": "angry", "gesture": "point", "pauseAfter": 0.2 }
+      ] }
+  ],
+  "continuity": {
+    "references": ["a1-burner-phone"],
+    "reveals": [
+      "a1-burner-phone",
+      "a1-janet-texts",
+      "a1-new-number",
+      "a1-sandra-knows-contact"
+    ],
+    "introduces": [
+      "The burner phone was in a sock on the Corsa's passenger seat",
+      "Janet's texts and Martin's 'new number' messages (approved 2026-12-05)",
+      "'Same place Friday' = the Swindon Premier Inn (approved 2026-12-05)",
+      "Martin claims an 'open marriage' to camera: a joke, not story fact (approved 2026-12-05)"
+    ]
+  },
+  "status": {"script":"approved","approvedOn":"2026-12-05","source":"Dylan's final script (S1E1 Final Script.md), converted line for line"}
+}

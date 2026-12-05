@@ -12,6 +12,17 @@ import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { paths } from "../config.mjs";
 import { writeCatalogue } from "../pipeline/tags.mjs";
+import { contentFiles } from "../pipeline/metadata.mjs";
+import { outDirFor } from "../pipeline/formats.mjs";
+
+/** Series 1 content (memes, confessionals, anchors): id -> format, read from content/<kind>/*.json */
+export function seriesItems() {
+  const out = new Map();
+  for (const f of contentFiles().filter((f) => f.includes(`${path.sep}content${path.sep}`))) {
+    try { const j = JSON.parse(fs.readFileSync(f, "utf8")); if (j.id && j.kind) out.set(j.id, j.kind); } catch {}
+  }
+  return out;
+}
 
 export const ANALYTICS_DIR = path.join(paths.output, "analytics");
 export const DB_FILE = path.join(ANALYTICS_DIR, "analytics.db");
@@ -76,6 +87,14 @@ function matchEpisode(p, eps, existing) {
     if (!fs.existsSync(cap)) continue;
     const first = norm(fs.readFileSync(cap, "utf8").split("\n")[0]);
     if (first && text.startsWith(first)) return { id: e.id, method: "caption" };
+  }
+  // Series 1 formats: the uploaded file name, or the first line of output/<kind>/<id>.txt
+  for (const [id, kind] of seriesItems()) {
+    if (title && title.startsWith(id)) return { id, method: "file name" };
+    const cap = path.join(outDirFor(kind), `${id}.txt`);
+    if (!fs.existsSync(cap)) continue;
+    const first = norm(fs.readFileSync(cap, "utf8").split("\n")[0]);
+    if (first && text.startsWith(first)) return { id, method: "caption" };
   }
   return existing?.episode_id ? { id: existing.episode_id, method: existing.match_method } : { id: null, method: null };
 }

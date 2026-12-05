@@ -85,6 +85,15 @@ export function weeklyReview(a) {
     }
   }
 
+  L.push("\n## By format (24h, medians, each format judged on its own job)");
+  L.push("Memes are for discovery (reach, shares), anchors for loyalty (completion, comments), confessionals for attachment (comments, shares). Don't rank formats against each other on raw views. Follows, profile visits, non-follower reach, retention curves, returning viewers and search traffic aren't available from Buffer, so they're not here: read them in the TikTok and Instagram apps.");
+  if (!a.formats.length) L.push("\nNo posts have a 24h reading yet.");
+  else {
+    L.push("\n| Format | Platform | Posts | Views | Shares /1k | Comments /1k | Likes /1k | Saves /1k | Completion |\n|---|---|---|---|---|---|---|---|---|");
+    const k = (v) => (v == null ? "–" : v.toFixed(1));
+    for (const r of a.formats) L.push(`| ${r.format} | ${svcName(r.service)} | ${r.n} | ${num(r.medianViews)} | ${k(r.sharesPer1k)} | ${k(r.commentsPer1k)} | ${k(r.likesPer1k)} | ${k(r.savesPer1k)} | ${pct(r.medianCompletion, 0)} |`);
+  }
+
   L.push(`\n## What goes with stronger performance (${a.mainAge}h, each platform vs its own typical post)`);
   L.push("Correlation only. Episodes differ in many ways at once, and the posting day, the time and the account's growth all play a part. A tag that goes with higher views hasn't been shown to cause them. Only results that survive the multiple-testing correction are called consistent.");
   const pooled = findings(a.byAge[a.mainAge].pooled);

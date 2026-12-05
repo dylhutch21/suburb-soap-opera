@@ -1,0 +1,8 @@
+{ "label": "Martin looking guilty", "character": "martin",
+  "environment": { "type": "livingRoom" }, "seat": "armchair", "startEmotion": "innocent",
+  "beats": [
+    { "emotion": "innocent", "weight": 0.3 },
+    { "emotion": "nervous", "look": "away", "weight": 0.3 },
+    { "emotion": "awkward", "gesture": "wipe_mouth", "weight": 0.4 }
+  ],
+  "shots": [ { "at": 0, "type": "cu" }, { "at": 0.6, "type": "zoom" } ] }

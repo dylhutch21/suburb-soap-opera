@@ -1,0 +1,8 @@
+{ "label": "Janet looking disgusted", "character": "janet",
+  "environment": { "type": "garden", "options": { "washingLine": false } }, "seat": "fenceLeft", "startEmotion": "neutral",
+  "beats": [
+    { "emotion": "neutral", "weight": 0.25 },
+    { "emotion": "suspicious", "weight": 0.3 },
+    { "emotion": "angry", "gesture": "head_shake", "weight": 0.45 }
+  ],
+  "shots": [ { "at": 0, "type": "mcu" }, { "at": 0.55, "type": "zoom" } ] }

@@ -1,55 +1,125 @@
 #!/usr/bin/env node
-// Script -> MP4 in one command.
-//   node src/cli/make.mjs episodes/ep001-biscuit.json            full render
-//   node src/cli/make.mjs episodes/ep001-biscuit.json --stills 1,4.5,9   review stills only
-//   node src/cli/make.mjs episodes/ep001-biscuit.json --voice-only
-//   node src/cli/make.mjs episodes/ep001-biscuit.json --check          validate script only
+// Script -> MP4 in one command, for every format (see docs/FORMATS.md, src/pipeline/formats.mjs).
+//   node src/cli/make.mjs <file.json>                  full render (pilot episode, meme, confessional or anchor)
+//   node src/cli/make.mjs <file.json> --check          validate only (script rules, format rules, continuity)
+//   node src/cli/make.mjs <file.json> --stills [1,4.5] review stills (anchor: times are per scene, all scenes)
+//   node src/cli/make.mjs <file.json> --scene 2        anchor: only that scene (with --stills)
+//   node src/cli/make.mjs <file.json> --thumb [sec]    render the thumbnail only (cover frame + format badge)
+//   node src/cli/make.mjs <file.json> --test           pipeline test: full render into build/<id>/, allowed on drafts, never publishable
+//   node src/cli/make.mjs <file.json> --voice-only
+// Pilot episodes write output/<id>.*; Series 1 formats write output/<kind>/<id>.* (+ .meta.json for Alfred).
 import fs from "node:fs";
 import path from "node:path";
 import { paths } from "../config.mjs";
-import { loadEpisode, buildTimeline } from "../pipeline/timeline.mjs";
+import { prepareEpisode, buildTimeline } from "../pipeline/timeline.mjs";
 import { validateEpisode } from "../pipeline/validate.mjs";
+import { expand, validateItem, estimateRuntime, outDirFor, FORMAT } from "../pipeline/formats.mjs";
+import { checkItem as continuityCheck } from "../pipeline/continuity.mjs";
+import { writeMetadata, writeManifest } from "../pipeline/metadata.mjs";
 import { renderVideo, renderStills } from "../render/capture.mjs";
+import { renderEndCard, joinPieces, probeDuration } from "../render/endcard.mjs";
 import { writeCatalogue } from "../pipeline/tags.mjs";
 import { openDb, syncEpisodes } from "../analytics/store.mjs";
+import { toSRT } from "../pipeline/captions.mjs";
 
 const args = process.argv.slice(2);
-const epFile = args.find((a) => a.endsWith(".json")) || "episodes/ep001-biscuit.json";
+const file = args.find((a) => a.endsWith(".json")) || "episodes/ep001-biscuit.json";
 const flag = (n) => { const i = args.indexOf(n); if (i < 0) return null; const v = args[i + 1]; return v == null || v.startsWith("--") ? true : v; };
 
 const t0 = Date.now();
-const ep = loadEpisode(path.resolve(epFile));
-console.log(`▶ ${ep.title} (${ep.id})`);
-// script rules (SCRIPT_GUIDE.md): errors stop the build, warnings are advisory
-const check = validateEpisode(ep);
-for (const w of check.warnings) console.log(`  ⚠ ${w}`);
-if (check.errors.length) {
-  for (const e of check.errors) console.error(`  ✖ ${e}`);
-  console.error(`✖ script breaks ${check.errors.length} rule(s) in SCRIPT_GUIDE.md; not rendering.`);
-  process.exit(1);
+const item = JSON.parse(fs.readFileSync(path.resolve(file), "utf8"));
+const exp = expand(item), kind = exp.kind;
+console.log(`▶ ${item.title} (${item.id}) [${kind}${exp.label ? `, ${exp.label}` : ""}]`);
+
+// 1. rules: each scene's script, then the format, then continuity
+let bad = 0;
+const scenes = exp.scenes.map((s) => prepareEpisode(structuredClone(s)));
+for (const [k, s] of scenes.entries()) {
+  const c = validateEpisode(s);
+  const tag = scenes.length > 1 ? `  scene ${k + 1}: ` : "  ";
+  for (const w of c.warnings) console.log(`${tag}⚠ ${w}`);
+  for (const e of c.errors) console.error(`${tag}✖ ${e}`);
+  bad += c.errors.length;
+  if (!c.errors.length) console.log(`${tag}script ok: ${c.stats.lines} lines, ${c.stats.words} words (~${c.stats.estSpeech}s speech), profanity ${c.stats.profanity}/1`);
 }
-console.log(`  script ok: ${check.stats.lines} lines, ${check.stats.words} words (~${check.stats.estSpeech}s speech), profanity ${check.stats.profanity}/1`);
+const fmt = validateItem(item, exp), cont = kind === "pilot" ? { errors: [], warnings: [] } : continuityCheck(item, exp);
+for (const w of [...fmt.warnings, ...cont.warnings]) console.log(`  ⚠ ${w}`);
+for (const e of [...fmt.errors, ...cont.errors]) console.error(`  ✖ ${e}`);
+bad += fmt.errors.length + cont.errors.length;
+if (kind !== "pilot") console.log(`  estimated runtime ~${estimateRuntime(exp)}s${kind === "anchor" ? ` (target ${FORMAT.anchor.targetDuration}s incl. ${exp.endCard.duration}s end card)` : ""}`);
+if (bad) { console.error(`✖ ${bad} rule(s) broken; not rendering. See SCRIPT_GUIDE.md and docs/FORMATS.md.`); process.exit(1); }
 if (flag("--check")) process.exit(0);
+const test = !!flag("--test");
+if (kind !== "pilot" && item.status?.script !== "approved" && !test && !flag("--stills") && !flag("--thumb") && !flag("--voice-only"))
+  { console.error(`✖ status.script is "${item.status?.script}". Full renders need an approved script (stills and thumbnails don't).`); process.exit(1); }
+
+// 2. voices + timelines
 console.log("1/3 voices + alignment");
-const { timeline, outDir, audioFile } = await buildTimeline(ep);
+const built = [];
+const only = flag("--scene") ? Number(flag("--scene")) - 1 : null;
+for (const [k, s] of scenes.entries()) { if (only != null && k !== only) continue; built.push({ k, ...(await buildTimeline(s)) }); }
 if (flag("--voice-only")) process.exit(0);
+
+const outDir = test ? path.join(paths.build, item.id) : outDirFor(kind);
+fs.mkdirSync(outDir, { recursive: true });
+const badgeText = kind === "anchor" ? exp.label : kind === "confessional" ? (item.thumbnail?.text || item.character).toUpperCase() : (item.thumbnail?.text || "");
+
+// thumbnails: a cover frame with the format's badge (anchor: SERIES 1 • EP 08; confessional: name; meme: optional short text)
+async function thumbnail(at) {
+  const sceneIx = item.thumbnail?.scene ? item.thumbnail.scene - 1 : 0, b = built.find((x) => x.k === sceneIx) || built[0];
+  const t = at ?? item.thumbnail?.at ?? Math.min(b.timeline.duration - 0.1, 1.2);
+  const q = badgeText ? `&badge=${encodeURIComponent(badgeText)}&variant=${kind === "pilot" ? "anchor" : kind}` : "";
+  const [f] = await renderStills(b.timeline, [t], outDir, { query: q, ext: "jpg", names: [`${item.id}.jpg`] });
+  return f;
+}
 
 const stills = flag("--stills");
 if (stills) {
-  const times = stills === true ? timeline.shots.map((s) => +(s.start + Math.min(0.6, (s.end - s.start) / 2)).toFixed(2)) : String(stills).split(",").map(Number);
-  const files = await renderStills(timeline, times, path.join(outDir, "stills", String(flag("--name") || "review")), { cam: flag("--cam") });
-  console.log(files.join("\n"));
+  for (const b of built) {
+    const times = stills === true ? b.timeline.shots.map((s) => +(s.start + Math.min(0.6, (s.end - s.start) / 2)).toFixed(2)) : String(stills).split(",").map(Number);
+    const files = await renderStills(b.timeline, times, path.join(b.outDir, "stills", String(flag("--name") || "review")), { cam: flag("--cam") });
+    if (built.length > 1) console.log(`scene ${b.k + 1}:`);
+    console.log(files.join("\n"));
+  }
   process.exit(0);
 }
+if (flag("--thumb")) { console.log(await thumbnail(flag("--thumb") === true ? undefined : Number(flag("--thumb")))); process.exit(0); }
+if (only != null) { console.error("✖ --scene is for --stills; a full render needs every scene"); process.exit(1); }
 
+// 3. render: one piece per scene, then (anchor) the end card, then join
 console.log("2/3 rendering frames");
-const out = path.join(paths.output, `${ep.id}.mp4`);
-await renderVideo(timeline, audioFile, out);
+const out = path.join(outDir, `${item.id}${test ? "-test" : ""}.mp4`);
+const pieces = [];
+for (const b of built) {
+  const piece = built.length === 1 && kind !== "anchor" ? out : path.join(paths.build, item.id, `scene-${b.k + 1}.mp4`);
+  if (built.length > 1) console.log(`  scene ${b.k + 1}/${built.length} (${b.timeline.duration.toFixed(2)}s)`);
+  await renderVideo(b.timeline, b.audioFile, piece);
+  pieces.push({ file: piece, timeline: b.timeline, outDir: b.outDir });
+}
 console.log("3/3 packaging");
-fs.copyFileSync(path.join(outDir, "captions.srt"), path.join(paths.output, `${ep.id}.srt`));
-console.log(`✔ ${out} (${((Date.now() - t0) / 1000).toFixed(1)}s total)`);
-// last step, after the video exists: the post caption sits next to it as output/<id>.txt (UTF-8, emojis fine)
-const captionFile = path.join(paths.output, `${ep.id}.txt`);
-writeCatalogue(); // keep output/catalogue.csv current with every render
-syncEpisodes(openDb()); // and classify the episode in the analytics database before it is published
-if (!fs.existsSync(captionFile)) console.log(`→ next: write the post caption to ${captionFile} (see SCRIPT_GUIDE.md "Post caption")`);
+if (kind === "anchor") {
+  const card = await renderEndCard(exp.endCard, path.join(paths.build, item.id, "endcard.mp4"), scenes[0].format);
+  joinPieces([...pieces.map((p) => p.file), card], out);
+}
+// captions: every scene's chunks on one clock (actual piece lengths), as one SRT
+let offset = 0; const chunks = [];
+for (const p of pieces) {
+  for (const c of p.timeline.captions) chunks.push({ ...c, start: c.start + offset, end: c.end + offset, words: c.words });
+  offset += pieces.length > 1 ? probeDuration(p.file) : p.timeline.duration;
+}
+fs.writeFileSync(path.join(outDir, `${item.id}${test ? "-test" : ""}.srt`), toSRT(chunks));
+const runtime = probeDuration(out);
+console.log(`✔ ${out} (${runtime.toFixed(2)}s, built in ${((Date.now() - t0) / 1000).toFixed(1)}s)`);
+if (kind === "anchor") {
+  const a = FORMAT.anchor;
+  if (runtime < a.minDuration || runtime > a.maxDuration) console.log(`  ⚠ runtime ${runtime.toFixed(1)}s is outside ${a.minDuration}–${a.maxDuration}s; tighten or extend the script (never pad).`);
+  if (runtime < 61) console.log(`  ⚠ under 61s: not comfortably over one minute for monetised programmes.`);
+}
+if (kind !== "pilot") console.log(`  thumbnail: ${await thumbnail()}`);
+if (test) { console.log("  (test render: not written to output/, no metadata)"); process.exit(0); }
+if (kind !== "pilot") { writeMetadata(item, { runtime }); writeManifest(); }
+
+// pilot bookkeeping (unchanged): catalogue + analytics classification
+writeCatalogue(); syncEpisodes(openDb());
+const captionFile = path.join(outDir, `${item.id}.txt`);
+if (!fs.existsSync(captionFile)) console.log(`→ next: write the post caption to ${captionFile} (see docs/FORMATS.md "Captions")`);

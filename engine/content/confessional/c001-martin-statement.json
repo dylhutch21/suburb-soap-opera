@@ -1,0 +1,22 @@
+{
+  "id": "c001-martin-statement",
+  "kind": "confessional",
+  "title": "Martin: a statement on my finances",
+  "character": "martin",
+  "duration": 18,
+  "strap": { "sub": "Entrepreneur (self-described)" },
+  "startEmotion": "deadpan",
+  "beats": [
+    { "text": "I'd like to address the rumours.", "emotion": "deadpan", "gesture": "explain" },
+    { "text": "I am not financially irresponsible.", "emotion": "innocent", "gesture": "hands_up" },
+    { "text": "I am an entrepreneur.", "emotion": "smug", "gesture": "cross_arms" },
+    { "text": "Yes, I sold knock-off lip oil on TikTok Shop.", "emotion": "smug", "gesture": "nod" },
+    { "text": "Turnover was strong.", "emotion": "smug", "gesture": "explain" },
+    { "text": "Profit was...", "emotion": "awkward", "pauseAfter": 0.6, "pauseFixed": true },
+    { "text": "a learning experience.", "emotion": "nervous", "shot": "zoom" },
+    { "text": "I've got forty boxes in the loft. Make me an offer.", "emotion": "innocent", "gesture": "point", "look": "camera", "pauseAfter": 1.0 }
+  ],
+  "meta": { "mode": "statement", "topic": "Martin denies being financially irresponsible", "hook": "denial", "comedy": "false competence" },
+  "continuity": { "asOf": "s1e07", "references": ["a1-lip-oil"], "reveals": [], "introduces": ["Martin has unsold lip oil stock in the loft (minor, non-essential: flag for approval)"] },
+  "status": { "script": "draft", "publish": { "plannedAt": null } }
+}

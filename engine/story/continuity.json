@@ -1,0 +1,494 @@
+{
+  "_about": "Series 1 continuity. Status levels: canon (established, may be referenced), approved (signed-off future storyline, not yet aired), draft (idea only, never reference), published (aired: canon AND the audience has seen it). Meme content is never canon. Edit by hand or through Claude; `node src/cli/story.mjs` reports it, `make --check` enforces it.",
+  "series": 1,
+  "characters": {
+    "martin": {
+      "role": "Delusional, overly dramatic suburban father",
+      "age": null,
+      "family": [
+        "married to Sandra",
+        "father of David"
+      ],
+      "vehicle": "corsa",
+      "personality": [
+        "self-important",
+        "easily offended",
+        "frequently defensive",
+        "convinced of his own intelligence",
+        "prone to ridiculous schemes",
+        "treats minor inconveniences as major personal injustices"
+      ],
+      "relationships": {
+        "kevin": "sworn enemy (next door)",
+        "sandra": "wife",
+        "david": "son",
+        "janet": "secret business partner (Arc 1)",
+        "brian": "mutual loathing (pilot canon)"
+      },
+      "confessional": "chair at the family kitchen table",
+      "model": "characters/martin.json",
+      "voice": "bm_george",
+      "look": "short brown hair, stubble, blue shirt, navy trousers"
+    },
+    "sandra": {
+      "role": "Martin's wife, the grounded voice of reason",
+      "family": [
+        "married to Martin",
+        "mother of David"
+      ],
+      "personality": [
+        "sharp",
+        "sarcastic",
+        "intelligent",
+        "perpetually exhausted by Martin",
+        "difficult to deceive",
+        "devastating deadpan"
+      ],
+      "relationships": {
+        "martin": "husband",
+        "david": "son",
+        "janet": "friend (pilot canon); trust damaged by Arc 1"
+      },
+      "confessional": "kitchen island with a mug of tea",
+      "model": "characters/sandra.json",
+      "voice": "bf_emma",
+      "look": "ginger bob, yellow jumper"
+    },
+    "david": {
+      "role": "Martin and Sandra's eight-year-old son",
+      "age": 8,
+      "personality": [
+        "brutally honest",
+        "deadpan",
+        "unimpressed by adults",
+        "frequently more perceptive than his parents"
+      ],
+      "props": [
+        "Nintendo Switch",
+        "dry cereal eaten out of a measuring jug"
+      ],
+      "confessional": null,
+      "confessionalNote": "no permanent confessional without creative approval",
+      "model": "characters/david.json",
+      "voice": "bf_lily (pitch 1.15)",
+      "look": "ginger spiky hair, red t-shirt",
+      "rules": [
+        "storylines stay age-appropriate"
+      ]
+    },
+    "kevin": {
+      "role": "Martin's petty next-door neighbour and rival",
+      "family": [
+        "married to Janet"
+      ],
+      "vehicle": "audi",
+      "personality": [
+        "sweaty",
+        "insecure",
+        "territorial",
+        "financially irresponsible",
+        "overly concerned with status",
+        "treats the neighbourhood as a turf war"
+      ],
+      "relationships": {
+        "martin": "hates him",
+        "janet": "wife"
+      },
+      "confessional": "driver's seat of his Audi",
+      "model": "characters/kevin.json",
+      "voice": "bm_lewis",
+      "look": "bald, moustache, green polo"
+    },
+    "janet": {
+      "role": "Kevin's wife",
+      "family": [
+        "married to Kevin"
+      ],
+      "personality": [
+        "polished",
+        "intimidating",
+        "intelligent",
+        "socially composed",
+        "completely out of Kevin's league",
+        "dismantles Kevin's excuses with minimal effort"
+      ],
+      "relationships": {
+        "kevin": "husband",
+        "sandra": "friend (pilot canon)",
+        "martin": "secret business partner (Arc 1)"
+      },
+      "confessional": "immaculate conservatory",
+      "model": "characters/janet.json",
+      "voice": "bf_alice (pitch 1.1)",
+      "look": "blonde bun, glasses, purple cardigan"
+    },
+    "doris": {
+      "role": "Eighty-two-year-old neighbourhood watch menace",
+      "age": 82,
+      "personality": [
+        "suspicious",
+        "invasive",
+        "shamelessly interested in other people's affairs",
+        "frequently knows more than she admits",
+        "treats surveillance as a professional occupation"
+      ],
+      "props": [
+        "mobility scooter",
+        "net curtains",
+        "neighbourhood surveillance"
+      ],
+      "confessional": "peeking through net curtains",
+      "model": null,
+      "modelNote": "NO MODEL YET: needs a character design and voice approved before she can appear",
+      "voice": null
+    },
+    "brian": {
+      "role": "Martin and Sandra's ragged ginger cat (pilot canon)",
+      "personality": [
+        "silent",
+        "contemptuous of Martin",
+        "adored by Sandra"
+      ],
+      "model": "characters/brian.json",
+      "voice": null,
+      "note": "Not in the Series 1 brief; kept as established canon. Use sparingly."
+    },
+    "graham": {
+      "role": "63-year-old local man who catfishes neighbours as 'Bella_VIP'",
+      "age": 63,
+      "status": "approved (Arc 2 storyline, 2026-12-05)",
+      "personality": [
+        "suggested, for approval:",
+        "unremarkable",
+        "patient",
+        "plays Tuesday bowls with Doris",
+        "runs the scam like a small business"
+      ],
+      "lives": "three streets away",
+      "confessional": null,
+      "model": null,
+      "voice": null,
+      "modelNote": "NO MODEL YET: needs a character design and voice approved before E12",
+      "note": "The joke is the scam and Kevin's vanity, never that Graham is a man posing as a woman."
+    }
+  },
+  "locations": {
+    "martinHouse": {
+      "name": "Martin and Sandra's house",
+      "sets": [
+        "livingRoom",
+        "kitchen",
+        "bedroom",
+        "garden"
+      ]
+    },
+    "kevinHouse": {
+      "name": "Kevin and Janet's house (next door)",
+      "sets": [
+        "garden (over the fence)",
+        "conservatory (Janet's confessional)",
+        "hot tub (pilot)"
+      ]
+    },
+    "dorisHouse": {
+      "name": "Doris's front room, net curtains",
+      "sets": [
+        "confessional:doris"
+      ]
+    },
+    "premierInnSwindon": {
+      "name": "Premier Inn, Swindon",
+      "sets": [],
+      "note": "no set built; Arc 1 location"
+    }
+  },
+  "vehicles": {
+    "corsa": {
+      "owner": "martin",
+      "desc": "battered silver Vauxhall Corsa",
+      "set": null
+    },
+    "audi": {
+      "owner": "kevin",
+      "desc": "white leased Audi A3 on finance",
+      "set": "confessional:kevin (interior only)"
+    },
+    "scooter": {
+      "owner": "doris",
+      "desc": "mobility scooter",
+      "set": null
+    }
+  },
+  "props": {
+    "burnerPhone": {
+      "desc": "Martin's burner phone, found in the Corsa",
+      "arc": "arc1",
+      "built": false
+    },
+    "kevinPhone": {
+      "desc": "Kevin's phone (Janet unlocks it)",
+      "arc": "arc2",
+      "built": false
+    },
+    "book": {
+      "desc": "Dominate Your Cat paperback (pilot)",
+      "built": true
+    }
+  },
+  "arcs": [
+    {
+      "id": "arc1",
+      "title": "Martin's Secret",
+      "episodes": [
+        1,
+        7
+      ],
+      "status": "canon",
+      "production": "approved canon only: no scripts, renders or posts exist for S1 E01–E07 (checked 2026-12-05)",
+      "question": "Is Martin having an affair with Janet?",
+      "answer": "No: Martin and Janet run a secret black-market TikTok Shop luxury lip-oil dupe hustle."
+    },
+    {
+      "id": "arc2",
+      "title": "Kevin's Secret",
+      "episodes": [
+        8,
+        14
+      ],
+      "status": "approved",
+      "production": "storyline approved 2026-12-05; outline in docs/proposals/ARC2-OUTLINE.md; no scripts yet",
+      "question": "Who is Bella_VIP, and where has the money gone?",
+      "answer": "Kevin has been catfished. 'Bella', a glamorous 29-year-old supposedly stranded in Dubai, is really Graham, a 63-year-old man who lives three streets away. Kevin spent the joint savings on her flights, emergency medical bills and recovering her 'confiscated passport'.",
+      "approvedOn": "2026-12-05"
+    }
+  ],
+  "events": [
+    {
+      "id": "a1-burner-phone",
+      "arc": "arc1",
+      "episode": "s1e01",
+      "status": "canon",
+      "fact": "Sandra finds a burner phone half inside a grey sock on the passenger seat of Martin's Corsa. Martin won't unlock it.",
+      "knownBy": {
+        "sandra": "s1e01",
+        "martin": "s1e01"
+      },
+      "audience": "s1e01"
+    },
+    {
+      "id": "a1-janet-texts",
+      "arc": "arc1",
+      "episode": "s1e01",
+      "status": "canon",
+      "fact": "Janet texts the burner: 'Does Sandra suspect anything?' and 'Same place Friday? Don't tell your wife.'",
+      "knownBy": {
+        "martin": "s1e01",
+        "janet": "s1e01",
+        "sandra": "s1e01"
+      },
+      "audience": "s1e01",
+      "approvedOn": "2026-12-05"
+    },
+    {
+      "id": "a1-new-number",
+      "arc": "arc1",
+      "episode": "s1e01",
+      "status": "canon",
+      "fact": "Martin set up the burner for Janet: his earlier messages say 'Use this number from now on.' and 'Delete the old chat.' They used a different chat before.",
+      "knownBy": {
+        "martin": "s1e01",
+        "janet": "s1e01",
+        "sandra": "s1e01"
+      },
+      "audience": "s1e01",
+      "approvedOn": "2026-12-05"
+    },
+    {
+      "id": "a1-sandra-knows-contact",
+      "arc": "arc1",
+      "episode": "s1e01",
+      "status": "canon",
+      "fact": "From the end of s1e01, Sandra knows Martin and Janet are in secret contact and meeting on Friday. She doesn't know why.",
+      "knownBy": {
+        "sandra": "s1e01",
+        "martin": "s1e01"
+      },
+      "audience": "s1e01",
+      "approvedOn": "2026-12-05"
+    },
+    {
+      "id": "a1-premier-inn",
+      "arc": "arc1",
+      "episode": null,
+      "status": "canon",
+      "fact": "Martin and Janet are caught secretly meeting at a Premier Inn in Swindon; it looks like an affair. It is the 'same place' from Janet's Friday text (s1e01).",
+      "episodeNote": "the Friday meeting set up in s1e01; exact episode within E02–E06 not yet set",
+      "knownBy": {
+        "martin": "s1e01",
+        "janet": "s1e01"
+      },
+      "audience": null
+    },
+    {
+      "id": "a1-lip-oil",
+      "arc": "arc1",
+      "episode": "s1e07",
+      "status": "canon",
+      "fact": "Reveal: Martin and Janet run a black-market TikTok Shop luxury lip-oil dupe hustle (not an affair).",
+      "knownBy": {
+        "martin": "s1e01",
+        "janet": "s1e01",
+        "sandra": "s1e07"
+      },
+      "audience": "s1e07",
+      "protected": "never rewrite into an actual affair without creative approval"
+    },
+    {
+      "id": "a2-zero-savings",
+      "arc": "arc2",
+      "episode": "s1e07",
+      "status": "canon",
+      "fact": "Janet unlocks Kevin's phone: their joint savings account is £0.",
+      "knownBy": {
+        "janet": "s1e07",
+        "kevin": "before s1e01"
+      },
+      "audience": "s1e07"
+    },
+    {
+      "id": "a2-bella-vip",
+      "arc": "arc2",
+      "episode": "s1e07",
+      "status": "canon",
+      "fact": "Kevin's phone has a mysterious contact named Bella_VIP.",
+      "knownBy": {
+        "janet": "s1e07",
+        "kevin": "before s1e01"
+      },
+      "audience": "s1e07"
+    },
+    {
+      "id": "a2-bella-scam",
+      "arc": "arc2",
+      "episode": "s1e09",
+      "status": "approved",
+      "fact": "Kevin has been sending money to 'Bella', a glamorous 29-year-old who says she's stranded in Dubai. He's convinced she loves him, though they've never spoken on the phone.",
+      "knownBy": {
+        "kevin": "before s1e07",
+        "janet": "s1e09"
+      },
+      "audience": null,
+      "episodeNote": "placement proposed in the outline"
+    },
+    {
+      "id": "a2-money-trail",
+      "arc": "arc2",
+      "episode": "s1e09",
+      "status": "approved",
+      "fact": "The savings went on Bella's flights, emergency medical bills and recovering her supposedly confiscated passport.",
+      "knownBy": {
+        "kevin": "before s1e07",
+        "janet": "s1e09"
+      },
+      "audience": null,
+      "episodeNote": "placement proposed in the outline"
+    },
+    {
+      "id": "a2-graham",
+      "arc": "arc2",
+      "episode": "s1e12",
+      "status": "approved",
+      "fact": "Twist: Bella is Graham, a 63-year-old man who lives three streets away. Doris recognises him from her Tuesday bowls club.",
+      "knownBy": {
+        "doris": "s1e12",
+        "janet": "s1e12",
+        "kevin": "s1e14"
+      },
+      "audience": null,
+      "protected": true,
+      "episodeNote": "placement proposed in the outline"
+    },
+    {
+      "id": "a2-reunion",
+      "arc": "arc2",
+      "episode": "s1e14",
+      "status": "approved",
+      "fact": "Finale: Janet arranges a romantic reunion between Kevin and Bella at a local restaurant without telling Kevin what she's found out.",
+      "knownBy": {
+        "janet": "s1e13",
+        "kevin": "s1e14"
+      },
+      "audience": null,
+      "episodeNote": "placement proposed in the outline"
+    },
+    {
+      "id": "a3-other-customers",
+      "arc": "arc3",
+      "episode": "s1e14",
+      "status": "approved",
+      "fact": "Arc 3 setup: Graham reveals Kevin isn't his only 'customer' on the street.",
+      "knownBy": {
+        "kevin": "s1e14",
+        "janet": "s1e14"
+      },
+      "audience": null
+    }
+  ],
+  "beliefs": [
+    {
+      "who": "sandra",
+      "believes": "Martin may be having an affair with Janet",
+      "from": "s1e01",
+      "until": "s1e07",
+      "true": false
+    },
+    {
+      "who": "kevin",
+      "believes": "Bella is a real 29-year-old woman stranded in Dubai who is in love with him",
+      "from": "before s1e07",
+      "until": "s1e14",
+      "true": false
+    }
+  ],
+  "lies": [],
+  "questions": [
+    {
+      "id": "q-affair",
+      "question": "Is Martin having an affair with Janet?",
+      "raised": "s1e01",
+      "status": "resolved",
+      "resolved": "s1e07",
+      "by": "a1-lip-oil"
+    },
+    {
+      "id": "q-bella",
+      "question": "Who is Bella_VIP?",
+      "raised": "s1e07",
+      "status": "open"
+    },
+    {
+      "id": "q-money",
+      "question": "Where has the money gone?",
+      "raised": "s1e07",
+      "status": "open"
+    },
+    {
+      "id": "q-kevin-hiding",
+      "question": "What is Kevin hiding?",
+      "raised": "s1e07",
+      "status": "open"
+    },
+    {
+      "id": "q-obvious",
+      "question": "Is the obvious explanation actually the truth?",
+      "raised": "s1e07",
+      "status": "open"
+    },
+    {
+      "id": "q-other-customers",
+      "question": "Who else on the street is Graham catfishing?",
+      "raised": "s1e14",
+      "status": "planned"
+    }
+  ]
+}

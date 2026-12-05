@@ -15,15 +15,16 @@ export const RULES = {
   lengths: [33, 40, 50, 63], // the standard episode lengths (63 = 1:03, for monetised videos)
 };
 export const PROFANITY = /\bf+u+c+k+\w*/gi;
-const SHOTS = ["wide", "two", "mcu", "cu", "xcu", "full", "insert"];
+const SHOTS = ["wide", "two", "mcu", "cu", "xcu", "full", "insert", "zoom"];
 // environments and their seat / spot names (keep in sync with web/engine/environments/*.js)
 const ENVIRONMENTS = {
   livingRoom: ["sofa", "sofaLeft", "armchair", "rug", "coffeeTable"],
   garden: ["bench", "benchLeft", "chair", "sofa", "sofaLeft", "armchair", "patio", "table", "fenceLeft", "fenceRight"],
   bedroom: ["bedLeft", "bedRight", "sofa", "armchair", "bedside", "bedFoot", "floor", "hotTubLeft", "hotTubRight"],
   kitchen: ["chairLeft", "chairRight", "chairSide", "sofa", "sofaLeft", "armchair", "worktop", "floor"],
+  confessional: ["confessional"], driveway: ["driveLeft", "driveRight"], // options.set: martin | sandra | kevin | janet | doris
 };
-const PROPS = { livingRoom: ["book"], bedroom: ["poo", "hotTub"], kitchen: ["dishwasher", "yoghurt"], garden: ["chainsaw", "flask", "border"] }; // environment.options.props; each can be the target of an "insert" shot
+const PROPS = { livingRoom: ["book"], bedroom: ["poo", "hotTub"], kitchen: ["dishwasher", "yoghurt", "phone", "burnerPhone"], garden: ["chainsaw", "flask", "border"], driveway: ["sockPhone"] }; // environment.options.props; each can be the target of an "insert" shot
 const ACTIONS = ["glitch"];                                            // human action beats
 const CAT_ACTIONS = Object.keys(CAT_GESTURES).filter((g) => g !== "none"); // what a silent (cat) cast member can do
 
@@ -32,11 +33,13 @@ const words = (t) => t.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).lengt
 /** Returns { errors: string[], warnings: string[], stats } */
 export function validateEpisode(ep, rules = RULES) {
   const errors = [], warnings = [];
+  // kind: "pilot" (episodes/), "meme", "confessional", or "scene" (one scene of an anchor episode). See src/pipeline/formats.mjs.
+  const kind = ep.kind || "pilot", pilot = kind === "pilot";
   const cast = Object.keys(ep.cast || {});
   const isCat = (id) => !!ep.cast?.[id]?.spec?.silent;
   const dialogue = (ep.beats || []).filter((b) => b.text);
-  if (!dialogue.length) errors.push("script has no dialogue beats");
-  for (const e of tagErrors(ep)) errors.push(e); // every episode is categorised (src/pipeline/tags.mjs)
+  if (!dialogue.length && kind !== "meme") errors.push("script has no dialogue beats");
+  if (pilot) for (const e of tagErrors(ep)) errors.push(e); // pilot episodes carry the pilot tags block (src/pipeline/tags.mjs); Series 1 formats carry "meta"
   const env = ep.environment?.type || "livingRoom";
   for (const p of ep.environment?.options?.props || []) if (!(PROPS[env] || []).includes(p)) errors.push(`unknown prop "${p}" for ${env} (use: ${(PROPS[env] || []).join(", ") || "none"})`);
   if (!ENVIRONMENTS[env]) errors.push(`unknown environment "${env}" (use: ${Object.keys(ENVIRONMENTS).join(", ")})`);
@@ -85,6 +88,10 @@ export function validateEpisode(ep, rules = RULES) {
   });
 
   if (swears > rules.maxProfanity) errors.push(`${swears} uses of "fuck"/"fucking"; max ${rules.maxProfanity} per video`);
+  if (kind === "confessional" && cast.filter((c) => !isCat(c)).length !== 1) errors.push("a confessional has exactly one character");
+  const stats = () => ({ holdSecs: +holdSecs.toFixed(1), words: totalWords, lines: dialogue.length, profanity: swears, estSpeech: +(totalWords / rules.wordsPerSecond).toFixed(1) });
+  if (kind === "scene" || (kind === "meme" && !dialogue.length)) return { errors, warnings, stats: stats() }; // natural length / reaction only: timing is checked on the whole item
+  if (!pilot) rules = { ...rules, minDuration: 0, lengths: [ep.format?.duration], leadAndTail: 1.2 }; // meme / confessional: duration range checked by formats.mjs
   const duration = ep.format?.duration ?? rules.minDuration;
   if (duration < rules.minDuration) errors.push(`duration ${duration}s is under the ${rules.minDuration}s minimum (use ${rules.lengths.join(", ")}s)`);
   else if (!rules.lengths.includes(duration)) warnings.push(`duration ${duration}s isn't a standard length (${rules.lengths.join(", ")}s)`);

@@ -27,6 +27,8 @@ function load() {
     cast: { order: s.cast?.order || [], tracked: s.cast?.tracked || {}, groups: s.cast?.groups || {} },
     tags: { ...DEFAULT_TAGS, ...s.tags },
     tests: (s.tests || []).map((t) => [t.key, t.label, t.value ?? true]),
+    schedule: s.schedule || null,   // publishing slots (UK time)
+    formats: s.formats || {},       // per-format settings: durations, indicator, end card, overlays, captions
   };
 }
 

@@ -1,0 +1,8 @@
+{ "label": "Kevin becoming visibly defensive", "character": "kevin",
+  "environment": { "type": "garden", "options": { "washingLine": false } }, "seat": "fenceRight", "startEmotion": "suspicious",
+  "beats": [
+    { "emotion": "suspicious", "weight": 0.3 },
+    { "emotion": "angry", "gesture": "hands_up", "weight": 0.35 },
+    { "emotion": "nervous", "gesture": "head_shake", "weight": 0.35 }
+  ],
+  "shots": [ { "at": 0, "type": "cu" }, { "at": 0.62, "type": "zoom" } ] }

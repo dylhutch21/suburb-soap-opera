@@ -2,7 +2,8 @@
 // -> reaction shots in long pauses -> punch-in reaction on the final beat.
 const MIN_SHOT = 0.7;
 
-export function planShots(lines, duration, beatsMeta = [], actions = []) {
+export function planShots(lines, duration, beatsMeta = [], actions = [], { base } = {}) {
+  // base: "wide" keeps one fixed framing (confessionals) and only cuts where a beat asks for a shot
   const shots = [];
   const push = (s) => {
     s.start = Math.max(0, +s.start.toFixed(3));
@@ -29,6 +30,7 @@ export function planShots(lines, duration, beatsMeta = [], actions = []) {
     const meta = beatsMeta[i] || {};
     const cutIn = Math.max(0, l.start - 0.15);
     if (meta.shot) push({ start: cutIn, type: meta.shot, target: meta.shotTarget || l.speaker, other: l.listener });
+    else if (base) push({ start: i === 0 ? 0 : cutIn, type: base, target: l.speaker, other: l.listener });
     else if (i === 0) {
       push({ start: 0, type: "wide" });
       if (l.end - (l.start + 1.2) >= 0.7) push({ start: l.start + 1.2, type: "cu", target: l.speaker, other: l.listener });

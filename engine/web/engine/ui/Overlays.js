@@ -1,0 +1,84 @@
+// Timed on-screen graphics, drawn as HTML over the canvas (crisp text, platform-safe positions).
+//   indicator  small pill, upper left: "SERIES 1 • EP 08" (anchor episodes, opening seconds only)
+//   text       meme overlay: one short relatable line near the top
+//   strap      reality-TV lower third for confessionals: name + a one-line descriptor
+//   badge      thumbnail-only label (rendered into stills, never into video)
+//   phone      full-screen phone graphic (dimmed scene behind). screen: { from, messages: [text | { text, out: true }],
+//              divider?, scroll?: true (scrolls up to older messages), buzz?: true (shakes as it vibrates) }
+// Every overlay: { type, text, sub?, from, until, fade, style? }. Times in seconds; fade in and out over `fade`.
+const SAFE = { top: 0.05, side: 0.06, bottom: 0.2 }; // TikTok/Reels UI covers roughly the bottom fifth and the right edge
+const clamp01 = (x) => Math.max(0, Math.min(1, x));
+
+const CSS = `
+.ov { position:absolute; pointer-events:none; font-family:"Arial Black","Arial Rounded MT Bold",Impact,sans-serif; will-change:opacity; }
+.ov-indicator { padding:12px 26px; border-radius:999px; background:rgba(12,12,14,.62); color:#fff; letter-spacing:3px; font-family:"Helvetica Neue",Arial,sans-serif; font-weight:700; box-shadow:0 6px 18px rgba(0,0,0,.25); }
+.ov-text { left:50%; transform:translateX(-50%); width:86%; text-align:center; color:#fff; line-height:1.12; -webkit-text-stroke:12px #111; paint-order:stroke fill; text-shadow:0 8px 16px rgba(0,0,0,.35); }
+.ov-strap { left:6%; max-width:80%; }
+.ov-strap .name { display:inline-block; background:#ffd83a; color:#111; padding:10px 26px 8px; font-size:54px; letter-spacing:2px; }
+.ov-strap .sub { display:block; margin-top:6px; background:rgba(12,12,14,.82); color:#fff; padding:10px 26px; font-size:34px; font-family:"Helvetica Neue",Arial,sans-serif; font-weight:700; letter-spacing:1px; width:fit-content; }
+.ov-badge { left:50%; transform:translateX(-50%); padding:18px 40px; border-radius:22px; background:#111; color:#fff; font-size:84px; letter-spacing:4px; white-space:nowrap; box-shadow:0 10px 30px rgba(0,0,0,.35); }
+.ov-badge.anchor { background:#d8352a; } .ov-badge.confessional { background:#ffd83a; color:#111; } .ov-badge.meme { background:#111; }
+#captions { z-index: 5; }
+.ov-phone { inset:0; background:rgba(8,8,10,.62); display:flex; align-items:flex-start; justify-content:center; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif; }
+.ov-phone .body { margin-top:13%; width:64%; aspect-ratio: 9 / 19.2; background:#111; border-radius:96px; padding:16px; box-shadow:0 30px 80px rgba(0,0,0,.55), inset 0 0 0 4px #3a3b3f; }
+.ov-phone .scr { position:relative; width:100%; height:100%; background:#fff; border-radius:80px; overflow:hidden; }
+.ov-phone .island { position:absolute; top:22px; left:50%; transform:translateX(-50%); width:190px; height:56px; border-radius:28px; background:#000; z-index:2; }
+.ov-phone .sb { position:absolute; top:30px; left:58px; right:58px; display:flex; justify-content:space-between; font-weight:600; font-size:32px; color:#000; z-index:2; }
+.ov-phone .head { position:absolute; top:0; left:0; right:0; height:250px; background:rgba(246,246,248,.97); border-bottom:2px solid #d8d8dc; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding-bottom:22px; z-index:1; }
+.ov-phone .av { width:96px; height:96px; border-radius:50%; background:linear-gradient(#a5a9b3,#878c97); color:#fff; font-size:48px; font-weight:600; display:flex; align-items:center; justify-content:center; }
+.ov-phone .nm { margin-top:10px; font-size:32px; color:#000; }
+.ov-phone .list { position:absolute; left:0; right:0; top:270px; padding:0 30px; display:flex; flex-direction:column; gap:16px; }
+.ov-phone .div { align-self:center; color:#8e8e93; font-size:28px; font-weight:600; letter-spacing:1px; margin:6px 0 4px; }
+.ov-phone .b { max-width:76%; padding:20px 30px; border-radius:40px; font-size:42px; line-height:1.22; }
+.ov-phone .b.in { align-self:flex-start; background:#e9e9eb; color:#000; }
+.ov-phone .b.out { align-self:flex-end; background:#1e8bff; color:#fff; }
+`;
+
+export class Overlays {
+  constructor(stage, items = [], { W = 1080, H = 1920 } = {}) {
+    if (!document.getElementById("ov-css")) { const st = document.createElement("style"); st.id = "ov-css"; st.textContent = CSS; document.head.appendChild(st); }
+    this.items = items.map((o) => ({ fade: 0.25, from: 0, until: Infinity, ...o, el: this.make(o, W, H) }));
+    for (const o of this.items) stage.appendChild(o.el);
+  }
+  make(o, W, H) {
+    const el = document.createElement("div"), st = o.style || {};
+    el.className = `ov ov-${o.type}`;
+    if (o.type === "indicator") {
+      Object.assign(el.style, { top: `${(st.top ?? SAFE.top + 0.005) * H}px`, left: `${(st.left ?? SAFE.side) * W}px`, fontSize: `${st.size ?? 34}px` });
+      el.textContent = o.text;
+    } else if (o.type === "text") {
+      Object.assign(el.style, { top: `${(st.top ?? 0.14) * H}px`, fontSize: `${st.size ?? 74}px`, color: st.color ?? "#fff" });
+      el.textContent = o.text;
+    } else if (o.type === "strap") {
+      Object.assign(el.style, { top: `${(st.top ?? 0.6) * H}px` });
+      el.innerHTML = `<span class="name"></span>${o.sub ? '<span class="sub"></span>' : ""}`;
+      el.querySelector(".name").textContent = String(o.text).toUpperCase();
+      if (o.sub) el.querySelector(".sub").textContent = o.sub;
+    } else if (o.type === "phone") {
+      const sc = o.screen || {}, esc = (x) => String(x).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+      const msgs = (sc.messages || []).map((m) => (typeof m === "string" ? { text: m } : m));
+      el.innerHTML = `<div class="body"><div class="scr"><div class="island"></div><div class="sb"><span>${esc(sc.clock || "9:41")}</span><span>▮▮▮ ▭</span></div>
+        <div class="head"><div class="av">${esc(String(sc.from || "?")[0].toUpperCase())}</div><div class="nm">${esc(sc.from || "")}</div></div>
+        <div class="list">${sc.divider ? `<div class="div">${esc(sc.divider)}</div>` : ""}${msgs.map((m) => `<div class="b ${m.out ? "out" : "in"}">${esc(m.text)}</div>`).join("")}</div></div></div>`;
+      o.anim = { list: el.querySelector(".list"), body: el.querySelector(".body"), scroll: !!sc.scroll, buzz: !!sc.buzz };
+    } else if (o.type === "badge") {
+      el.classList.add(o.variant || "anchor");
+      Object.assign(el.style, { top: `${(st.top ?? 0.08) * H}px`, fontSize: `${st.size ?? 84}px` });
+      el.textContent = o.text;
+    }
+    el.style.opacity = "0";
+    return el;
+  }
+  update(t) {
+    for (const o of this.items) {
+      const f = Math.max(0.001, o.fade);
+      const a = clamp01((t - o.from) / f) * clamp01((o.until - t) / f);
+      o.el.style.opacity = (o.from <= 0 && t < f ? clamp01((o.until - t) / f) : a).toFixed(3); // visible from the very first frame when from = 0
+      if (o.anim) { // phone: scroll up to older messages, and/or vibrate as it arrives
+        const u = t - o.from;
+        if (o.anim.scroll) { const k = Math.min(1, Math.max(0, (u - 0.15) / 0.7)), e = 1 - Math.pow(1 - k, 3); o.anim.list.style.transform = `translateY(${(-420 * (1 - e)).toFixed(1)}px)`; }
+        if (o.anim.buzz) { const on = (u >= 0 && u < 0.38) || (u >= 0.55 && u < 0.93); o.anim.body.style.transform = on ? `translateX(${(Math.sin(u * 190) * 7).toFixed(1)}px) rotate(${(Math.sin(u * 150) * 0.6).toFixed(2)}deg)` : "none"; }
+      }
+    }
+  }
+}
