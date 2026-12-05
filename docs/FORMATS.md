@@ -93,6 +93,7 @@ Rendered with the video (`--thumb [seconds]` to redo): a cover frame plus a badg
 Write `output/<kind>/<id>.txt` after each render. It is matched to the Buffer post by its first line, so keep that line unique.
 
 - Under 2,200 characters including hashtags; aim for one or two lines.
+- Anchors start with `Season X Episode Y┃` (heavy vertical bar U+2503, no spaces around it), then the caption, e.g. `Season 1 Episode 1┃Sandra found his burner phone in a sock.`
 - The first line gives a reason to comment (a question, a side to take). Anchors: "Who is Bella_VIP? Wrong answers only." Confessionals: in-character. Memes: relatable, no show knowledge needed.
 - 3–5 hashtags at the end, mixed reach: `#suburbsoapopera` plus one broad tag and one or two specific to the video. Never 10 or more.
 - Never invent a number, a quote or a comment.
