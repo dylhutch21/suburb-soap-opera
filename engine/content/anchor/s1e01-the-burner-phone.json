@@ -2,6 +2,7 @@
   "id": "s1e01-the-burner-phone",
   "kind": "anchor",
   "title": "The Burner Phone",
+  "tags": {"absurdity": 4, "darkness": 4, "relatability": 7, "mechanism": "escalation", "dynamic": "Martin vs Sandra", "subject": "secrets and lies", "hook": "accusation", "punchline": "outburst"},
   "meta": {
     "series": 1, "episode": 1, "arc": "arc1", "arcEpisode": 1,
     "theme": "secrets", "conflict": "Sandra finds a burner phone in a sock on Martin's car seat",
