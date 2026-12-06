@@ -11,6 +11,7 @@ import { Captions } from "/engine/ui/Captions.js";
 import { Overlays } from "/engine/ui/Overlays.js";
 import { sock } from "/engine/props/sock.js";
 import { smartphone } from "/engine/props/phone.js";
+import { preloadModels, MODELS } from "/engine/util/models.js";
 
 const q = new URLSearchParams(location.search);
 const epId = q.get("ep") || "ep001-biscuit";
@@ -33,6 +34,7 @@ const camera = new THREE.PerspectiveCamera(35, W / H, 0.05, 40);
 scene.add(camera);
 // soft "eye light" riding on the camera keeps faces readable in every shot
 const eyeLight = new THREE.PointLight("#fff2e0", 1.4, 6, 1.2); eyeLight.position.set(0.3, -0.05, 0); camera.add(eyeLight);
+await preloadModels(MODELS).catch((e) => console.warn("models: falling back to procedural props", e)); // Blender builds, assets/models
 const env = buildEnvironment(scene, tl.environment);
 
 // cast
@@ -42,6 +44,7 @@ for (const [id, c] of Object.entries(tl.cast)) {
   const ch = c.spec.kind === "cat" ? new Cat({ name: id, ...c.spec }) : new Character({ name: id, ...c.spec });
   const seat = env.seats[c.seat] || Object.values(env.seats)[Object.keys(chars).length];
   ch.root.position.copy(seat.position); ch.root.rotation.y = seat.rotationY;
+  if (c.nudge) { ch.root.position.x += c.nudge[0]; ch.root.position.z += c.nudge[1] || 0; } // cast.<id>.nudge: [dx, dz] metres off the seat mark (spacing in a tight line-up)
   if (seat.tilt) ch.root.rotation.x = seat.tilt; // e.g. propped up against pillows
   if (seat.legs) ch.legMode = seat.legs;          // e.g. "bed": legs straight out under the covers
   scene.add(ch.root); chars[id] = ch;

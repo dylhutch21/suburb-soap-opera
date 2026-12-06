@@ -44,9 +44,24 @@ Every profile outputs 1080×1920, 30fps, H.264 yuv420p BT.709, AAC 48kHz stereo,
 | QA scorecard | `src/cli/qa.mjs` | Run on all three test renders |
 | Analytics by format | `src/analytics/analyse.mjs` `byFormat` | Weekly report dry run on real data (pilot posts only) |
 
+## Blender models (added 2026-12-06)
+
+Detailed props are modelled in Blender in the same low-poly, flat-shaded style and loaded as `.glb`. Characters stay procedural (their rig drives lip sync, expressions and gestures).
+
+| Model | Build script | Used by |
+|---|---|---|
+| Doris's mobility scooter | `src/blender/scooter.py` | `props/scooter.js` (driveway, living room) |
+| Martin's Corsa | `src/blender/corsa.py` | `driveway.js` `corsa()` |
+| Kevin's Audi (exterior) | `src/blender/audi.py` | `driveway.js` `audi()` |
+
+- **Rebuild a model** (headless, free): `/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python src/blender/<name>.py`. It writes `assets/models/<name>.glb` and the editable `assets/models/src/<name>.blend`. Shared helpers live in `src/blender/lowpoly.py` and use engine axes (x, y up, z towards camera), so sizes copy straight from the procedural props.
+- **Loading:** `web/engine/util/models.js` preloads every name in `MODELS` before the scene is built (`app.js`), then rebuilds each material as a flat-shaded Lambert in its Blender colour. Material names are `<model>_<role>`; the role `body` takes a colour override.
+- **Fallback:** if a `.glb` is missing or fails to load, the prop uses its original procedural build, so nothing breaks.
+- **Tested:** side-by-side stills against the procedural versions; stills of every affected scene; full re-renders of S1E01–E03 (runtimes and captions unchanged, QA passes).
+
 ## Known limitations
 
-- **Doris has no character model**, and there is no mobility scooter or Corsa model. The Doris set exists.
+- **Graham has no character model** yet. (Doris has one, plus her set and her scooter.)
 - **Scene changes are hard cuts between separately rendered pieces.** There are no transitions or continuous camera moves across scenes, and audio joins at the boundaries (inaudible in tests, but not sample-perfect).
 - **No ambience library** (room tone, street, rain). Only the sting and existing SFX.
 - **No phone-screen, letter or bank-statement props.** Text messages and the £0 balance can't be shown on screen yet; they're needed for Arc 2. This is the highest-value next build.

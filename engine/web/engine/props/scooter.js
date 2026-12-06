@@ -2,6 +2,7 @@
 // handlebars at lap height and a wire basket on the front. Local axes: the rider faces +z.
 //   scooter(parent, [x,y,z], { rotY, color })  returns { group, seatTop } (seatTop: local y of the cushion)
 import * as THREE from "three";
+import { model } from "../util/models.js";
 
 const M = (color, o = {}) => new THREE.MeshLambertMaterial({ color, flatShading: true, ...o });
 function box(w, h, d, mat, pos, parent, rot = [0, 0, 0]) {
@@ -13,8 +14,11 @@ function cyl(r, h, mat, pos, parent, rot = [0, 0, 0], seg = 14, r2 = r) {
   m.castShadow = true; m.receiveShadow = true; parent.add(m); return m;
 }
 
-export function scooter(parent, pos, { rotY = 0, color = "#8e1f2f" } = {}) {
+export function scooter(parent, pos, { rotY = 0, color = "#8e1f2f", useModel = true } = {}) {
   const g = new THREE.Group(); g.position.set(...pos); g.rotation.y = rotY; parent.add(g);
+  // useModel: the Blender build (src/blender/scooter.py), if preloaded; same footprint and seatTop
+  const built = useModel && model("scooter", { colors: { body: color } });
+  if (built) { g.add(built); return { group: g, seatTop: 0.62 }; }
   const body = M(color), trim = M("#2a2b2f"), chrome = M("#c9ccd1"), tyre = M("#1b1b1d"), seatM = M("#2f3036"), wire = M("#9aa0a8");
   // base deck and shroud
   box(0.56, 0.1, 1.12, trim, [0, 0.16, 0.02], g);                         // chassis

@@ -7,11 +7,15 @@
 //   { car: "corsa" (default) | "audi" (Kevin's white Audi) | "none" }
 //   { night: true }     after dark: moonlight, porch light, lamplit bay window, a streetlamp behind the camera
 //   { scooter: true }   Doris's mobility scooter at the left mark; seat "scooter" (Doris sits on it)
+//   { door: "open" }    the front door swung open into a lit hallway (stairs, coats). Doorstep seats: "doorIn" (in the
+//                       doorway, nearest the path), "doorBeside" (beside them, just inside), "doorstep" (a caller on the
+//                       path, to one side, facing the door). The wide becomes a doorstep shot. Use with { car: "none" }.
 import * as THREE from "three";
 import { sock } from "../props/sock.js";
 import { scooter } from "../props/scooter.js";
 import { rng } from "../util/math.js";
 import { smartphone } from "../props/phone.js";
+import { model } from "../util/models.js";
 
 const M = (color, o = {}) => new THREE.MeshLambertMaterial({ color, flatShading: true, ...o });
 function box(w, h, d, color, pos, parent, rot = [0, 0, 0], shadow = true) {
@@ -41,6 +45,7 @@ const tarmac = (rx, ry) => canvasTex(256, 256, (g, w, h) => {
 /** Martin's Corsa: small silver hatchback, a bit battered (scuffed bumper, odd-coloured door, rust spots). Front faces -x. */
 function corsa(parent, pos) {
   const g = new THREE.Group(); g.position.set(...pos); parent.add(g);
+  const built = model("corsa"); if (built) { g.add(built); return g; } // Blender build (src/blender/corsa.py), same footprint
   const silver = M("#b9bec5"), silverDark = M("#9da3ab"), oddDoor = M("#aab1a3"), glass = M("#2d3a46", { flatShading: false }), black = M("#26282b"), rubber = M("#1d1d1f");
   const L = 2.9, W = 1.25;
   box(L, 0.46, W, silver, [0, 0.42, 0], g);                                        // lower body
@@ -93,6 +98,7 @@ function sockPhone(parent, at) {
 /** Kevin's white Audi A3-style hatchback on finance: clean, glossy, low and sleek, black grille, no badges. Front faces -x. */
 function audi(parent, pos) {
   const g = new THREE.Group(); g.position.set(...pos); parent.add(g);
+  const built = model("audi"); if (built) { g.add(built); return g; }   // Blender build (src/blender/audi.py), same footprint
   const white = M("#f2f3f5", { flatShading: false }), whiteShade = M("#dfe1e5"), glass = M("#1f2a35", { flatShading: false }), black = M("#141518"), rubber = M("#1d1d1f"), alloy = M("#c3c7cc");
   const L = 3.1, W = 1.3;
   box(L, 0.44, W, white, [0, 0.42, 0], g);                                          // lower body
@@ -153,7 +159,25 @@ export function build(scene, opts = {}) {
   // house front
   const kevin = o.house === "kevin", front = new THREE.Group(); room.add(front);
   const wall = new THREE.MeshLambertMaterial({ map: brick(8, 6, kevin ? "kevin" : "martin") }); // Kevin's: darker brick
-  box(26, 4.6, 0.2, wall, [0, 2.3, -3.0], room).castShadow = false;                    // house front (wide, so angled close-ups never run off its end)
+  const open = o.door === "open", h = kevin ? -1 : 1, dx = 1.45 * h; // h: which way the house is mirrored; dx: the door's x
+  if (!open) box(26, 4.6, 0.2, wall, [0, 2.3, -3.0], room).castShadow = false;                    // house front (wide, so angled close-ups never run off its end)
+  else { // the front with a doorway cut in it, the brick scaled to match the whole wall
+    const piece = (x0, x1, y0, y1) => box(x1 - x0, y1 - y0, 0.2, new THREE.MeshLambertMaterial({ map: brick(8 * (x1 - x0) / 26, 6 * (y1 - y0) / 4.6, kevin ? "kevin" : "martin") }), [(x0 + x1) / 2, (y0 + y1) / 2, -3.0], room).castShadow = false;
+    piece(-13, dx - 0.5, 0, 4.6); piece(dx + 0.5, 13, 0, 4.6); piece(dx - 0.5, dx + 0.5, 2.05, 4.6);
+    // the hall: warm cream walls, oak floor, stairs up one side, coats on hooks, a runner, a warm ceiling light
+    const hall = M("#eadfcd"), X = (v) => dx + v * -h; // X: offsets measured away from the hinge side
+    box(1.5, 0.04, 2.2, "#7c6350", [dx, 0.0, -4.1], room, [0, 0, 0], false);
+    box(0.5, 0.01, 1.8, "#8e2f3a", [X(0.05), 0.025, -4.0], room, [0, 0, 0], false);
+    for (const sx of [-1, 1]) box(0.08, 2.5, 2.2, hall, [dx + sx * 0.72, 1.25, -4.1], room, [0, 0, 0], false);
+    box(1.5, 2.5, 0.08, hall, [dx, 1.25, -5.2], room, [0, 0, 0], false);
+    box(1.5, 0.06, 2.2, "#f4eee4", [dx, 2.5, -4.1], room, [0, 0, 0], false);
+    for (let i = 0; i < 9; i++) box(0.62, 0.2, 0.26, i % 2 ? "#e9e3d8" : "#efe9de", [X(0.36), 0.1 + i * 0.2, -3.75 - i * 0.18], room, [0, 0, 0], false); // stairs
+    box(0.05, 0.95, 0.05, "#5a4232", [X(0.06), 0.47, -3.72], room);                                                        // newel post
+    for (const [z, c] of [[-4.4, "#3d4a5c"], [-4.62, "#a8553c"]]) box(0.06, 0.5, 0.2, c, [X(-0.66), 1.45, z], room);    // coats on hooks
+    const lamp = new THREE.PointLight("#ffd9a0", 2.6, 5, 1.4); lamp.position.set(dx, 2.2, -3.9); room.add(lamp);
+    const shade = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), new THREE.MeshBasicMaterial({ color: "#fff0cf" })); shade.position.set(dx, 2.32, -4.0); room.add(shade);
+    const spill = new THREE.PointLight("#ffd7a3", 2.2, 3.6, 1.3); spill.position.set(dx + 0.2 * -h, 1.75, -2.55); room.add(spill); // hall light spilling out onto the step (lights the caller's face)
+  }
   // the neighbouring semis' side walls either side of the drive: brick behind every camera angle, never open sky
   const side = new THREE.MeshLambertMaterial({ map: brick(8, 5, kevin ? "kevin" : "martin") });
   for (const sx of [-1, 1]) {
@@ -162,10 +186,14 @@ export function build(scene, opts = {}) {
     box(0.05, 0.9, 0.7, "#bcd6e8", [sx * 5.08, 1.6, 2.2], room, [0, 0, 0], false);   // small side window
   }
   if (kevin) front.scale.x = -1; // next door: the same semi, mirrored
-  box(1.0, 2.05, 0.06, kevin ? "#3c4047" : "#f7f7f4", [1.45, 1.03, -2.88], front);        // door: white uPVC (Martin) / anthracite composite (Kevin)
-  if (kevin) for (const y of [0.7, 1.05, 1.4, 1.75]) box(0.08, 0.16, 0.02, "#bcd6e8", [1.45, y, -2.84], front, [0, 0, 0], false); // slim glazing strip
+  if (open) { // the door leaf swung into the hall, hinged on the side away from the bay window
+    const hinge = new THREE.Group(); hinge.position.set(1.95, 0, -2.95); hinge.rotation.y = -1.45; front.add(hinge);
+    box(1.0, 2.05, 0.06, kevin ? "#3c4047" : "#f7f7f4", [-0.5, 1.03, 0], hinge);
+    box(0.12, 0.04, 0.04, kevin ? "#c9ccd1" : "#c8a64b", [-0.86, 1.0, 0.05], hinge);
+  } else box(1.0, 2.05, 0.06, kevin ? "#3c4047" : "#f7f7f4", [1.45, 1.03, -2.88], front);        // door: white uPVC (Martin) / anthracite composite (Kevin)
+  if (open) {} else if (kevin) for (const y of [0.7, 1.05, 1.4, 1.75]) box(0.08, 0.16, 0.02, "#bcd6e8", [1.45, y, -2.84], front, [0, 0, 0], false); // slim glazing strip
   else box(0.7, 0.7, 0.02, "#bcd6e8", [1.45, 1.45, -2.84], front, [0, 0, 0], false);      // door glass
-  box(0.12, 0.04, 0.04, kevin ? "#c9ccd1" : "#c8a64b", [1.82, 1.0, -2.83], front);                              // letterbox/handle
+  if (!open) box(0.12, 0.04, 0.04, kevin ? "#c9ccd1" : "#c8a64b", [1.82, 1.0, -2.83], front);                     // letterbox/handle
   box(2.2, 1.4, 0.3, "#f7f7f4", [-1.2, 1.55, -2.85], front);                                 // bay window frame
   for (const x of [-1.85, -1.2, -0.55]) box(0.56, 1.2, 0.02, "#bcd6e8", [x, 1.55, -2.69], front, [0, 0, 0], false);
   box(2.2, 0.12, 0.4, "#e8e4da", [-1.2, 0.8, -2.8], front);                                  // sill
@@ -209,6 +237,10 @@ export function build(scene, opts = {}) {
     const sc = scooter(room, [-0.32, 0, -0.15], { rotY: 0.55 });
     seats.scooter = { position: new THREE.Vector3(0, sc.seatTop, -0.14).applyAxisAngle(new THREE.Vector3(0, 1, 0), 0.55).add(sc.group.position), rotationY: 0.55 };
   }
+  if (open) { // doorstep marks; x offsets point away from the hinge, rotations mirror with the house
+    const at = (x, z, rot) => ({ position: new THREE.Vector3(dx + x * -h, STAND_Y, z), rotationY: rot * -h, legs: "stand", floor: 0 });
+    Object.assign(seats, { doorIn: at(0.22, -2.72, 0.5), doorBeside: at(-0.24, -2.8, 0.35), doorstep: at(0.9, -2.2, -1.75) });
+  }
   const props = {}, inserts = {};
   if (o.props.includes("sockPhone")) {
     const at = [30, 0.5, 0];
@@ -216,7 +248,8 @@ export function build(scene, opts = {}) {
     inserts.sockPhone = { position: [at[0] + 0.18, at[1] + 0.72, at[2] + 0.62], look: [at[0] + 0.03, at[1] + 0.04, at[2] + 0.02], fov: 36 };
   }
   // fixed waist-up two-shot, car behind them
-  return { root: room, seats, props, cameraHints: { wide: { position: [0.1, 1.25, 4.3], look: [0.05, 0.86, -0.45], fov: 40 }, inserts } };
+  const wide = open ? { position: [dx + 0.45 * -h, 1.45, 1.3], look: [dx + 0.35 * -h, 1.15, -2.5], fov: 40 } : { position: [0.1, 1.25, 4.3], look: [0.05, 0.86, -0.45], fov: 40 };
+  return { root: room, seats, props, cameraHints: { closeSide: open ? 0.3 : undefined, wide, inserts } };
 }
 
 export const STAND_Y = 0.6; // root (hips) height for a standing character

@@ -1,5 +1,7 @@
 // Reusable low-poly living room. build() returns seat anchors + camera hints.
-// Options: { props: ["book"] } puts a cheap "Dominate Your Cat" paperback on the coffee table, Martin's end (insert shot).
+// Options: colours (see DEFAULTS: wall, sofa, curtains, art [3 colours]…) restyle it as another house (Kevin and Janet's: s1e09).
+//          { wide: {position, look, fov} } overrides the wide.
+//          { props: ["book"] } puts a cheap "Dominate Your Cat" paperback on the coffee table, Martin's end (insert shot).
 //          { scooter: true } parks Doris's mobility scooter left of the sofa (seat "scooter");
 //          { standing: true } adds standing marks: "standBack" (behind the armchair) and "standRight".
 import * as THREE from "three";
@@ -15,7 +17,7 @@ function box(w, h, d, color, pos, rot = [0, 0, 0], parent) {
 
 export const DEFAULTS = {
   wall: "#a9bf9f", wallSide: "#c9b28e", floor: "#b98a5e", skirting: "#f1ebe0", rug: "#c9644f", rugBorder: "#e8d3a8",
-  sofa: "#5d7fa3", armchair: "#c98b4a", wood: "#7a5232", lampShade: "#f4e3bf", sky: "#bfe3ff", seed: 7, props: [],
+  sofa: "#5d7fa3", armchair: "#c98b4a", wood: "#7a5232", lampShade: "#f4e3bf", sky: "#bfe3ff", curtains: "#d98f6a", art: ["#e7c86a", "#7fb0c9", "#d65a4a"], seed: 7, props: [],
 };
 
 function sofa(color, seats = 2) {
@@ -92,12 +94,12 @@ export function build(scene, opts = {}) {
   sky.position.z = 0.035; win.add(sky);
   box(0.05, 1.0, 0.04, o.skirting, [0, 0, 0.05], [0, 0, 0], win); box(1.14, 0.05, 0.04, o.skirting, [0, 0.05, 0.05], [0, 0, 0], win);
   box(1.4, 0.06, 0.16, o.skirting, [0, -0.6, 0.07], [0, 0, 0], win);
-  for (const s of [1, -1]) box(0.32, 1.45, 0.06, "#d98f6a", [s * 0.82, -0.05, 0.19], [0, 0, s * 0.02], win); // curtains, hung just in front of the sill so it never pokes through
+  for (const s of [1, -1]) box(0.32, 1.45, 0.06, o.curtains, [s * 0.82, -0.05, 0.19], [0, 0, s * 0.02], win); // curtains, hung just in front of the sill so it never pokes through
 
   // picture frames
   const frame = (x, y, w, h, art) => { box(w, h, 0.04, "#3c2c22", [x, y, D0 + 0.03], [0, 0, 0], room); box(w - 0.08, h - 0.08, 0.02, art, [x, y, D0 + 0.055], [0, 0, 0], room); };
-  frame(0.75, 1.75, 0.5, 0.62, "#e7c86a"); frame(1.35, 1.6, 0.36, 0.36, "#7fb0c9");
-  box(0.18, 0.18, 0.02, "#d65a4a", [0.75, 1.75, D0 + 0.07], [0, 0, 0.785], room);
+  frame(0.75, 1.75, 0.5, 0.62, o.art[0]); frame(1.35, 1.6, 0.36, 0.36, o.art[1]);
+  box(0.18, 0.18, 0.02, o.art[2], [0.75, 1.75, D0 + 0.07], [0, 0, 0.785], room);
 
   // clock (side wall right)
   const clock = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.04, 12), M("#f7f3ea"));
@@ -162,7 +164,8 @@ export function build(scene, opts = {}) {
 
   const extra = {};
   if (o.scooter) { // Doris parked on her scooter between the sofa and the armchair, facing the room
-    const rot = -0.12, sc = scooter(room, [0.2, 0, -1.4], { rotY: rot });
+    // parked back towards the wall (rear corner ~1cm off it) so the front basket clears the sofa's right-hand sitter's arm
+    const rot = -0.12, sc = scooter(room, [0.2, 0, -1.55], { rotY: rot });
     extra.scooter = { position: new THREE.Vector3(0, sc.seatTop, -0.14).applyAxisAngle(new THREE.Vector3(0, 1, 0), rot).add(sc.group.position), rotationY: rot };
   }
   if (o.standing) { // standing marks; "floor" plants the feet (app.js grounds standing characters to it)
