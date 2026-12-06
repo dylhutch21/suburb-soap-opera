@@ -567,6 +567,101 @@
       "approvedOn": "2026-12-06"
     },
     {
+      "id": "a1-garage-boxes",
+      "arc": "arc1",
+      "episode": "s1e05",
+      "status": "approved",
+      "fact": "The garage is full of stacks of sealed cardboard boxes: Martin's stock. Sandra finds them.",
+      "knownBy": {
+        "sandra": "s1e05",
+        "martin": "s1e04",
+        "david": "s1e05"
+      },
+      "audience": "s1e05",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a1-joint-account-stock",
+      "arc": "arc1",
+      "episode": "s1e05",
+      "status": "approved",
+      "fact": "This lot of stock was paid for out of the joint account. Martin says he was going to pay it back.",
+      "knownBy": {
+        "sandra": "s1e05",
+        "martin": "s1e05"
+      },
+      "audience": "s1e05",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a1-martin-tiktok",
+      "arc": "arc1",
+      "episode": "s1e05",
+      "status": "approved",
+      "fact": "Martin makes TikToks in the garage, \"Financial Freedom with Martin\" (@martin.means.business), filmed on his lunch break. He made David follow him and comment six times.",
+      "knownBy": {
+        "sandra": "s1e05",
+        "martin": "s1e05",
+        "david": "s1e05"
+      },
+      "audience": "s1e05",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a1-47-followers",
+      "arc": "arc1",
+      "episode": "s1e05",
+      "status": "approved",
+      "fact": "Martin's TikTok has 47 followers; 46 after David unfollows him.",
+      "knownBy": {
+        "sandra": "s1e05",
+        "martin": "s1e05",
+        "david": "s1e05"
+      },
+      "audience": "s1e05",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a1-boss-advice",
+      "arc": "arc1",
+      "episode": "s1e05",
+      "status": "approved",
+      "fact": "Martin's boss told him to give his own business a go, saying he was clearly unhappy at work (Martin's confessional).",
+      "knownBy": {
+        "martin": "s1e05"
+      },
+      "audience": "s1e05",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a1-selling-online",
+      "arc": "arc1",
+      "episode": "s1e05",
+      "status": "approved",
+      "fact": "Martin admits he's selling what's in the boxes online, and that Janet paid for the first lot. He won't say what's in them (\"commercially sensitive\").",
+      "knownBy": {
+        "sandra": "s1e05",
+        "martin": "s1e05",
+        "david": "s1e05"
+      },
+      "audience": "s1e05",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a1-delivery-problem",
+      "arc": "arc1",
+      "episode": "s1e05",
+      "status": "approved",
+      "fact": "Janet texts Martin: something's gone wrong with the next delivery. Premier Inn, Swindon. Now.",
+      "knownBy": {
+        "martin": "s1e05",
+        "janet": "s1e05",
+        "sandra": "s1e05"
+      },
+      "audience": "s1e05",
+      "approvedOn": "2026-12-06"
+    },
+    {
       "id": "a1-lip-oil",
       "arc": "arc1",
       "episode": "s1e07",

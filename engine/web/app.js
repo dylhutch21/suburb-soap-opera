@@ -109,6 +109,7 @@ function gripTwoHanded() {
     const gap = _a.distanceTo(_b) / ch.root.scale.x;
     ch.chest.worldToLocal(_a.add(_b).multiplyScalar(0.5));
     if (prop === "box") { mesh.position.set(_a.x, _a.y - 0.03, _a.z - 0.02); mesh.scale.x = Math.max(0.6, (gap - 0.06) / 0.34); }
+    else if (prop === "console") mesh.position.set(_a.x, _a.y + 0.02, _a.z);
     else mesh.position.set(_a.x, _a.y + 0.01, _a.z - 0.01);
   }
 }
@@ -125,6 +126,11 @@ function heldProp(name) {
     const tape = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.005, 0.265), new THREE.MeshLambertMaterial({ color: "#d9c39a" })); tape.position.y = 0.122; g.add(tape);
     const tapeF = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.06, 0.005), tape.material); tapeF.position.set(0, 0.09, 0.131); g.add(tapeF);
     g.position.set(0, -0.3, 0.3);
+  } else if (name === "console") { // handheld games console: dark slab with a lit screen, a red grip and a blue grip
+    const body = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.09, 0.016), new THREE.MeshLambertMaterial({ color: "#26272b" })); g.add(body);
+    const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.15, 0.075), new THREE.MeshBasicMaterial({ color: "#7fc4ff" })); scr.position.z = -0.009; scr.rotation.y = Math.PI; g.add(scr); // screen faces the player
+    for (const [x, c] of [[-0.12, "#e8473c"], [0.12, "#2f8fe0"]]) { const grip = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.09, 0.022), new THREE.MeshLambertMaterial({ color: c })); grip.position.x = x; g.add(grip); }
+    g.rotation.x = -0.5;
   } else if (name === "binoculars") { // two black barrels on a bridge, held at chest height
     const blk = new THREE.MeshLambertMaterial({ color: "#1c1d20", flatShading: true }), lens = new THREE.MeshBasicMaterial({ color: "#3d5a78" });
     for (const x of [-0.045, 0.045]) {

@@ -17,6 +17,7 @@ const HOLD_POSES = {
   default: { flex: 0.5, abd: 0.12, yaw: -0.2, bend: 1.4, lift: 0, reach: 1 },
   // two-handed ("both"): the same pose on each arm, the prop sits on the chest between the hands
   box: { flex: 0.55, abd: 0.05, yaw: -0.38, bend: 1.15, lift: 0, reach: 1 },         // carried in front of the tummy
+  console: { flex: 0.6, abd: 0.06, yaw: -0.45, bend: 1.55, lift: 0, reach: 1 },   // handheld games console, thumbs on the buttons, eyes on the screen
   binoculars: { flex: 0.85, abd: 0.08, yaw: -0.5, bend: 1.95, lift: 0, reach: 1 },   // held at chest height, ready to raise
 };
 const LEAD_IN = 0.04, MIN_PAUSE = 0.12, MIN_TAIL = 0.7;
@@ -159,6 +160,7 @@ export async function buildTimeline(ep, { log = console.log } = {}) {
     }
     // "phone": a full-screen phone graphic over this beat (and its pause), e.g. a message arriving or being read out
     // phoneFor: show the phone for exactly this many seconds from the beat's start (it may run on over the next line)
+    if (b.overlay) phoneOverlays.push({ fade: 0.12, ...b.overlay, from: +(t - 0.02).toFixed(3), until: +(t + (b.overlayFor ?? d + 0.3)).toFixed(3) }); // a text card over this line (e.g. "47 FOLLOWERS" as it's read out)
     if (b.phone) phoneOverlays.push({ type: "phone", screen: b.phone, from: +(t - 0.02).toFixed(3), until: +(b.phoneFor != null ? t + b.phoneFor : t + d + (i < ep.beats.length - 1 ? pauses[i] : 0) + 0.02).toFixed(3), fade: 0.001 });
     if (b.sfx) sfxBeats.push({ name: b.sfx, t: +(t + (b.sfxDelay ?? 0)).toFixed(3), hold: 2 }); // e.g. "sfx": "sting" on a revelation
     // entrances: hidden until the camera cuts to them on this line (the director cuts 0.15s before it), so they're simply there.

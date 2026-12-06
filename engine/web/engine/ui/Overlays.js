@@ -3,6 +3,7 @@
 //   text       meme overlay: one short relatable line near the top
 //   strap      reality-TV lower third for confessionals: name + a one-line descriptor
 //   badge      thumbnail-only label (rendered into stills, never into video)
+//   clip       a phone video playing back (a character's TikTok): { text: caption sticker, handle?: "@name" }, until: "end"
 //   phone      full-screen phone graphic (dimmed scene behind). screen: { from, messages: [text | { text, out: true }],
 //              divider?, scroll?: true (scrolls up to older messages), buzz?: true (shakes as it vibrates) }
 //              or a booking confirmation: { type: "booking", title?: "My booking", lines: ["PREMIER INN · SWINDON", ...] }
@@ -19,6 +20,12 @@ const CSS = `
 .ov-strap .sub { display:block; margin-top:6px; background:rgba(12,12,14,.82); color:#fff; padding:10px 26px; font-size:34px; font-family:"Helvetica Neue",Arial,sans-serif; font-weight:700; letter-spacing:1px; width:fit-content; }
 .ov-badge { left:50%; transform:translateX(-50%); padding:18px 40px; border-radius:22px; background:#111; color:#fff; font-size:84px; letter-spacing:4px; white-space:nowrap; box-shadow:0 10px 30px rgba(0,0,0,.35); }
 .ov-badge.anchor { background:#d8352a; } .ov-badge.confessional { background:#ffd83a; color:#111; } .ov-badge.meme { background:#111; }
+.ov-clip { inset:0; border:30px solid #0e0e10; border-radius:0; box-shadow: inset 0 0 0 3px #2c2d31; font-family:-apple-system,"Helvetica Neue",Arial,sans-serif; }
+.ov-clip::before { content:""; position:absolute; inset:-30px; border-radius:110px; box-shadow: 0 0 0 60px #0e0e10; }
+.ov-clip .cap { position:absolute; left:50%; transform:translateX(-50%); background:#fff; color:#111; font-weight:800; font-size:50px; padding:14px 28px; border-radius:16px; white-space:nowrap; letter-spacing:1px; }
+.ov-clip .who { position:absolute; left:44px; color:#fff; font-weight:700; font-size:40px; text-shadow:0 2px 8px rgba(0,0,0,.6); }
+.ov-clip .bar { position:absolute; left:0; right:0; height:8px; background:rgba(255,255,255,.35); } .ov-clip .bar i { display:block; height:100%; width:0; background:#fff; }
+.ov-clip .rec { position:absolute; right:44px; width:26px; height:26px; border-radius:50%; background:#ff3b30; box-shadow:0 0 0 6px rgba(255,59,48,.25); }
 #captions { z-index: 5; } .ov-indicator { z-index: 4; }
 .ov-phone { inset:0; background:rgba(8,8,10,.62); display:flex; align-items:flex-start; justify-content:center; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif; }
 .ov-phone .body { margin-top:28%; width:64%; aspect-ratio: 9 / 19.2; background:#111; border-radius:96px; padding:16px; box-shadow:0 30px 80px rgba(0,0,0,.55), inset 0 0 0 4px #3a3b3f; }
@@ -108,6 +115,10 @@ export class Overlays {
         <div class="head"><div class="av">${esc(String(sc.from || "?")[0].toUpperCase())}</div><div class="nm">${esc(sc.from || "")}</div></div>
         <div class="list">${sc.divider ? `<div class="div">${esc(sc.divider)}</div>` : ""}${msgs.map((m) => `<div class="b ${m.out ? "out" : "in"}">${esc(m.text)}</div>`).join("")}</div></div></div>`;
       o.anim = { list: el.querySelector(".list"), body: el.querySelector(".body"), scroll: !!sc.scroll, buzz: !!sc.buzz };
+    } else if (o.type === "clip") { // a phone video being played back (a character's TikTok): phone edge round the frame, caption sticker, handle, progress bar
+      const esc = (x) => String(x).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+      el.innerHTML = `<div class="cap" style="top:${(SAFE.top + 0.04) * H}px">${esc(o.text || "")}</div>${o.handle ? `<div class="who" style="top:${0.8 * H}px">${esc(o.handle)}</div>` : ""}<div class="bar" style="top:${0.855 * H}px"><i></i></div>`;
+      o.anim = { bar: el.querySelector(".bar i") };
     } else if (o.type === "badge") {
       el.classList.add(o.variant || "anchor");
       Object.assign(el.style, { top: `${(st.top ?? 0.68) * H}px`, fontSize: `${st.size ?? 84}px` }); // lower third: clear of faces, inside the profile grid's 3:4 crop
@@ -123,6 +134,7 @@ export class Overlays {
       o.el.style.opacity = (o.from <= 0 && t < f ? clamp01((o.until - t) / f) : a).toFixed(3); // visible from the very first frame when from = 0
       if (o.anim) { // phone: scroll up to older messages, and/or vibrate as it arrives
         const u = t - o.from;
+        if (o.anim.bar) o.anim.bar.style.width = `${(100 * clamp01(u / Math.max(0.5, o.until - o.from - 1))).toFixed(1)}%`; // clip: until is scene end + 1
         if (o.anim.scroll) { const k = Math.min(1, Math.max(0, (u - 0.15) / 0.7)), e = 1 - Math.pow(1 - k, 3); o.anim.list.style.transform = `translateY(${(-420 * (1 - e)).toFixed(1)}px)`; }
         if (o.anim.photos?.length) { // one photo at a time, evenly across the overlay
           const n = o.anim.photos.length, span = Math.max(0.1, (o.until - o.from) / n), k = Math.min(n - 1, Math.max(0, Math.floor(u / span)));

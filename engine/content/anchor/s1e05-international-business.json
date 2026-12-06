@@ -1,0 +1,82 @@
+{
+  "id": "s1e05-international-business",
+  "kind": "anchor",
+  "title": "International Business",
+  "tags": {"absurdity": 4, "darkness": 4, "relatability": 7, "mechanism": "escalation", "dynamic": "Martin vs Sandra", "subject": "money and side hustles", "hook": "discovery", "punchline": "reveal"},
+  "meta": {
+    "series": 1, "episode": 5, "arc": "arc1", "arcEpisode": 5,
+    "theme": "secrets", "conflict": "Sandra finds the garage full of sealed boxes Martin paid for from the joint account",
+    "hook": "discovery", "rehook": "David shows Sandra Martin's TikTok", "payoff": "confession", "cliffhanger": "suspicious message", "comedy": "deadpan",
+    "question": "What's in the boxes, and who paid for them?", "newQuestion": "What's gone wrong with the next delivery?",
+    "cta": { "type": "speculation", "text": "What is Martin selling?" }
+  },
+  "scenes": [
+    { "environment": { "type": "garage" },
+      "openShots": [ { "start": 0, "type": "wide" } ], "openUntil": 2.0,
+      "cast": {
+        "sandra": { "character": "sandra", "seat": "standLeft", "emotion": "angry" },
+        "martin": { "character": "martin", "seat": "standRight", "emotion": "smug" },
+        "david": { "character": "david", "seat": "standKid", "emotion": "deadpan", "hold": { "both": "console" } }
+      },
+      "beats": [
+        { "speaker": "sandra", "listener": "martin", "text": "Martin. What the fuck is all this?", "emotion": "angry", "gesture": "point" },
+        { "speaker": "martin", "listener": "sandra", "text": "I'm starting an international business.", "emotion": "smug", "gesture": "explain" },
+        { "speaker": "sandra", "listener": "martin", "text": "How much of our money did you spend?", "emotion": "suspicious" },
+        { "speaker": "martin", "listener": "sandra", "text": "Do you want the total with shipping?", "emotion": "innocent", "gesture": "shrug" },
+        { "speaker": "sandra", "listener": "martin", "text": "I want the total, and I want to know what's in them.", "emotion": "angry" },
+        { "speaker": "martin", "listener": "sandra", "text": "That's commercially sensitive.", "emotion": "smug" },
+        { "speaker": "david", "listener": "sandra", "text": "By the way, Dad makes TikToks in here.", "emotion": "deadpan", "enter": true },
+        { "speaker": "martin", "listener": "david", "text": "You little grass!", "emotion": "angry", "gesture": "point" },
+        { "speaker": "sandra", "listener": "david", "text": "Show me.", "emotion": "suspicious" },
+        { "speaker": "david", "listener": "sandra", "text": "He made me follow him.", "emotion": "deadpan" }
+      ]
+    },
+    { "confessional": "martin",
+      "beats": [
+        { "text": "I've always wanted to be my own boss.", "emotion": "smug" },
+        { "text": "My boss actually said I should give it a go.", "emotion": "happy", "gesture": "explain" },
+        { "text": "He said I was clearly unhappy at work.", "emotion": "innocent", "gesture": "shrug" }
+      ]
+    },
+    { "environment": { "type": "garage" },
+      "shotBase": "mcu",
+      "overlays": [ { "type": "clip", "text": "FINANCIAL FREEDOM WITH MARTIN", "handle": "@martin.means.business", "from": 0, "until": "end", "fade": 0.001 } ],
+      "cast": {
+        "martin": { "character": "martin", "seat": "centre", "emotion": "smug" }
+      },
+      "beats": [
+        { "speaker": "martin", "look": "camera", "text": "If you're still working nine to five, ask yourself who you're making rich.", "emotion": "smug", "gesture": "point" }
+      ]
+    },
+    { "environment": { "type": "garage" },
+      "cast": {
+        "sandra": { "character": "sandra", "seat": "standLeft", "emotion": "suspicious" },
+        "martin": { "character": "martin", "seat": "standRight", "emotion": "awkward" },
+        "david": { "character": "david", "seat": "standKid", "emotion": "deadpan", "hold": { "both": "console" } }
+      },
+      "beats": [
+        { "speaker": "david", "listener": "sandra", "text": "He filmed that on his lunch break.", "emotion": "deadpan" },
+        { "speaker": "martin", "listener": "sandra", "text": "I'm building an audience.", "emotion": "smug", "gesture": "explain" },
+        { "speaker": "sandra", "listener": "martin", "text": "You've got forty-seven followers.", "emotion": "deadpan",
+          "overlay": { "type": "text", "text": "47 FOLLOWERS", "style": { "top": 0.16, "size": 92 } } },
+        { "speaker": "david", "listener": "martin", "text": "Forty-six. I unfollowed him.", "emotion": "deadpan" },
+        { "speaker": "martin", "listener": "david", "text": "You were supposed to be on my side.", "emotion": "sad", "gesture": "hands_up" },
+        { "speaker": "david", "listener": "martin", "text": "You made me comment six times.", "emotion": "deadpan" },
+        { "speaker": "sandra", "listener": "martin", "text": "Are you selling what's in these boxes?", "emotion": "suspicious" },
+        { "speaker": "martin", "listener": "sandra", "text": "Yes. Online. Janet paid for the first lot.", "emotion": "innocent", "gesture": "shrug" },
+        { "speaker": "sandra", "listener": "martin", "text": "Did this lot come out of our account?", "emotion": "angry", "pauseAfter": 0.6, "pauseFixed": true },
+        { "speaker": "martin", "listener": "sandra", "look": "david", "text": "I was going to pay it back.", "emotion": "awkward" },
+        { "hold": 2.2, "sfx": "buzz",
+          "phone": { "type": "messages", "from": "Janet", "messages": ["Something's gone wrong with the next delivery. Premier Inn, Swindon. Now."], "buzz": true } },
+        { "speaker": "martin", "listener": "sandra", "text": "Oh, bugger.", "emotion": "shocked", "shot": "cu" },
+        { "speaker": "sandra", "listener": "martin", "text": "What's happened?", "emotion": "suspicious" }
+      ]
+    }
+  ],
+  "continuity": {
+    "references": ["a1-janet-transfer", "a1-first-lot", "a1-joint-account", "a1-premier-inn"],
+    "reveals": ["a1-garage-boxes", "a1-joint-account-stock", "a1-martin-tiktok", "a1-47-followers", "a1-boss-advice", "a1-selling-online", "a1-delivery-problem"],
+    "introduces": ["Sandra finds the stock in the garage", "Martin admits he's selling online and Janet paid for the first lot"]
+  },
+  "status": { "script": "approved", "approvedOn": "2026-12-06", "source": "Dylan's script (E05, pasted in chat 2026-12-06), converted line for line" }
+}
