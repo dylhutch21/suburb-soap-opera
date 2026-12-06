@@ -69,6 +69,7 @@ const resolveTarget = (name, self) => {
 };
 for (const id of ids) {
   performers[id] = new Performer(id, chars[id], tl.tracks[id], { startEmotion: tl.cast[id].startEmotion, resolveTarget });
+  if (q.get("expr")?.startsWith(id + ":")) performers[id].emotions = [{ t: -10, v: q.get("expr").split(":")[1] }]; // thumbnails: force a reaction face
   performers[id].restHeadLocal = chars[id].root.worldToLocal(heads[id].clone());
 }
 
@@ -106,10 +107,11 @@ function heldProp(name) {
   return g;
 }
 const director = new Director(camera, tl.shots, { heads, facing, scales, hints: env.cameraHints });
-const captions = new Captions(document.getElementById("captions"), tl.captions, tl.captionStyle);
+const thumbMode = q.has("badge"); // thumbnails: a clean frame with only the badge (no subtitles, episode pill or phone screens)
+const captions = new Captions(document.getElementById("captions"), thumbMode ? [] : tl.captions, tl.captionStyle);
 // timed graphics (episode indicator, meme text, confessional strap); ?badge=TEXT&variant=anchor adds a thumbnail label to stills
 const badge = q.get("badge") ? [{ type: "badge", text: q.get("badge"), variant: q.get("variant") || "anchor", from: -1, until: Infinity, fade: 0.001 }] : [];
-const overlays = new Overlays(stage, [...(tl.overlays || []), ...badge], { W, H });
+const overlays = new Overlays(stage, [...(thumbMode ? [] : tl.overlays || []), ...badge], { W, H });
 
 function renderAt(t) {
   if (!window.__engine?.freeCam) director.update(t); // freeCam: inspection tools drive the camera

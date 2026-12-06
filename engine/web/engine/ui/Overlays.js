@@ -96,7 +96,7 @@ export class Overlays {
       o.anim = { list: el.querySelector(".list"), body: el.querySelector(".body"), scroll: !!sc.scroll, buzz: !!sc.buzz };
     } else if (o.type === "badge") {
       el.classList.add(o.variant || "anchor");
-      Object.assign(el.style, { top: `${(st.top ?? 0.08) * H}px`, fontSize: `${st.size ?? 84}px` });
+      Object.assign(el.style, { top: `${(st.top ?? 0.68) * H}px`, fontSize: `${st.size ?? 84}px` }); // lower third: clear of faces, inside the profile grid's 3:4 crop
       el.textContent = o.text;
     }
     el.style.opacity = "0";

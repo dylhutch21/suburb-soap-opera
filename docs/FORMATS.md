@@ -88,7 +88,9 @@ Overlays are timed HTML layers (`web/engine/ui/Overlays.js`) inside the safe are
 
 ## Thumbnails
 
-Rendered with the video (`--thumb [seconds]` to redo): a cover frame plus a badge. Anchors get "SERIES 1 • EP 08". Confessionals get the character's name. Memes get optional `thumbnail.text`. Choose the frame with `thumbnail.at` and `thumbnail.scene`: a face mid-reaction, never a blank set.
+Rendered with the video (`--thumb [seconds]` to redo): a clean frame (no subtitles, episode pill or phone screens) plus a badge in the lower third, clear of faces and inside the profile grid's 3:4 crop. Anchors get "SERIES 1 • EP 08". Confessionals get the character's name. Memes get optional `thumbnail.text`.
+
+Anchors choose their own cover: a close-up of one character, given a shocked face. Who gets it rotates by episode (Sandra, Kevin, Martin, Doris, Janet, David, then round again; the first in that order with a close-up in the episode), so covers don't all show the same person. Override with `thumbnail.character` and `thumbnail.expression`, or pin an exact frame with `thumbnail.at` and `thumbnail.scene`.
 
 ## Captions
 

@@ -65,10 +65,31 @@ fs.mkdirSync(outDir, { recursive: true });
 const badgeText = kind === "anchor" ? exp.label : kind === "confessional" ? (item.thumbnail?.text || item.character).toUpperCase() : (item.thumbnail?.text || "");
 
 // thumbnails: a cover frame with the format's badge (anchor: SERIES 1 • EP 08; confessional: name; meme: optional short text)
+// Anchors pick their own cover unless thumbnail.at is set: a close-up of one character, shown with a shocked face.
+// Who gets the cover rotates by episode (THUMB_ROTATION), so it isn't always Martin; thumbnail.character / .expression override.
+const THUMB_ROTATION = ["sandra", "kevin", "martin", "doris", "janet", "david"];
+function pickCover() {
+  const cands = [];
+  for (const b of built) {
+    const tl = b.timeline, covered = (t) => (tl.overlays || []).some((o) => o.type === "phone" && t >= o.from - 0.1 && t <= o.until + 0.1);
+    for (const s of tl.shots) {
+      if (!["mcu", "cu", "xcu"].includes(s.type) || !s.target || s.end - s.start < 0.8) continue;
+      const t = +(s.start + Math.min(0.7, (s.end - s.start) / 2)).toFixed(2);
+      if (!covered(t)) cands.push({ b, t, who: s.target });
+    }
+  }
+  if (!cands.length) return null;
+  const want = item.thumbnail?.character, ep = item.meta?.episode ?? 1;
+  const order = want ? [want] : [...THUMB_ROTATION.slice((ep - 1) % THUMB_ROTATION.length), ...THUMB_ROTATION.slice(0, (ep - 1) % THUMB_ROTATION.length)];
+  for (const who of order) { const c = cands.filter((x) => x.who === who); if (c.length) return c[Math.floor(c.length * 0.6)]; } // a moment past the middle: the story has turned
+  return cands[0];
+}
 async function thumbnail(at) {
-  const sceneIx = item.thumbnail?.scene ? item.thumbnail.scene - 1 : 0, b = built.find((x) => x.k === sceneIx) || built[0];
-  const t = at ?? item.thumbnail?.at ?? Math.min(b.timeline.duration - 0.1, 1.2);
-  const q = badgeText ? `&badge=${encodeURIComponent(badgeText)}&variant=${kind === "pilot" ? "anchor" : kind}` : "";
+  const auto = at == null && item.thumbnail?.at == null && kind === "anchor" ? pickCover() : null;
+  const sceneIx = item.thumbnail?.scene ? item.thumbnail.scene - 1 : 0, b = auto?.b || built.find((x) => x.k === sceneIx) || built[0];
+  const t = auto?.t ?? at ?? item.thumbnail?.at ?? Math.min(b.timeline.duration - 0.1, 1.2);
+  const expr = auto ? `&expr=${auto.who}:${item.thumbnail?.expression || "shocked"}` : "";
+  const q = (badgeText ? `&badge=${encodeURIComponent(badgeText)}&variant=${kind === "pilot" ? "anchor" : kind}` : "") + expr;
   const [f] = await renderStills(b.timeline, [t], outDir, { query: q, ext: "jpg", names: [`${item.id}.jpg`] });
   return f;
 }
