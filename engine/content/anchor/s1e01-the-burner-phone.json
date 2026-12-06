@@ -17,7 +17,7 @@
         "sandra": { "character": "sandra", "seat": "driveRight", "emotion": "suspicious", "hold": { "right": "phone", "left": "sock" } },
         "martin": { "character": "martin", "seat": "driveLeft", "emotion": "innocent" }
       },
-      "shots": [ { "start": 0, "type": "insert", "target": "sockPhone" }, { "start": 1.5, "type": "wide" } ],
+      "openShots": [ { "start": 0, "type": "insert", "target": "sockPhone" } ], "openUntil": 1.5,
       "beats": [
         { "speaker": "sandra", "listener": "martin", "text": "Martin, why is there a burner phone on your car seat?", "emotion": "suspicious" },
         { "speaker": "martin", "listener": "sandra", "text": "It's my work phone. The spare one.", "emotion": "innocent", "gesture": "shrug" },
@@ -39,7 +39,6 @@
         "sandra": { "character": "sandra", "seat": "driveRight", "emotion": "suspicious", "hold": { "right": "phone", "left": "sock" } },
         "martin": { "character": "martin", "seat": "driveLeft", "emotion": "nervous" }
       },
-      "shotBase": "wide",
       "tail": 0.35,
       "beats": [
         { "speaker": "sandra", "listener": "martin", "text": "What's the pin code.", "emotion": "suspicious" },
@@ -74,5 +73,5 @@
       "Martin claims an 'open marriage' to camera: a joke, not story fact (approved 2026-12-05)"
     ]
   },
-  "status": {"script":"approved","approvedOn":"2026-12-05","source":"Dylan's final script (S1E1 Final Script.md), converted line for line"}
+  "status": {"script":"approved","approvedOn":"2026-12-05","source":"Dylan's final script (S1E1 Final Script.md), converted line for line","revised":"2026-12-06: series camera pattern (wide opener, speaker close-ups, orbiting two-shots), as E02"}
 }

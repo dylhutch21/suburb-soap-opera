@@ -82,6 +82,8 @@ Never "like and subscribe" stacks.
 
 ## Overlays and subtitles
 
+**Top safe zone:** TikTok's search bar and For You tabs cover the top 12% of the frame (about 230px of 1920). All readable text (episode tag, titles, meme overlays, phone screens) sits below it; `Overlays.js` clamps `indicator` and `text` overlays to it, whatever `top` a script sets.
+
 Overlays are timed HTML layers (`web/engine/ui/Overlays.js`) inside the safe area: `indicator` (episode pill, upper left), `text` (meme overlay), `strap` (confessional name) and `badge` (thumbnails). Captions are word-highlighted. Presets per format are in `series.json` → `formats.<kind>`: memes sit lower (0.70) under the overlay, confessionals at 0.72, anchors use the standard position.
 
 ## Thumbnails

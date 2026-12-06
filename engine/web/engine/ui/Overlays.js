@@ -7,7 +7,7 @@
 //              divider?, scroll?: true (scrolls up to older messages), buzz?: true (shakes as it vibrates) }
 //              or a booking confirmation: { type: "booking", title?: "My booking", lines: ["PREMIER INN · SWINDON", ...] }
 // Every overlay: { type, text, sub?, from, until, fade, style? }. Times in seconds; fade in and out over `fade`.
-const SAFE = { top: 0.05, side: 0.06, bottom: 0.2 }; // TikTok/Reels UI covers roughly the bottom fifth and the right edge
+const SAFE = { top: 0.12, side: 0.06, bottom: 0.2 }; // TikTok/Reels UI: the search bar and For You tabs cover the top ~12%, the caption and buttons the bottom fifth and right edge
 const clamp01 = (x) => Math.max(0, Math.min(1, x));
 
 const CSS = `
@@ -21,7 +21,7 @@ const CSS = `
 .ov-badge.anchor { background:#d8352a; } .ov-badge.confessional { background:#ffd83a; color:#111; } .ov-badge.meme { background:#111; }
 #captions { z-index: 5; } .ov-indicator { z-index: 4; }
 .ov-phone { inset:0; background:rgba(8,8,10,.62); display:flex; align-items:flex-start; justify-content:center; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif; }
-.ov-phone .body { margin-top:13%; width:64%; aspect-ratio: 9 / 19.2; background:#111; border-radius:96px; padding:16px; box-shadow:0 30px 80px rgba(0,0,0,.55), inset 0 0 0 4px #3a3b3f; }
+.ov-phone .body { margin-top:28%; width:64%; aspect-ratio: 9 / 19.2; background:#111; border-radius:96px; padding:16px; box-shadow:0 30px 80px rgba(0,0,0,.55), inset 0 0 0 4px #3a3b3f; }
 .ov-phone .scr { position:relative; width:100%; height:100%; background:#fff; border-radius:80px; overflow:hidden; }
 .ov-phone .island { position:absolute; top:22px; left:50%; transform:translateX(-50%); width:190px; height:56px; border-radius:28px; background:#000; z-index:2; }
 .ov-phone .sb { position:absolute; top:30px; left:58px; right:58px; display:flex; justify-content:space-between; font-weight:600; font-size:32px; color:#000; z-index:2; }
@@ -50,10 +50,10 @@ export class Overlays {
     const el = document.createElement("div"), st = o.style || {};
     el.className = `ov ov-${o.type}`;
     if (o.type === "indicator") {
-      Object.assign(el.style, { top: `${(st.top ?? SAFE.top + 0.005) * H}px`, left: `${(st.left ?? SAFE.side) * W}px`, fontSize: `${st.size ?? 34}px` });
+      Object.assign(el.style, { top: `${Math.max(st.top ?? 0, SAFE.top + 0.005) * H}px`, left: `${(st.left ?? SAFE.side) * W}px`, fontSize: `${st.size ?? 34}px` });
       el.textContent = o.text;
     } else if (o.type === "text") {
-      Object.assign(el.style, { top: `${(st.top ?? 0.14) * H}px`, fontSize: `${st.size ?? 74}px`, color: st.color ?? "#fff" });
+      Object.assign(el.style, { top: `${Math.max(st.top ?? 0.14, SAFE.top + 0.01) * H}px`, fontSize: `${st.size ?? 74}px`, color: st.color ?? "#fff" });
       el.textContent = o.text;
     } else if (o.type === "strap") {
       Object.assign(el.style, { top: `${(st.top ?? 0.6) * H}px` });

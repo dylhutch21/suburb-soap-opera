@@ -225,6 +225,17 @@ export async function buildTimeline(ep, { log = console.log } = {}) {
   const soleTarget = castIds.filter((id) => !ep.cast[id].spec.silent).length === 1 ? castIds.find((id) => !ep.cast[id].spec.silent) : undefined; // one-person scenes: shots without a target frame that person
   let shots = ep.shots ? ep.shots.map((s) => ({ ...(s.type !== "wide" && soleTarget ? { target: soleTarget } : {}), ...s, start: +(s.start ?? (s.at ?? 0) * duration).toFixed(3) })).sort((a, b) => a.start - b.start)
     : planShots(lines, duration, ep.beats.filter((b) => b.text), actions, { base: ep.shotBase, plan: ep.shotPlan });
+  if (!ep.shots && ep.openShots?.length) {
+    // hand-written opening shots (e.g. an insert of a prop), then the automatic plan takes over from "openUntil"
+    const until = ep.openUntil ?? 1.5;
+    // the plan's wide opener starts at "openUntil" and holds at least 2s; whatever was due to cut in during that time cuts in after it
+    const hold = until + 2.0;
+    const later = shots.filter((s) => s.end > hold + 0.4);
+    if (later.length) later[0] = { ...later[0], start: Math.max(later[0].start, hold) };
+    const rest = [{ start: until, type: "wide" }, ...later.filter((s, i) => !(i === 0 && s.type === "wide"))];
+    shots = [...ep.openShots.map((s) => ({ ...s, start: +(s.start ?? 0) })), ...rest];
+    shots.forEach((s, i) => { s.end = +(i < shots.length - 1 ? shots[i + 1].start : duration).toFixed(3); });
+  }
   if (ep.shots) shots.forEach((s, i) => { delete s.at; s.end = +(i < shots.length - 1 ? shots[i + 1].start : duration).toFixed(3); });
   if (!shots.length) shots = [{ start: 0, end: duration, type: "wide" }];
   const overlays = [...(ep.overlays || []), ...phoneOverlays].map((o) => ({ ...o, from: o.from ?? 0, until: o.until === "end" || o.until == null ? duration + 1 : o.until }));

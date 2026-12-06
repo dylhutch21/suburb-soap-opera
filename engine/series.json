@@ -135,7 +135,7 @@
         "format": "SERIES {series} • EP {episode}",
         "until": 4.0,
         "fade": 0.4,
-        "top": 0.055,
+        "top": 0.125,
         "left": 0.06,
         "size": 34
       },
