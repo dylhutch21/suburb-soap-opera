@@ -1,0 +1,85 @@
+{
+  "id": "s1e07-lip-oil",
+  "kind": "anchor",
+  "title": "Lip Oil",
+  "tags": {"absurdity": 4, "darkness": 4, "relatability": 7, "mechanism": "escalation", "dynamic": "Martin and Janet vs Sandra and Kevin", "subject": "secrets and lies", "hook": "discovery", "punchline": "reveal"},
+  "meta": {
+    "series": 1, "episode": 7, "arc": "arc1", "arcEpisode": 7,
+    "theme": "secrets", "conflict": "Inside Room 214: Martin and Janet's secret is a lip-oil dupe business, not an affair",
+    "hook": "discovery", "rehook": "They've sold fourteen grand's worth and made nothing", "payoff": "reveal", "cliffhanger": "financial discovery", "comedy": "anti-climax",
+    "question": "What are Martin and Janet hiding in Room 214?", "newQuestion": "Who is Bella, and where's the savings?",
+    "cta": { "type": "speculation", "text": "Kevin's got some explaining to do." }
+  },
+  "rules": { "maxProfanity": { "max": 2, "approvedBy": "Dylan, 2026-12-06 (E07 keeps Janet's two f-words)" } },
+  "scenes": [
+    { "environment": { "type": "hotelRoom" },
+      "openShots": [ { "start": 0, "type": "insert", "target": "tubes" }, { "start": 1.7, "type": "mcu", "target": "sandra", "other": "martin" } ], "openUntil": 3.9,
+      "cast": {
+        "martin": { "character": "martin", "seat": "left", "emotion": "nervous" },
+        "janet": { "character": "janet", "seat": "midLeft", "emotion": "sad" },
+        "sandra": { "character": "sandra", "seat": "midRight", "emotion": "shocked" },
+        "kevin": { "character": "kevin", "seat": "right", "emotion": "shocked" }
+      },
+      "beats": [
+        { "speaker": "sandra", "listener": "martin", "text": "I thought you were shagging Janet. You're selling fake lip oil?", "emotion": "shocked" },
+        { "speaker": "janet", "listener": "sandra", "text": "They're not fake, they're luxury dupes. We sell them on TikTok Shop.", "emotion": "sad", "gesture": "explain" },
+        { "speaker": "kevin", "listener": "janet", "text": "So you haven't slept with Martin?", "emotion": "happy" },
+        { "speaker": "janet", "listener": "kevin", "text": "No, Kevin. I've barely slept at all.", "emotion": "deadpan" },
+        { "speaker": "sandra", "listener": "martin", "text": "Then why the hotel? Why the burner phone?", "emotion": "suspicious" },
+        { "speaker": "martin", "listener": "sandra", "text": "The phone was for orders.", "emotion": "innocent", "gesture": "explain" },
+        { "speaker": "martin", "listener": "sandra", "text": "We packed and went on TikTok LIVE here so you wouldn't see us.", "emotion": "smug", "gesture": "shrug" },
+        { "speaker": "sandra", "listener": "martin", "text": "Sneaky bastards.", "emotion": "deadpan" }
+      ]
+    },
+    { "confessional": "martin",
+      "beats": [
+        { "text": "The trick in business is to find a product people use every day.", "emotion": "deadpan", "gesture": "explain" },
+        { "text": "Everyone's got lips.", "emotion": "deadpan", "gesture": "point" },
+        { "text": "It's practically a gold mine.", "emotion": "smug" }
+      ]
+    },
+    { "environment": { "type": "hotelRoom" },
+      "cast": {
+        "martin": { "character": "martin", "seat": "left", "emotion": "smug" },
+        "janet": { "character": "janet", "seat": "midLeft", "emotion": "sad" },
+        "sandra": { "character": "sandra", "seat": "midRight", "emotion": "suspicious" },
+        "kevin": { "character": "kevin", "seat": "right", "emotion": "smug" }
+      },
+      "beats": [
+        { "speaker": "martin", "listener": "sandra", "text": "We've sold fourteen grand's worth.", "emotion": "smug", "gesture": "explain" },
+        { "speaker": "sandra", "listener": "janet", "text": "And what did you make in profit?", "emotion": "suspicious" },
+        { "speaker": "janet", "listener": "sandra", "text": "Fuck all.", "emotion": "deadpan" },
+        { "speaker": "sandra", "listener": "martin", "text": "I'm glad you weren't shagging her.", "emotion": "sad" },
+        { "speaker": "sandra", "listener": "martin", "text": "You still lied to my face and spent our money.", "emotion": "angry", "gesture": "point" },
+        { "speaker": "martin", "listener": "sandra", "text": "We'll make it back, I promise.", "emotion": "nervous", "gesture": "hands_up" },
+        { "speaker": "kevin", "listener": "martin", "text": "Imagine nearly losing your wife over lip gloss. Pathetic.", "emotion": "happy", "gesture": "point" },
+        { "speaker": "martin", "listener": "kevin", "text": "It's lip oil, Kevin.", "emotion": "deadpan" }
+      ]
+    },
+    { "environment": { "type": "hotelRoom" },
+      "cast": {
+        "martin": { "character": "martin", "seat": "left", "emotion": "deadpan" },
+        "janet": { "character": "janet", "seat": "midLeft", "emotion": "innocent", "hold": { "right": "phone" } },
+        "sandra": { "character": "sandra", "seat": "midRight", "emotion": "suspicious" },
+        "kevin": { "character": "kevin", "seat": "right", "emotion": "smug" }
+      },
+      "beats": [
+        { "speaker": "janet", "listener": "sandra", "text": "Sandra, I'll pay you out of my half of the joint savings account.", "emotion": "innocent" },
+        { "hold": 2.0, "phone": { "type": "bank", "title": "Joint savings", "heading": "JANET & KEVIN", "balance": "£0.00", "balanceLabel": "Available balance" } },
+        { "speaker": "janet", "listener": "kevin", "text": "Kevin. Why is the savings account empty?", "emotion": "suspicious" },
+        { "speaker": "kevin", "listener": "janet", "text": "I moved it. Look, I'll show you.", "emotion": "nervous", "gesture": "hands_up" },
+        { "hold": 2.0, "sfx": "buzz",
+          "phone": { "type": "notification", "app": "Messages", "icon": "💬", "title": "Bella_VIP", "body": "Baby, did you send that £300? xx", "buzz": true } },
+        { "speaker": "janet", "listener": "kevin", "text": "Kevin. Who the fuck is Bella?", "emotion": "angry", "shot": "cu" },
+        { "hold": 1.2, "speaker": "kevin", "action": "stare", "shot": "cu", "emotion": "shocked" }
+      ]
+    }
+  ],
+  "thumbnail": { "character": "kevin", "expression": "shocked" },
+  "continuity": {
+    "references": ["a1-room-214", "a1-burner-phone", "a1-the-knock", "a1-damaged-stock", "a1-joint-account-stock", "a2-bella-300"],
+    "reveals": ["a1-lip-oil", "a1-tiktok-live", "a1-fourteen-grand", "a1-everyone-has-lips", "a1-janet-pays-back", "a2-zero-savings", "a2-bella-vip", "a2-bella-janet-sees"],
+    "introduces": ["Arc 1 answered: a lip-oil dupe business, not an affair", "Arc 2 opens: the savings are gone and Janet sees Bella's text"]
+  },
+  "status": { "script": "approved", "approvedOn": "2026-12-06", "source": "Dylan's script (E07, pasted in chat 2026-12-06), converted line for line. Dylan's call: keep Janet's two f-words." }
+}

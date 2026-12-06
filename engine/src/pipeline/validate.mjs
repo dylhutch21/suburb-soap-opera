@@ -22,7 +22,7 @@ const ENVIRONMENTS = {
   garden: ["bench", "benchLeft", "chair", "sofa", "sofaLeft", "armchair", "patio", "table", "fenceLeft", "fenceRight"],
   bedroom: ["bedLeft", "bedRight", "sofa", "armchair", "bedside", "bedFoot", "floor", "hotTubLeft", "hotTubRight"],
   kitchen: ["chairLeft", "chairRight", "chairSide", "sofa", "sofaLeft", "armchair", "worktop", "floor"],
-  confessional: ["confessional"], driveway: ["driveLeft", "driveRight", "scooter"], hotel: ["standLeft", "standRight"], audi: ["driver", "passenger"], garage: ["standLeft", "standRight", "standKid", "centre"], corridor: ["doorLeft", "doorRight", "inLeft", "inRight", "doorway", "behind", "threshold", "thresholdSide"], // options.set: martin | sandra | kevin | janet | doris
+  confessional: ["confessional"], driveway: ["driveLeft", "driveRight", "scooter"], hotel: ["standLeft", "standRight"], audi: ["driver", "passenger"], garage: ["standLeft", "standRight", "standKid", "centre"], corridor: ["doorLeft", "doorRight", "inLeft", "inRight", "doorway", "behind", "threshold", "thresholdSide"], hotelRoom: ["left", "midLeft", "midRight", "right"], // options.set: martin | sandra | kevin | janet | doris
 };
 const PROPS = { livingRoom: ["book"], bedroom: ["poo", "hotTub"], kitchen: ["dishwasher", "yoghurt", "phone", "burnerPhone"], garden: ["chainsaw", "flask", "border"], driveway: ["sockPhone"] }; // environment.options.props; each can be the target of an "insert" shot
 const ACTIONS = ["glitch", "stare"];                                            // human action beats

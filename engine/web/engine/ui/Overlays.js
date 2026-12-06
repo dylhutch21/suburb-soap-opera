@@ -55,6 +55,7 @@ const CSS = `
 .ov-phone .ph-label { position:absolute; left:50%; bottom:150px; transform:translateX(-50%); background:#fff; color:#111; font-size:48px; font-weight:800; letter-spacing:2px; padding:16px 30px; border-radius:20px; white-space:nowrap; opacity:0; }
 .ov-phone .ba-head { position:absolute; top:0; left:0; right:0; height:300px; background:#0f5a4a; color:#fff; display:flex; flex-direction:column; justify-content:flex-end; padding:0 0 34px 54px; }
 .ov-phone .ba-head .t { font-size:50px; font-weight:700; } .ov-phone .ba-head .s { font-size:30px; opacity:.8; letter-spacing:2px; margin-top:8px; font-weight:600; }
+.ov-phone .ba-bal { position:absolute; top:360px; left:54px; right:54px; } .ov-phone .ba-bal .l { font-size:30px; font-weight:700; color:#6b6f78; letter-spacing:2px; } .ov-phone .ba-bal .v { font-size:120px; font-weight:800; color:#111; letter-spacing:-2px; margin-top:6px; }
 .ov-phone .ba-day { position:absolute; top:340px; left:54px; font-size:30px; font-weight:700; color:#6b6f78; letter-spacing:2px; }
 .ov-phone .ba-rows { position:absolute; top:400px; left:30px; right:30px; display:flex; flex-direction:column; gap:20px; }
 .ov-phone .ba-row { display:flex; align-items:center; gap:26px; background:#f4f4f7; border-radius:34px; padding:34px 30px; font-size:42px; font-weight:700; color:#111; line-height:1.2; }
@@ -105,6 +106,7 @@ export class Overlays {
       const sc = o.screen, esc = (x) => String(x).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
       el.innerHTML = `<div class="body"><div class="scr"><div class="island"></div><div class="sb" style="color:#fff"><span>${esc(sc.clock || "9:41")}</span><span>▮▮▮ ▭</span></div>
         <div class="ba-head"><div class="t">${esc(sc.title || "Account")}</div>${sc.heading ? `<div class="s">${esc(sc.heading)}</div>` : ""}</div>
+        ${sc.balance != null ? `<div class="ba-bal"><div class="l">${esc(String(sc.balanceLabel || "Balance").toUpperCase())}</div><div class="v">${esc(sc.balance)}</div></div>` : ""}
         ${sc.day ? `<div class="ba-day">${esc(sc.day)}</div>` : ""}
         <div class="ba-rows">${(sc.lines || []).map((l) => `<div class="ba-row"><div class="ic">+</div><div>${esc(l)}</div></div>`).join("")}</div></div></div>`;
       o.anim = { list: null, body: el.querySelector(".body"), scroll: false, buzz: !!sc.buzz };

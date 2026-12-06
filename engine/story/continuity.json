@@ -747,6 +747,78 @@
       "approvedOn": "2026-12-06"
     },
     {
+      "id": "a1-tiktok-live",
+      "arc": "arc1",
+      "episode": "s1e07",
+      "status": "approved",
+      "fact": "The burner phone was for orders. Martin and Janet packed orders and went on TikTok LIVE in Room 214 so Sandra and Kevin wouldn't see.",
+      "knownBy": {
+        "sandra": "s1e07",
+        "kevin": "s1e07",
+        "janet": "s1e01",
+        "martin": "s1e01"
+      },
+      "audience": "s1e07",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a1-fourteen-grand",
+      "arc": "arc1",
+      "episode": "s1e07",
+      "status": "approved",
+      "fact": "They've sold £14,000 worth of lip oil and made no profit (\"Fuck all\").",
+      "knownBy": {
+        "sandra": "s1e07",
+        "kevin": "s1e07",
+        "janet": "s1e07",
+        "martin": "s1e07"
+      },
+      "audience": "s1e07",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a1-everyone-has-lips",
+      "arc": "arc1",
+      "episode": "s1e07",
+      "status": "approved",
+      "fact": "Martin's confessional: the trick is a product people use every day. Everyone's got lips; it's practically a gold mine.",
+      "knownBy": {
+        "martin": "s1e07"
+      },
+      "audience": "s1e07",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a1-janet-pays-back",
+      "arc": "arc1",
+      "episode": "s1e07",
+      "status": "approved",
+      "fact": "Janet offers to pay Sandra back out of her half of her and Kevin's joint savings.",
+      "knownBy": {
+        "sandra": "s1e07",
+        "kevin": "s1e07",
+        "janet": "s1e07",
+        "martin": "s1e07"
+      },
+      "audience": "s1e07",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a2-bella-janet-sees",
+      "arc": "arc2",
+      "episode": "s1e07",
+      "status": "approved",
+      "fact": "Janet finds her and Kevin's joint savings at £0. Kevin says he moved it and hands her his phone; Bella_VIP's \"Baby, did you send that £300? xx\" arrives while she's holding it. \"Who the fuck is Bella?\"",
+      "knownBy": {
+        "janet": "s1e07",
+        "kevin": "s1e07",
+        "sandra": "s1e07",
+        "martin": "s1e07"
+      },
+      "audience": "s1e07",
+      "approvedOn": "2026-12-06"
+    },
+    {
       "id": "a1-lip-oil",
       "arc": "arc1",
       "episode": "s1e07",
