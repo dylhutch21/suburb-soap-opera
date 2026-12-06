@@ -75,15 +75,15 @@ function sandra(room, scene) { // kitchen island, stool, a mug of tea she will n
 }
 
 function kevin(room, scene) { // white Audi on finance; he sits in it to feel important
-  const grey = "#2b2d31", trim = "#3b3e44";
+  const grey = "#4d5159", trim = "#5c6068";
   box(1.0, 0.18, 0.62, grey, [0, 0.2, 0], room);                           // seat base
   box(0.62, 0.95, 0.16, grey, [0, 0.75, -0.36], room, [-0.18, 0, 0]);      // seat back
   box(0.3, 0.22, 0.12, grey, [0, 1.35, -0.47], room, [-0.18, 0, 0]);       // headrest
   box(0.24, 0.6, 0.6, trim, [-0.6, 0.45, -0.05], room);                     // centre console
   cyl(0.03, 0.03, 0.2, "#111", [-0.6, 0.85, 0.1], room, 8);                 // gearstick
-  box(2.6, 1.8, 0.06, "#e9edf0", [1.15, 0.9, -0.3], room, [0, Math.PI / 2, 0]); // door (white bodywork)
+  box(2.6, 1.8, 0.06, "#e9edf0", [1.15, 0.9, -0.3], room, [0, Math.PI / 2, 0], false); // door (white bodywork)
   box(0.04, 0.55, 1.1, M("#a9d1ee", { transparent: true, opacity: 0.35 }), [1.1, 1.25, -0.1], room);   // side window
-  box(2.6, 0.08, 1.6, "#1f2124", [0, 1.85, -0.2], room);                    // roof lining
+  box(2.6, 0.08, 1.6, "#a3a5aa", [0, 1.85, -0.2], room, [0, 0, 0], false);  // roof lining (no shadow: light comes in through the glass)
   box(2.6, 0.05, 1.6, "#1c1d20", [0, 0.02, 0.2], room).castShadow = false; // footwell
   // steering wheel low in front (UK right-hand drive: wheel in front of the driver)
   const WX = 0.08, WY = 0.62, WZ = 0.5; // below his chin: the camera sits on the passenger-side dashboard
@@ -92,13 +92,45 @@ function kevin(room, scene) { // white Audi on finance; he sits in it to feel im
   const hub = cyl(0.035, 0.035, 0.06, "#1a1a1a", [WX, WY, WZ], room, 8); hub.rotation.set(Math.PI / 2 - 0.95, -0.25, 0);
   const badge = new THREE.Group(); badge.position.set(WX, WY + 0.005, WZ + 0.02); badge.rotation.set(-0.95, -0.25, 0); room.add(badge);
   for (let i = 0; i < 4; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.018, 0.004, 6, 14), M("#c9ced3")); r.position.x = (i - 1.5) * 0.026; badge.add(r); } // four rings
-  // outside: a sunny cul-de-sac through the back window
-  const outside = new THREE.Mesh(new THREE.PlaneGeometry(3, 2), new THREE.MeshBasicMaterial({ color: "#bfe3ff" }));
-  outside.position.set(0, 1.2, -1.2); room.add(outside);
-  box(3, 0.6, 0.05, "#9bbf7a", [0, 0.55, -1.15], room, [0, 0, 0], false);
-  box(0.9, 0.7, 0.05, "#c26a4a", [-0.7, 0.95, -1.12], room, [0, 0, 0], false); // a neighbour's house
-  box(0.04, 0.9, 1.4, "#111", [-1.05, 1.2, -0.1], room);                    // B-pillar
-  lights(scene, { keyI: 1.9, hemi: 1.15, bg: "#bfe3ff" });
+  // the rest of the cabin behind him: rear bench, parcel shelf, pillars, rear and side windows
+  const cab = "#555961", lining = "#a3a5aa";
+  box(1.5, 0.2, 0.55, cab, [0.1, 0.3, -1.05], room);                                     // rear bench
+  box(1.5, 0.62, 0.14, cab, [0.1, 0.68, -1.33], room, [-0.2, 0, 0]);                      // rear backrest
+  box(1.9, 0.05, 0.4, "#25272b", [0.1, 1.02, -1.62], room);                               // parcel shelf
+  box(2.4, 0.06, 2.2, lining, [0.1, 1.86, -0.55], room, [0, 0, 0], false);                // roof lining, front to back
+  // rear of the cabin: a light-grey panel with the rear window cut out of it, so the wall outside is framed by the car
+  const RZ = -1.7, wx0 = -0.75, wx1 = 0.95, wy0 = 1.12, wy1 = 1.72;
+  box(2.6, wy0, 0.06, lining, [0.1, wy0 / 2, RZ], room, [0, 0, 0], false);           // below the window (parcel shelf back)
+  box(2.6, 1.9 - wy1, 0.06, lining, [0.1, (wy1 + 1.9) / 2, RZ], room, [0, 0, 0], false);           // above it
+  box(wx0 + 1.2, wy1 - wy0, 0.06, lining, [(-1.2 + wx0) / 2, (wy0 + wy1) / 2, RZ], room, [0, 0, 0], false); // C-pillar, left
+  box(1.4 - wx1, wy1 - wy0, 0.06, lining, [(wx1 + 1.4) / 2, (wy0 + wy1) / 2, RZ], room, [0, 0, 0], false);  // C-pillar, right
+  for (const [w, h, x, y] of [[wx1 - wx0 + 0.08, 0.05, (wx0 + wx1) / 2, wy0], [wx1 - wx0 + 0.08, 0.05, (wx0 + wx1) / 2, wy1], [0.05, wy1 - wy0, wx0, (wy0 + wy1) / 2], [0.05, wy1 - wy0, wx1, (wy0 + wy1) / 2]])
+    box(w, h, 0.08, "#1a1b1e", [x, y, RZ + 0.02], room, [0, 0, 0], false);                          // black window seal
+  box(wx1 - wx0, wy1 - wy0, 0.02, M("#a9c7d8", { transparent: true, opacity: 0.18 }), [(wx0 + wx1) / 2, (wy0 + wy1) / 2, RZ - 0.01], room, [0, 0, 0], false); // glass
+  for (const x of [-0.45, 0.65]) box(0.3, 0.2, 0.12, cab, [x, wy0 + 0.04, RZ + 0.2], room);       // rear headrests, just showing in the window
+  box(0.05, 0.55, 0.75, M("#a9c7d8", { transparent: true, opacity: 0.22 }), [1.14, 1.3, -1.05], room, [0, 0, 0], false); // rear side window
+  box(0.05, 0.75, 1.3, cab, [1.13, 0.37, -1.05], room, [0, 0, 0], false);                    // rear door card below the window
+  box(2.6, 0.05, 1.2, "#2a2c30", [0.1, 0.02, -1.15], room, [0, 0, 0], false);                 // rear floor
+  box(0.06, 1.9, 1.4, cab, [-1.2, 0.95, -1.05], room, [0, 0, 0], false);                    // passenger-side rear door
+  box(0.06, 0.9, 0.12, lining, [1.15, 1.35, -0.6], room);                                 // B-pillar
+  box(0.06, 0.6, 1.4, "#e9edf0", [1.16, 0.62, -1.05], room, [0, 0, 0], false);            // rear door (white bodywork, inside panel)
+  box(0.05, 0.6, 1.3, cab, [1.12, 0.62, -1.05], room);
+  // outside: parked on the drive against the house, so the brick wall fills the rear window
+  const r = rng(77), brick = canvasTex(512, 512, (g, w, h) => {
+    g.fillStyle = "#b9afa2"; g.fillRect(0, 0, w, h);
+    const bw = 64, bh = 24, cols = ["#6f3328", "#7b3a2d", "#622c23", "#83412f"];
+    for (let y = 0, row = 0; y < h; y += bh + 4, row++) for (let x = (row % 2) * -bw / 2; x < w; x += bw + 4) {
+      g.fillStyle = cols[Math.floor(r() * cols.length)]; g.fillRect(x, y, bw, bh);
+    }
+  });
+  brick.wrapS = brick.wrapT = THREE.RepeatWrapping; brick.repeat.set(3, 2);
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(6, 4), new THREE.MeshLambertMaterial({ map: brick }));
+  wall.position.set(0.2, 1.4, -2.6); room.add(wall);
+  const side = new THREE.Mesh(new THREE.PlaneGeometry(4, 4), new THREE.MeshLambertMaterial({ map: brick }));
+  side.position.set(2.2, 1.4, -0.8); side.rotation.y = -Math.PI / 2; room.add(side);
+  box(0.9, 0.08, 0.1, "#e8e3d8", [0.6, 2.05, -2.55], room, [0, 0, 0], false);             // window sill on the house wall
+  const dome = new THREE.PointLight("#fff1dc", 1.4, 3.2, 1.4); dome.position.set(0.2, 1.65, -0.8); room.add(dome); // cabin light: the back seats read
+  lights(scene, { keyI: 1.9, hemi: 1.15, bg: "#8a8f96" });
   return { seat: { position: new THREE.Vector3(0, 0.29, 0), rotationY: 0 },
     wide: { position: [-0.62, 1.08, 1.75], look: [0.02, 0.9, 0], fov: 44 } };
 }

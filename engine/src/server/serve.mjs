@@ -6,7 +6,7 @@ import { pathToFileURL } from "node:url";
 import { paths, SERVER_PORT } from "../config.mjs";
 
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".wav": "audio/wav", ".png": "image/png", ".css": "text/css", ".srt": "text/plain" };
-const MOUNTS = [["/vendor/three/", paths.three], ["/build/", paths.build], ["/", paths.web]];
+const MOUNTS = [["/vendor/three/", paths.three], ["/build/", paths.build], ["/assets/", path.join(paths.web, "..", "assets")], ["/", paths.web]];
 
 export function startServer(port = Number(process.env.PORT || SERVER_PORT)) {
   const server = http.createServer((req, res) => {

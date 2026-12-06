@@ -122,6 +122,7 @@ function renderAt(t) {
 }
 
 window.THREE = THREE;
+await Promise.all([...stage.querySelectorAll("img")].map((i) => i.decode().catch(() => {}))); // overlay photos are loaded before any frame is captured
 const camQ = q.get("cam")?.split(",").map(Number); // inspection: ?cam=x,y,z,lx,ly,lz,fov
 window.__engine = {
   freeCam: camQ ? { pos: camQ.slice(0, 3), look: camQ.slice(3, 6), fov: camQ[6] || 40 } : null,

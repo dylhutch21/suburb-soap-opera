@@ -385,15 +385,101 @@
     {
       "id": "a1-premier-inn",
       "arc": "arc1",
-      "episode": null,
+      "episode": "s1e03",
       "status": "canon",
       "fact": "Martin and Janet are caught secretly meeting at a Premier Inn in Swindon; it looks like an affair. It is the 'same place' from Janet's Friday text (s1e01).",
-      "episodeNote": "the Friday meeting set up in s1e01; exact episode within E02–E06 not yet set",
       "knownBy": {
         "martin": "s1e01",
-        "janet": "s1e01"
+        "janet": "s1e01",
+        "doris": "s1e02",
+        "sandra": "s1e03",
+        "kevin": "s1e03"
       },
-      "audience": null
+      "audience": "s1e03"
+    },
+    {
+      "id": "a1-three-fridays",
+      "arc": "arc1",
+      "episode": "s1e03",
+      "status": "approved",
+      "fact": "Martin and Janet meet at the Premier Inn, Swindon, every Friday; Doris has photos of the last three Fridays (same entrance, different outfits). Martin admits the Fridays but says 'what we do in that room is private'.",
+      "knownBy": {
+        "martin": "s1e01",
+        "janet": "s1e01",
+        "doris": "s1e03",
+        "sandra": "s1e03",
+        "kevin": "s1e03"
+      },
+      "audience": "s1e03",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a1-gym-lie",
+      "arc": "arc1",
+      "episode": "s1e03",
+      "status": "approved",
+      "fact": "Martin told Sandra he was at the gym on Fridays.",
+      "knownBy": {
+        "martin": "s1e01",
+        "sandra": "s1e03"
+      },
+      "audience": "s1e03",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a1-kevin-knows",
+      "arc": "arc1",
+      "episode": "s1e03",
+      "status": "approved",
+      "fact": "Kevin learns from Doris's photos that Janet has been meeting Martin at the Premier Inn.",
+      "knownBy": {
+        "kevin": "s1e03",
+        "doris": "s1e03",
+        "sandra": "s1e03",
+        "martin": "s1e03"
+      },
+      "audience": "s1e03",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a1-joint-account",
+      "arc": "arc1",
+      "episode": "s1e03",
+      "status": "approved",
+      "fact": "Martin and Sandra have a joint account; Martin says it 'also has my money in it'.",
+      "knownBy": {
+        "martin": "s1e01",
+        "sandra": "s1e01"
+      },
+      "audience": "s1e03",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a1-janet-transfer",
+      "arc": "arc1",
+      "episode": "s1e03",
+      "status": "approved",
+      "fact": "Today Janet paid money into Martin and Sandra's joint account (incoming transfer from Janet). Sandra sees it. (Fair clue for the lip-oil answer.)",
+      "knownBy": {
+        "janet": "s1e03",
+        "martin": "s1e03",
+        "sandra": "s1e03"
+      },
+      "audience": "s1e03",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a1-corsa-bin-bag",
+      "arc": "arc1",
+      "episode": "s1e03",
+      "status": "approved",
+      "fact": "Martin's Corsa has a bin bag where the back window should be; Kevin's Audi has heated seats (Kevin's confessional).",
+      "knownBy": {
+        "kevin": "s1e03",
+        "martin": "s1e01"
+      },
+      "audience": "s1e03",
+      "approvedOn": "2026-12-06"
     },
     {
       "id": "a1-lip-oil",

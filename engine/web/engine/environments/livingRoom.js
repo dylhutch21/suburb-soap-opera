@@ -1,7 +1,10 @@
 // Reusable low-poly living room. build() returns seat anchors + camera hints.
 // Options: { props: ["book"] } puts a cheap "Dominate Your Cat" paperback on the coffee table, Martin's end (insert shot).
+//          { scooter: true } parks Doris's mobility scooter left of the sofa (seat "scooter");
+//          { standing: true } adds standing marks: "standBack" (behind the armchair) and "standRight".
 import * as THREE from "three";
 import { rng, lerp } from "../util/math.js";
+import { scooter } from "../props/scooter.js";
 
 const M = (color, o = {}) => new THREE.MeshLambertMaterial({ color, flatShading: true, ...o });
 function box(w, h, d, color, pos, rot = [0, 0, 0], parent) {
@@ -74,6 +77,7 @@ export function build(scene, opts = {}) {
   }
   // walls + skirting
   box(W, H, 0.1, o.wall, [0, H / 2, D0 - 0.05], [0, 0, 0], room).castShadow = false;
+  box(W + 0.2, 0.08, D1 - D0, new THREE.MeshBasicMaterial({ color: "#d8cdb8" }), [0, H + 0.04, (D0 + D1) / 2], [0, 0, 0], room).castShadow = false; // ceiling (casts no shadow, so the sun still reaches the room)
   box(0.1, H, D1 - D0, o.wallSide, [-W / 2 - 0.05, H / 2, (D0 + D1) / 2], [0, 0, 0], room).castShadow = false;
   box(0.1, H, D1 - D0, o.wallSide, [W / 2 + 0.05, H / 2, (D0 + D1) / 2], [0, 0, 0], room).castShadow = false;
   box(W, 0.12, 0.04, o.skirting, [0, 0.06, D0 + 0.02], [0, 0, 0], room);
@@ -156,9 +160,20 @@ export function build(scene, opts = {}) {
   scene.background = new THREE.Color("#2a2220");
   scene.fog = new THREE.Fog("#c8b79a", 7, 14);
 
+  const extra = {};
+  if (o.scooter) { // Doris parked on her scooter between the sofa and the armchair, facing the room
+    const rot = -0.12, sc = scooter(room, [0.2, 0, -1.4], { rotY: rot });
+    extra.scooter = { position: new THREE.Vector3(0, sc.seatTop, -0.14).applyAxisAngle(new THREE.Vector3(0, 1, 0), rot).add(sc.group.position), rotationY: rot };
+  }
+  if (o.standing) { // standing marks; "floor" plants the feet (app.js grounds standing characters to it)
+    extra.standBack = { position: new THREE.Vector3(1.25, 0.6, -1.5), rotationY: -0.45, legs: "stand", floor: 0 };
+    extra.standRight = { position: new THREE.Vector3(1.62, 0.6, 0.05), rotationY: -0.95, legs: "stand", floor: 0 };
+  }
+
   return {
     root: room,
     seats: {
+      ...extra,
       sofa: seatAnchor(s.group, 0.31, s.seatTop), sofaLeft: seatAnchor(s.group, -0.31, s.seatTop),
       armchair: seatAnchor(a.group, 0, a.seatTop),
       rug: { position: new THREE.Vector3(0.05, 0.018, 0.62), rotationY: 0 },          // cat spot: on the rug in front of the table

@@ -1,0 +1,74 @@
+{
+  "id": "s1e03-three-fridays",
+  "kind": "anchor",
+  "title": "Three Fridays",
+  "tags": {"absurdity": 4, "darkness": 4, "relatability": 7, "mechanism": "escalation", "dynamic": "Martin vs Sandra", "subject": "secrets and lies", "hook": "discovery", "punchline": "reveal"},
+  "meta": {
+    "series": 1, "episode": 3, "arc": "arc1", "arcEpisode": 3,
+    "theme": "secrets", "conflict": "Doris's photos put Martin and Janet at the Premier Inn every Friday",
+    "hook": "discovery", "rehook": "Doris: two more Fridays of photos",
+    "payoff": "confession", "cliffhanger": "financial discovery", "comedy": "deadpan",
+    "question": "What do Doris's photos show?", "newQuestion": "Why is Janet paying Martin?",
+    "cta": { "type": "speculation", "text": "Affair or something worse?" }
+  },
+  "scenes": [
+    { "environment": { "type": "livingRoom", "options": { "scooter": true, "standing": true, "wide": { "position": [-0.08, 1.4, 4.8], "look": [-0.08, 0.95, -0.8], "fov": 44 } } },
+      "openShots": [ { "start": 0, "type": "wide" } ], "openUntil": "phone",
+      "cast": {
+        "martin": { "character": "martin", "seat": "armchair", "emotion": "nervous" },
+        "sandra": { "character": "sandra", "seat": "sofa", "emotion": "shocked" },
+        "kevin": { "character": "kevin", "seat": "sofaLeft", "emotion": "shocked" },
+        "doris": { "character": "doris", "seat": "scooter", "emotion": "smug", "hold": { "right": "phone" } }
+      },
+      "beats": [
+        { "speaker": "doris", "listener": "sandra", "text": "That's your husband. That's Janet.", "emotion": "smug", "pauseAfter": 0.8, "pauseFixed": true,
+          "phone": { "type": "photo", "photos": [ { "image": "photos/s1e03-friday-1.png" } ] } },
+        { "speaker": "sandra", "listener": "martin", "text": "Why the fuck are you at a hotel with Kevin's wife?", "emotion": "angry", "gesture": "point" },
+        { "speaker": "martin", "listener": "sandra", "text": "It was a legitimate business deal.", "emotion": "innocent", "gesture": "explain" },
+        { "speaker": "kevin", "listener": "martin", "text": "In a double room?", "emotion": "suspicious" },
+        { "speaker": "kevin", "listener": "sandra", "text": "Is that my Janet?", "emotion": "shocked" },
+        { "speaker": "sandra", "listener": "kevin", "text": "How many Janets have you got?", "emotion": "deadpan" },
+        { "speaker": "kevin", "listener": "sandra", "text": "She turned down a lift in my lovely new Audi.", "emotion": "sad", "gesture": "explain" },
+        { "speaker": "kevin", "listener": "sandra", "text": "Please tell me she didn't get in his horrible old Corsa.", "emotion": "sad" }
+      ]
+    },
+    { "confessional": "kevin",
+      "beats": [
+        { "text": "I've got heated seats.", "emotion": "angry" },
+        { "text": "He's got a bin bag where the back window should be.", "emotion": "angry", "gesture": "explain" },
+        { "text": "If she's going to leave me, it better not be for that cheap bastard.", "emotion": "angry", "gesture": "point" }
+      ]
+    },
+    { "environment": { "type": "livingRoom", "options": { "scooter": true, "standing": true, "wide": { "position": [-0.08, 1.4, 4.8], "look": [-0.08, 0.95, -0.8], "fov": 44 } } },
+      "openShots": [ { "start": 0, "type": "wide" } ], "openUntil": "phone",
+      "cast": {
+        "martin": { "character": "martin", "seat": "armchair", "emotion": "nervous" },
+        "sandra": { "character": "sandra", "seat": "sofa", "emotion": "suspicious" },
+        "kevin": { "character": "kevin", "seat": "sofaLeft", "emotion": "angry" },
+        "doris": { "character": "doris", "seat": "scooter", "emotion": "smug", "hold": { "right": "phone" } }
+      },
+      "beats": [
+        { "speaker": "doris", "listener": "sandra", "text": "That's last Friday. I've got the two before that as well.", "emotion": "smug", "pauseAfter": 0.8, "pauseFixed": true,
+          "phone": { "type": "photo", "photos": [ { "image": "photos/s1e03-friday-2.png", "label": "ONE WEEK EARLIER" }, { "image": "photos/s1e03-friday-3.png", "label": "TWO WEEKS EARLIER" } ] } },
+        { "speaker": "sandra", "listener": "martin", "text": "Three Fridays. You told me you were at the gym.", "emotion": "angry" },
+        { "speaker": "martin", "listener": "sandra", "text": "Regular meetings are completely normal in business.", "emotion": "smug", "gesture": "shrug" },
+        { "speaker": "kevin", "listener": "doris", "text": "What's he got that I haven't?", "emotion": "sad", "gesture": "hands_up" },
+        { "speaker": "doris", "listener": "kevin", "text": "Hair, you bald muppet.", "emotion": "deadpan" },
+        { "speaker": "sandra", "listener": "martin", "text": "Have you been meeting Janet there every Friday?", "emotion": "suspicious", "pauseAfter": 0.9, "pauseFixed": true },
+        { "speaker": "martin", "listener": "sandra", "text": "Yes. But what we do in that room is private.", "emotion": "awkward", "gesture": "hands_up" },
+        { "speaker": "sandra", "listener": "martin", "text": "And am I paying for it?", "emotion": "angry" },
+        { "speaker": "martin", "listener": "sandra", "text": "The joint account also has my money in it.", "emotion": "innocent", "gesture": "shrug" },
+        { "hold": 2.5, "sfx": "buzz",
+          "phone": { "type": "bank", "title": "Joint account", "heading": "RECENT ACTIVITY", "day": "TODAY", "lines": ["Incoming transfer from Janet"] } },
+        { "speaker": "sandra", "listener": "martin", "text": "Martin. Why is Janet paying you?", "emotion": "suspicious" },
+        { "hold": 2.0, "speaker": "martin", "action": "stare", "shot": "mcu", "emotion": "nervous" }
+      ]
+    }
+  ],
+  "continuity": {
+    "references": ["a1-double-room", "a1-doris-photos", "a1-kevin-friday"],
+    "reveals": ["a1-premier-inn", "a1-three-fridays", "a1-gym-lie", "a1-kevin-knows", "a1-joint-account", "a1-janet-transfer", "a1-corsa-bin-bag"],
+    "introduces": ["Kevin learns about Martin and Janet", "Janet pays money into Martin and Sandra's joint account"]
+  },
+  "status": { "script": "approved", "approvedOn": "2026-12-06", "source": "Dylan's script (E03, pasted in chat 2026-12-06), converted line for line" }
+}

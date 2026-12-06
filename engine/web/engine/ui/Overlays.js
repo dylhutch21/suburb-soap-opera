@@ -38,12 +38,20 @@ const CSS = `
 .ov-phone .bk-card .l { font-size:46px; font-weight:700; color:#111; letter-spacing:1px; line-height:1.15; }
 .ov-phone .bk-card .l:first-child { color:#2b2f6b; }
 .ov-phone .bk-card hr { border:none; border-top:3px dashed #c9c9d1; margin:0; }
+.ov-phone .ph-img { position:absolute; top:110px; left:0; width:100%; height:62%; object-fit:contain; opacity:0; } /* whole photo in the upper screen, clear of the subtitles */
+.ov-phone .ph-label { position:absolute; left:50%; bottom:150px; transform:translateX(-50%); background:#fff; color:#111; font-size:48px; font-weight:800; letter-spacing:2px; padding:16px 30px; border-radius:20px; white-space:nowrap; opacity:0; }
+.ov-phone .ba-head { position:absolute; top:0; left:0; right:0; height:300px; background:#0f5a4a; color:#fff; display:flex; flex-direction:column; justify-content:flex-end; padding:0 0 34px 54px; }
+.ov-phone .ba-head .t { font-size:50px; font-weight:700; } .ov-phone .ba-head .s { font-size:30px; opacity:.8; letter-spacing:2px; margin-top:8px; font-weight:600; }
+.ov-phone .ba-day { position:absolute; top:340px; left:54px; font-size:30px; font-weight:700; color:#6b6f78; letter-spacing:2px; }
+.ov-phone .ba-rows { position:absolute; top:400px; left:30px; right:30px; display:flex; flex-direction:column; gap:20px; }
+.ov-phone .ba-row { display:flex; align-items:center; gap:26px; background:#f4f4f7; border-radius:34px; padding:34px 30px; font-size:42px; font-weight:700; color:#111; line-height:1.2; }
+.ov-phone .ba-row .ic { flex:none; width:80px; height:80px; border-radius:50%; background:#1d9a6c; color:#fff; font-size:54px; display:flex; align-items:center; justify-content:center; }
 `;
 
 export class Overlays {
   constructor(stage, items = [], { W = 1080, H = 1920 } = {}) {
     if (!document.getElementById("ov-css")) { const st = document.createElement("style"); st.id = "ov-css"; st.textContent = CSS; document.head.appendChild(st); }
-    this.items = items.map((o) => ({ fade: 0.25, from: 0, until: Infinity, ...o, el: this.make(o, W, H) }));
+    this.items = items.map((o) => { const el = this.make(o, W, H); return { fade: 0.25, from: 0, until: Infinity, ...o, el }; }); // make() first: it sets o.anim, which the copy must carry
     for (const o of this.items) stage.appendChild(o.el);
   }
   make(o, W, H) {
@@ -65,6 +73,19 @@ export class Overlays {
       el.innerHTML = `<div class="body"><div class="scr"><div class="island"></div><div class="sb" style="color:#fff"><span>${esc(sc.clock || "9:41")}</span><span>▮▮▮ ▭</span></div>
         <div class="bk-head">${esc(sc.title || "My booking")}</div>
         <div class="bk-card">${(sc.lines || []).map((l, i) => `${i ? "<hr>" : ""}<div class="l">${esc(l)}</div>`).join("")}</div></div></div>`;
+      o.anim = { list: null, body: el.querySelector(".body"), scroll: false, buzz: !!sc.buzz };
+    } else if (o.type === "phone" && o.screen?.type === "photo") {
+      // a photo (or several, shown one after another, evenly across the overlay), full screen, with an optional label
+      const sc = o.screen, esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+      el.innerHTML = `<div class="body"><div class="scr" style="background:#000"><div class="island"></div><div class="sb" style="color:#fff"><span>${esc(sc.clock || "9:41")}</span><span>▮▮▮ ▭</span></div>
+        ${(sc.photos || []).map((p) => `<img class="ph-img" src="/assets/${esc(p.image)}">${p.label ? `<div class="ph-label">${esc(p.label)}</div>` : '<div class="ph-label" style="display:none"></div>'}`).join("")}</div></div>`;
+      o.anim = { list: null, body: el.querySelector(".body"), scroll: false, buzz: !!sc.buzz, photos: [...el.querySelectorAll(".ph-img")].map((img, i) => [img, el.querySelectorAll(".ph-label")[i]]) };
+    } else if (o.type === "phone" && o.screen?.type === "bank") {
+      const sc = o.screen, esc = (x) => String(x).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+      el.innerHTML = `<div class="body"><div class="scr"><div class="island"></div><div class="sb" style="color:#fff"><span>${esc(sc.clock || "9:41")}</span><span>▮▮▮ ▭</span></div>
+        <div class="ba-head"><div class="t">${esc(sc.title || "Account")}</div>${sc.heading ? `<div class="s">${esc(sc.heading)}</div>` : ""}</div>
+        ${sc.day ? `<div class="ba-day">${esc(sc.day)}</div>` : ""}
+        <div class="ba-rows">${(sc.lines || []).map((l) => `<div class="ba-row"><div class="ic">+</div><div>${esc(l)}</div></div>`).join("")}</div></div></div>`;
       o.anim = { list: null, body: el.querySelector(".body"), scroll: false, buzz: !!sc.buzz };
     } else if (o.type === "phone") {
       const sc = o.screen || {}, esc = (x) => String(x).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
@@ -89,6 +110,10 @@ export class Overlays {
       if (o.anim) { // phone: scroll up to older messages, and/or vibrate as it arrives
         const u = t - o.from;
         if (o.anim.scroll) { const k = Math.min(1, Math.max(0, (u - 0.15) / 0.7)), e = 1 - Math.pow(1 - k, 3); o.anim.list.style.transform = `translateY(${(-420 * (1 - e)).toFixed(1)}px)`; }
+        if (o.anim.photos?.length) { // one photo at a time, evenly across the overlay
+          const n = o.anim.photos.length, span = Math.max(0.1, (o.until - o.from) / n), k = Math.min(n - 1, Math.max(0, Math.floor(u / span)));
+          o.anim.photos.forEach(([img, lab], i) => { img.style.opacity = i === k ? "1" : "0"; if (lab) lab.style.opacity = i === k ? "1" : "0"; });
+        }
         if (o.anim.buzz) { const on = (u >= 0 && u < 0.38) || (u >= 0.55 && u < 0.93); o.anim.body.style.transform = on ? `translateX(${(Math.sin(u * 190) * 7).toFixed(1)}px) rotate(${(Math.sin(u * 150) * 0.6).toFixed(2)}deg)` : "none"; }
       }
     }

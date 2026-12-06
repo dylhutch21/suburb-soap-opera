@@ -151,7 +151,7 @@ export async function buildTimeline(ep, { log = console.log } = {}) {
     const at = +t.toFixed(3);
     if (b.action && speaker) {
       if (b.action === "glitch") tracks[speaker].glitch.push({ t: at, freeze: b.freeze ?? 1, glitch: b.glitch ?? 1.3, settle: b.settle ?? 0.45, tilt: b.tilt ?? 0.75 });
-      else tracks[speaker].gesture.push({ t: at, name: b.action, hold: Math.max(0.3, d - 0.35) }); // e.g. Brian hisses during a held beat
+      else if (b.action !== "stare") tracks[speaker].gesture.push({ t: at, name: b.action, hold: Math.max(0.3, d - 0.35) }); // "stare": hold still, camera on them // e.g. Brian hisses during a held beat
       actions.push({ index: i, action: b.action, speaker, listener, start: at, end: +(t + d).toFixed(3), shot: b.shot ?? (silent.includes(speaker) ? "cu" : undefined), shotTarget: b.shotTarget, shotDelay: b.shotDelay ?? 0 });
     }
     // "phone": a full-screen phone graphic over this beat (and its pause), e.g. a message arriving or being read out
@@ -227,12 +227,13 @@ export async function buildTimeline(ep, { log = console.log } = {}) {
     : planShots(lines, duration, ep.beats.filter((b) => b.text), actions, { base: ep.shotBase, plan: ep.shotPlan });
   if (!ep.shots && ep.openShots?.length) {
     // hand-written opening shots (e.g. an insert of a prop), then the automatic plan takes over from "openUntil"
-    const until = ep.openUntil ?? 1.5;
+    const until = ep.openUntil === "phone" ? (phoneOverlays[0]?.until ?? 1.5) : (ep.openUntil ?? 1.5); // "phone": once the opening phone screen goes
     // the plan's wide opener starts at "openUntil" and holds at least 2s; whatever was due to cut in during that time cuts in after it
     const hold = until + 2.0;
     const later = shots.filter((s) => s.end > hold + 0.4);
     if (later.length) later[0] = { ...later[0], start: Math.max(later[0].start, hold) };
-    const rest = [{ start: until, type: "wide" }, ...later.filter((s, i) => !(i === 0 && s.type === "wide"))];
+    const opensWide = ep.openShots.at(-1).type === "wide"; // an opening wide just carries on
+    const rest = [...(opensWide ? [] : [{ start: until, type: "wide" }]), ...later.filter((s, i) => !(i === 0 && s.type === "wide"))];
     shots = [...ep.openShots.map((s) => ({ ...s, start: +(s.start ?? 0) })), ...rest];
     shots.forEach((s, i) => { s.end = +(i < shots.length - 1 ? shots[i + 1].start : duration).toFixed(3); });
   }
@@ -254,7 +255,7 @@ export async function buildTimeline(ep, { log = console.log } = {}) {
     tracks[id].hold = {};
     for (const [hand, prop] of Object.entries(h)) tracks[id].hold[hand === "left" ? 1 : -1] = HOLD_POSES[prop] || HOLD_POSES.default;
   }
-  const captions = buildCaptions(lines, ep.captions || {});
+  const captions = ep.captions?.off ? [] : buildCaptions(lines, ep.captions || {}); // "captions": { "off": true } for staging stills
   fs.writeFileSync(path.join(outDir, "captions.srt"), toSRT(captions));
 
   const timeline = {

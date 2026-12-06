@@ -1,0 +1,137 @@
+{
+  "id": "s1e03-friday-photo",
+  "kind": "anchor",
+  "title": "Doris's Friday photos (source for assets/photos/s1e03-friday-*.png)",
+  "meta": {
+    "series": 1,
+    "episode": 3,
+    "arc": "arc1",
+    "arcEpisode": 3,
+    "hook": "discovery",
+    "payoff": "reveal",
+    "cliffhanger": "witness",
+    "question": "-",
+    "newQuestion": "-",
+    "rehook": "-",
+    "cta": {
+      "type": "follow",
+      "text": "-"
+    },
+    "indicator": false
+  },
+  "scenes": [
+    {
+      "environment": {
+        "type": "hotel"
+      },
+      "captions": {
+        "off": true
+      },
+      "shotBase": "wide",
+      "cast": {
+        "martin": {
+          "character": "martin",
+          "seat": "standLeft",
+          "emotion": "smug"
+        },
+        "janet": {
+          "character": "janet",
+          "seat": "standRight",
+          "emotion": "happy"
+        }
+      },
+      "beats": [
+        {
+          "speaker": "janet",
+          "listener": "martin",
+          "text": "Same time next Friday.",
+          "emotion": "happy"
+        }
+      ]
+    },
+    {
+      "environment": {
+        "type": "hotel"
+      },
+      "captions": {
+        "off": true
+      },
+      "shotBase": "wide",
+      "cast": {
+        "martin": {
+          "character": "martin",
+          "seat": "standLeft",
+          "emotion": "happy",
+          "overrides": {
+            "shirt": "#7b2d3b",
+            "trousers": "#4a4038"
+          }
+        },
+        "janet": {
+          "character": "janet",
+          "seat": "standRight",
+          "emotion": "smug",
+          "overrides": {
+            "shirt": "#2e7d6e",
+            "trousers": "#2f2f36"
+          }
+        }
+      },
+      "beats": [
+        {
+          "speaker": "janet",
+          "listener": "martin",
+          "text": "Same time next Friday.",
+          "emotion": "happy"
+        }
+      ]
+    },
+    {
+      "environment": {
+        "type": "hotel"
+      },
+      "captions": {
+        "off": true
+      },
+      "shotBase": "wide",
+      "cast": {
+        "martin": {
+          "character": "martin",
+          "seat": "standLeft",
+          "emotion": "innocent",
+          "overrides": {
+            "shirt": "#c9a227",
+            "trousers": "#33405a"
+          }
+        },
+        "janet": {
+          "character": "janet",
+          "seat": "standRight",
+          "emotion": "happy",
+          "overrides": {
+            "shirt": "#c84f6a",
+            "trousers": "#e9e2d4"
+          }
+        }
+      },
+      "beats": [
+        {
+          "speaker": "janet",
+          "listener": "martin",
+          "text": "Same time next Friday.",
+          "emotion": "happy"
+        }
+      ]
+    }
+  ],
+  "continuity": {
+    "references": [
+      "a1-premier-inn"
+    ],
+    "reveals": []
+  },
+  "status": {
+    "script": "draft",
+    "note": "Not an episode: staging for Doris's photos. Scene 1 = last Friday, 2 = one week earlier, 3 = two weeks earlier. Render: --stills 0.05 --scene N, then copy to assets/photos/s1e03-friday-N.png"
+  }
+}

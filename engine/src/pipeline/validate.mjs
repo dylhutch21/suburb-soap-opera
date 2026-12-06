@@ -18,14 +18,14 @@ export const PROFANITY = /\bf+u+c+k+\w*/gi;
 const SHOTS = ["wide", "two", "mcu", "cu", "xcu", "full", "insert", "zoom"];
 // environments and their seat / spot names (keep in sync with web/engine/environments/*.js)
 const ENVIRONMENTS = {
-  livingRoom: ["sofa", "sofaLeft", "armchair", "rug", "coffeeTable"],
+  livingRoom: ["sofa", "sofaLeft", "armchair", "rug", "coffeeTable", "scooter", "standBack", "standRight"],
   garden: ["bench", "benchLeft", "chair", "sofa", "sofaLeft", "armchair", "patio", "table", "fenceLeft", "fenceRight"],
   bedroom: ["bedLeft", "bedRight", "sofa", "armchair", "bedside", "bedFoot", "floor", "hotTubLeft", "hotTubRight"],
   kitchen: ["chairLeft", "chairRight", "chairSide", "sofa", "sofaLeft", "armchair", "worktop", "floor"],
-  confessional: ["confessional"], driveway: ["driveLeft", "driveRight", "scooter"], // options.set: martin | sandra | kevin | janet | doris
+  confessional: ["confessional"], driveway: ["driveLeft", "driveRight", "scooter"], hotel: ["standLeft", "standRight"], // options.set: martin | sandra | kevin | janet | doris
 };
 const PROPS = { livingRoom: ["book"], bedroom: ["poo", "hotTub"], kitchen: ["dishwasher", "yoghurt", "phone", "burnerPhone"], garden: ["chainsaw", "flask", "border"], driveway: ["sockPhone"] }; // environment.options.props; each can be the target of an "insert" shot
-const ACTIONS = ["glitch"];                                            // human action beats
+const ACTIONS = ["glitch", "stare"];                                            // human action beats
 const CAT_ACTIONS = Object.keys(CAT_GESTURES).filter((g) => g !== "none"); // what a silent (cat) cast member can do
 
 const words = (t) => t.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
