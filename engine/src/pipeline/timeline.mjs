@@ -7,7 +7,7 @@ import { alignLine, envelope, ENV_RATE } from "../tts/align.mjs";
 import { writeWav, readWav } from "../audio/wav.mjs";
 import { planShots } from "./director.mjs";
 import { buildCaptions, toSRT } from "./captions.mjs";
-import { stingFile, buzzFile, knockFile } from "../audio/sting.mjs";
+import { stingFile, buzzFile, knockFile, doorbellFile } from "../audio/sting.mjs";
 import { execFileSync } from "node:child_process";
 
 // arm poses for holding props (see Performer: flex = forward raise, abd = outward, yaw = inward/outward swing, bend = elbow)
@@ -45,13 +45,14 @@ function repitch(a, p) {
 }
 
 // gesture name -> sound file in assets/sfx, its level relative to the loudest speech, and when it starts after the gesture
-const SFX = { hiss: { file: "hiss.wav", gain: 0.55, delay: 0.08, min: 0.5, max: 2.3 }, sting: { file: "sting.wav", gain: 0.7, delay: 0, min: 1.9, max: 1.9 }, buzz: { file: "buzz.wav", gain: 0.45, delay: 0, min: 1.05, max: 1.05 }, knock: { file: "knock.wav", gain: 0.8, delay: 0.1, min: 1.0, max: 1.0 } };
+const SFX = { hiss: { file: "hiss.wav", gain: 0.55, delay: 0.08, min: 0.5, max: 2.3 }, sting: { file: "sting.wav", gain: 0.7, delay: 0, min: 1.9, max: 1.9 }, buzz: { file: "buzz.wav", gain: 0.45, delay: 0, min: 1.05, max: 1.05 }, knock: { file: "knock.wav", gain: 0.8, delay: 0.1, min: 1.0, max: 1.0 }, doorbell: { file: "doorbell.wav", gain: 0.6, delay: 0.05, min: 1.2, max: 1.6 } };
 const sfxCache = {};
 function mixSfx(mix, sr, e, level) {
   const spec = SFX[e.name];
   if (e.name === "sting") stingFile(sr);
   if (e.name === "buzz") buzzFile(sr);
   if (e.name === "knock") knockFile(sr);
+  if (e.name === "doorbell") doorbellFile(sr);
   const clip = (sfxCache[e.name] ||= readWav(path.join(paths.root, "assets", "sfx", spec.file)));
   if (clip.sampleRate !== sr) throw new Error(`sfx ${spec.file} is ${clip.sampleRate} Hz, voices are ${sr} Hz`);
   const src = clip.samples;
@@ -274,7 +275,7 @@ export async function buildTimeline(ep, { log = console.log } = {}) {
   const timeline = {
     id: ep.id, title: ep.title, ...ep.format, duration,
     environment: ep.environment, captionStyle: ep.captionStyle || {},
-    cast: Object.fromEntries(castIds.map((id) => [id, { spec: ep.cast[id].spec, seat: ep.cast[id].seat, startEmotion: startEmotion[id], hold: ep.cast[id].hold }])),
+    cast: Object.fromEntries(castIds.map((id) => [id, { spec: ep.cast[id].spec, seat: ep.cast[id].seat, nudge: ep.cast[id].nudge, startEmotion: startEmotion[id], hold: ep.cast[id].hold }])),
     lines, captions, shots, overlays, tracks, sfx, audio: "voice.wav",
   };
   fs.writeFileSync(path.join(outDir, "timeline.json"), JSON.stringify(timeline));

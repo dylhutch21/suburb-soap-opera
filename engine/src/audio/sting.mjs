@@ -76,3 +76,25 @@ export function knockFile(sr = 24000) {
   if (!fs.existsSync(file)) { fs.mkdirSync(path.dirname(file), { recursive: true }); writeWav(file, knockSamples(sr), sr); }
   return file;
 }
+
+// A two-tone "ding-dong" doorbell chime: two struck bars (E5 then C5), each a few inharmonic partials with a bell decay.
+export function doorbellSamples(sr = 24000) {
+  const n = Math.round(1.6 * sr), out = new Float32Array(n);
+  for (const [t0, f0] of [[0, 659.3], [0.45, 523.3]]) {
+    const s0 = Math.round(t0 * sr);
+    for (let i = 0; s0 + i < n; i++) {
+      const t = i / sr, env = Math.min(1, t / 0.003);
+      let v = 0;
+      for (const [mul, g, d] of [[1, 1, 0.7], [2.76, 0.35, 0.25], [5.4, 0.12, 0.1], [0.5, 0.18, 0.5]]) v += g * Math.sin(2 * Math.PI * f0 * mul * t) * Math.exp(-t / d);
+      out[s0 + i] += v * env;
+    }
+  }
+  let pk = 0; for (const v of out) pk = Math.max(pk, Math.abs(v));
+  for (let i = 0; i < n; i++) out[i] = (out[i] / pk) * 0.9 * Math.min(1, (n - i) / (0.1 * sr));
+  return out;
+}
+export function doorbellFile(sr = 24000) {
+  const file = path.join(paths.root, "assets", "sfx", sr === 24000 ? "doorbell.wav" : `doorbell-${sr}.wav`);
+  if (!fs.existsSync(file)) { fs.mkdirSync(path.dirname(file), { recursive: true }); writeWav(file, doorbellSamples(sr), sr); }
+  return file;
+}

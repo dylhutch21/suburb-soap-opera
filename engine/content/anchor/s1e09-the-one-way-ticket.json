@@ -1,0 +1,445 @@
+{
+  "id": "s1e09-the-one-way-ticket",
+  "kind": "anchor",
+  "title": "The One-Way Ticket",
+  "tags": {
+    "absurdity": 5,
+    "darkness": 5,
+    "relatability": 6,
+    "mechanism": "escalation",
+    "dynamic": "Janet vs Kevin",
+    "subject": "secrets and lies",
+    "hook": "accusation",
+    "punchline": "reveal"
+  },
+  "meta": {
+    "series": 1,
+    "episode": 9,
+    "arc": "arc2",
+    "arcEpisode": 2,
+    "theme": "secrets",
+    "conflict": "Janet confronts Kevin about the one-way ticket; he has never met Bella and would have gone",
+    "hook": "accusation",
+    "rehook": "Kevin has never met Bella or seen her on a video call",
+    "payoff": "reveal",
+    "cliffhanger": "financial discovery",
+    "comedy": "denial",
+    "question": "Was Kevin really going to leave Janet for Dubai?",
+    "newQuestion": "How much has Kevin borrowed?",
+    "cta": {
+      "type": "speculation",
+      "text": "HOW MUCH HAS HE BORROWED?"
+    }
+  },
+  "rules": {
+    "maxProfanity": {
+      "max": 2,
+      "approvedBy": "Dylan, 2026-12-06 (E09 keeps both f-words)"
+    }
+  },
+  "scenes": [
+    {
+      "environment": {
+        "type": "livingRoom",
+        "options": {
+          "standing": true,
+          "seed": 19,
+          "wall": "#b9bec4",
+          "wallSide": "#d9d6cf",
+          "floor": "#8f8174",
+          "skirting": "#f4f4f1",
+          "rug": "#e3e0d8",
+          "rugBorder": "#9aa1aa",
+          "sofa": "#55595f",
+          "armchair": "#b8a68e",
+          "wood": "#3f3a36",
+          "lampShade": "#f2ece0",
+          "sky": "#18203a",
+          "curtains": "#9aa3ad",
+          "art": [
+            "#dcdcd6",
+            "#3f4a5a",
+            "#c9b48a"
+          ],
+          "wide": {
+            "position": [
+              0.15,
+              1.45,
+              4.9
+            ],
+            "look": [
+              0.15,
+              0.95,
+              -0.8
+            ],
+            "fov": 46
+          }
+        }
+      },
+      "openShots": [
+        {
+          "start": 0,
+          "type": "wide"
+        }
+      ],
+      "openUntil": 3.0,
+      "cast": {
+        "kevin": {
+          "character": "kevin",
+          "seat": "sofa",
+          "emotion": "nervous"
+        },
+        "janet": {
+          "character": "janet",
+          "seat": "armchair",
+          "emotion": "angry",
+          "hold": {
+            "right": "phone"
+          }
+        },
+        "sandra": {
+          "character": "sandra",
+          "seat": "standBack",
+          "emotion": "suspicious",
+          "hold": {
+            "right": "phone"
+          }
+        }
+      },
+      "beats": [
+        {
+          "hold": 1.2,
+          "speaker": "janet",
+          "action": "stare",
+          "shot": "wide",
+          "emotion": "angry",
+          "overlay": {
+            "type": "text",
+            "text": "LATER THAT NIGHT",
+            "style": {
+              "top": 0.22,
+              "size": 80
+            }
+          },
+          "overlayFor": 2.6
+        },
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "You were going to leave me for Dubai?",
+          "emotion": "angry"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "janet",
+          "text": "It was a business holiday.",
+          "emotion": "innocent",
+          "gesture": "explain"
+        },
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "You booked one way.",
+          "emotion": "deadpan"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "janet",
+          "text": "I didn't want to rush the return date.",
+          "emotion": "innocent",
+          "gesture": "shrug"
+        },
+        {
+          "hold": 1.0,
+          "speaker": "janet",
+          "action": "stare",
+          "shot": "cu",
+          "emotion": "deadpan"
+        },
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "You sent her flats, restaurants and a fucking wedding venue.",
+          "emotion": "angry",
+          "gesture": "point"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "janet",
+          "text": "That one was just to see what it would cost.",
+          "emotion": "nervous",
+          "gesture": "hands_up"
+        },
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "You're married. I can tell you what it'll cost.",
+          "emotion": "angry"
+        },
+        {
+          "hold": 0.9,
+          "speaker": "kevin",
+          "action": "stare",
+          "shot": "cu",
+          "emotion": "nervous"
+        }
+      ]
+    },
+    {
+      "confessional": "kevin",
+      "beats": [
+        {
+          "text": "Bella always asks how my day was.",
+          "emotion": "happy"
+        },
+        {
+          "text": "Janet asks if I've put the bins out.",
+          "emotion": "deadpan",
+          "gesture": "shrug"
+        },
+        {
+          "text": "After a while, you do start to notice the difference.",
+          "emotion": "smug",
+          "gesture": "explain"
+        }
+      ]
+    },
+    {
+      "environment": {
+        "type": "livingRoom",
+        "options": {
+          "standing": true,
+          "seed": 19,
+          "wall": "#b9bec4",
+          "wallSide": "#d9d6cf",
+          "floor": "#8f8174",
+          "skirting": "#f4f4f1",
+          "rug": "#e3e0d8",
+          "rugBorder": "#9aa1aa",
+          "sofa": "#55595f",
+          "armchair": "#b8a68e",
+          "wood": "#3f3a36",
+          "lampShade": "#f2ece0",
+          "sky": "#18203a",
+          "curtains": "#9aa3ad",
+          "art": [
+            "#dcdcd6",
+            "#3f4a5a",
+            "#c9b48a"
+          ],
+          "wide": {
+            "position": [
+              0.15,
+              1.45,
+              4.9
+            ],
+            "look": [
+              0.15,
+              0.95,
+              -0.8
+            ],
+            "fov": 46
+          }
+        }
+      },
+      "cast": {
+        "kevin": {
+          "character": "kevin",
+          "seat": "sofa",
+          "emotion": "nervous"
+        },
+        "janet": {
+          "character": "janet",
+          "seat": "armchair",
+          "emotion": "angry"
+        },
+        "sandra": {
+          "character": "sandra",
+          "seat": "standBack",
+          "emotion": "suspicious"
+        }
+      },
+      "beats": [
+        {
+          "speaker": "sandra",
+          "listener": "kevin",
+          "text": "Have you actually met her?",
+          "emotion": "suspicious"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "sandra",
+          "text": "No.",
+          "emotion": "deadpan"
+        },
+        {
+          "speaker": "sandra",
+          "listener": "kevin",
+          "text": "Video call?",
+          "emotion": "suspicious"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "sandra",
+          "text": "Never.",
+          "emotion": "innocent"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "sandra",
+          "text": "Her front camera's broken. She sends photos.",
+          "emotion": "smug",
+          "gesture": "explain"
+        },
+        {
+          "speaker": "sandra",
+          "listener": "kevin",
+          "text": "She can borrow a phone?",
+          "emotion": "deadpan"
+        },
+        {
+          "hold": 0.8,
+          "speaker": "kevin",
+          "action": "stare",
+          "shot": "cu",
+          "emotion": "innocent"
+        },
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "You gave our savings to someone you've never spoken to face to face.",
+          "emotion": "angry"
+        },
+        {
+          "hold": 0.9,
+          "speaker": "janet",
+          "action": "stare",
+          "shot": "cu",
+          "emotion": "sad"
+        },
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "If I hadn't seen that ticket, would you have gone?",
+          "emotion": "sad"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "janet",
+          "text": "Yes. I was going to start again with her.",
+          "emotion": "innocent"
+        },
+        {
+          "hold": 1.1,
+          "speaker": "janet",
+          "action": "stare",
+          "shot": "cu",
+          "emotion": "sad"
+        },
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "Right. So when exactly was I supposed to find out?",
+          "emotion": "angry",
+          "gesture": "point"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "janet",
+          "text": "Hang on. I've got someone coming at seven.",
+          "emotion": "innocent",
+          "gesture": "hands_up"
+        },
+        {
+          "hold": 1.3,
+          "speaker": "janet",
+          "action": "stare",
+          "shot": "wide",
+          "sfx": "doorbell",
+          "emotion": "shocked"
+        }
+      ]
+    },
+    {
+      "environment": {
+        "type": "driveway",
+        "options": {
+          "house": "kevin",
+          "night": true,
+          "car": "none",
+          "door": "open"
+        }
+      },
+      "cast": {
+        "kevin": {
+          "character": "kevin",
+          "seat": "doorIn",
+          "emotion": "nervous"
+        },
+        "janet": {
+          "character": "janet",
+          "seat": "doorBeside",
+          "emotion": "angry"
+        },
+        "agent": {
+          "character": "agent",
+          "seat": "doorstep",
+          "emotion": "deadpan"
+        }
+      },
+      "beats": [
+        {
+          "hold": 1.0,
+          "speaker": "agent",
+          "action": "stare",
+          "shot": "wide",
+          "emotion": "deadpan"
+        },
+        {
+          "speaker": "agent",
+          "listener": "kevin",
+          "text": "Kevin? I'm here about the missed loan payments.",
+          "emotion": "deadpan",
+          "shot": "wide"
+        },
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "What fucking loans?",
+          "emotion": "angry",
+          "shot": "cu"
+        }
+      ]
+    }
+  ],
+  "thumbnail": {
+    "character": "kevin",
+    "expression": "shocked"
+  },
+  "continuity": {
+    "references": [
+      "a2-zero-savings",
+      "a2-bella-vip",
+      "a2-in-dubai",
+      "a2-bella-girlfriend",
+      "a2-one-way-ticket"
+    ],
+    "reveals": [
+      "a2-business-holiday",
+      "a2-wedding-venue",
+      "a2-bins",
+      "a2-never-met",
+      "a2-would-have-gone",
+      "a2-loans"
+    ],
+    "introduces": [
+      "Kevin has never met Bella and would have left Janet for her",
+      "A debt collector calls about Kevin's missed loan payments"
+    ]
+  },
+  "status": {
+    "script": "approved",
+    "approvedOn": "2026-12-06",
+    "source": "Dylan's script (E09, SSO-Episode-09-The-One-Way-Ticket.md, 2026-12-06), converted line for line. Dylan's calls: keep both f-words; build a one-off model for the agent (debt collector)."
+  }
+}

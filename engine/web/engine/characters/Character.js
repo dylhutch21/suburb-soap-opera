@@ -95,9 +95,13 @@ export class Character {
         strap.position.set(sx * 0.05 * g, ty + 0.085, 0.14 * g); strap.rotation.set(-0.4, 0, sx * 0.38); this.spine.add(strap);
       }
     }
+    if (spec.extras.includes("suit") && !spec.swim) { // jacket (the shirt colour) open over a white shirt front: a tapering V down the chest
+      const front = mesh(new THREE.CylinderGeometry(0.06 * g, 0.004, 0.25, 3), flat(spec.shirtFront || "#f2f2ee"), { shadow: false });
+      front.rotation.set(-0.08, Math.PI, 0); front.scale.z = 0.25; front.position.set(0, torsoH - 0.115, 0.158 * g); this.spine.add(front);
+    }
     if (spec.extras.includes("tie") && !spec.swim) {
       const tie = mesh(new THREE.BoxGeometry(0.05, 0.22, 0.02), flat(spec.tieColor || "#b83a3a"));
-      tie.position.set(0, torsoH - 0.12, 0.165 * g); tie.rotation.x = -0.08; this.spine.add(tie);
+      tie.position.set(0, torsoH - 0.12, (spec.extras.includes("suit") ? 0.172 : 0.165) * g); tie.rotation.x = -0.08; this.spine.add(tie);
     }
     this.chest = new THREE.Group(); this.chest.position.y = torsoH - 0.02; this.spine.add(this.chest);
 
@@ -476,6 +480,21 @@ export class Character {
       }
       const bridge = mesh(new THREE.BoxGeometry(0.04, 0.01, 0.01), gm, { shadow: false });
       bridge.position.set(0, this.eyes[1].socket.position.y, this.eyes[1].socket.position.z + this.eyeR * 0.8); this.face.add(bridge);
+    }
+    if (ex.includes("sunglasses")) { // dark wraparound lenses over the eyes (the eyes stay animated behind them, unseen)
+      const fm = flat("#151515"), lens = new THREE.MeshLambertMaterial({ color: "#0c0d10", flatShading: true });
+      for (const s of [1, -1]) {
+        const p = this.eyes[s].socket.position;
+        const l = mesh(new THREE.CylinderGeometry(this.eyeR * 1.32, this.eyeR * 1.32, 0.012, 14), lens, { shadow: false });
+        l.rotation.x = Math.PI / 2; l.scale.set(1.15, 1, 0.82); l.position.set(p.x, p.y, p.z + this.eyeR * 1.05); this.face.add(l);
+      }
+      const p = this.eyes[1].socket.position;
+      const bar = mesh(new THREE.BoxGeometry(Math.abs(p.x) * 2 + this.eyeR * 3.1, 0.016, 0.014), fm, { shadow: false });
+      bar.position.set(0, p.y + this.eyeR * 1.0, p.z + this.eyeR * 1.06); this.face.add(bar);
+      for (const s of [1, -1]) { // arms back to the ears
+        const arm = mesh(new THREE.BoxGeometry(0.01, 0.012, R * 0.9), fm, { shadow: false });
+        arm.position.set(s * R * 0.9, p.y + this.eyeR * 0.6, p.z - R * 0.35); this.face.add(arm);
+      }
     }
     if (spec.blush) {
       const bm = new THREE.MeshBasicMaterial({ color: "#ff7a7a", transparent: true, opacity: 0.28, depthWrite: false });

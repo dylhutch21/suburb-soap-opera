@@ -154,6 +154,13 @@
       "voice": null,
       "note": "Not in the Series 1 brief; kept as established canon. Use sparingly."
     },
+    "agent": {
+      "role": "Debt collector who calls about Kevin's missed loan payments (one-off extra, s1e09)",
+      "look": "black suit, white shirt, black tie, sunglasses, slicked short dark hair",
+      "voice": "bm_daniel",
+      "model": "characters/agent.json",
+      "approvedOn": "2026-12-06"
+    },
     "graham": {
       "role": "63-year-old local man who catfishes neighbours as 'Bella_VIP'",
       "age": 63,
@@ -188,7 +195,9 @@
       "sets": [
         "garden (over the fence)",
         "conservatory (Janet's confessional)",
-        "hot tub (pilot)"
+        "hot tub (pilot)",
+        "living room (livingRoom recoloured, s1e09)",
+        "front door at night (driveway house: kevin, door: open, s1e09)"
       ]
     },
     "dorisHouse": {
@@ -816,6 +825,144 @@
         "martin": "s1e07"
       },
       "audience": "s1e07",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a2-in-dubai",
+      "arc": "arc2",
+      "episode": "s1e08",
+      "status": "approved",
+      "fact": "Kevin says the savings aren't gone, they're \"in Dubai\". He claims Bella is a business contact and he was investing.",
+      "knownBy": {
+        "janet": "s1e08",
+        "kevin": "s1e08",
+        "sandra": "s1e08",
+        "martin": "s1e08"
+      },
+      "audience": "s1e08",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a2-only-man-she-trusts",
+      "arc": "arc2",
+      "episode": "s1e08",
+      "status": "approved",
+      "fact": "Kevin's confessional: Bella said he was the only man she trusted with this opportunity; that's how he knew it was serious.",
+      "knownBy": {
+        "kevin": "s1e08"
+      },
+      "audience": "s1e08",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a2-bella-girlfriend",
+      "arc": "arc2",
+      "episode": "s1e08",
+      "status": "approved",
+      "fact": "Bella_VIP texts \"Can't wait till we're together, baby. xx\". Kevin admits Bella is his girlfriend: nothing physical, they only talk online, every night. Janet thought he was upstairs watching the snooker.",
+      "knownBy": {
+        "janet": "s1e08",
+        "kevin": "s1e08",
+        "sandra": "s1e08",
+        "martin": "s1e08"
+      },
+      "audience": "s1e08",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a2-one-way-ticket",
+      "arc": "arc2",
+      "episode": "s1e08",
+      "status": "approved",
+      "fact": "Kevin has booked a one-way ticket to Dubai (an attachment below Bella's message). Janet finds it.",
+      "knownBy": {
+        "janet": "s1e08",
+        "kevin": "s1e08",
+        "sandra": "s1e08",
+        "martin": "s1e08"
+      },
+      "audience": "s1e08",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a2-business-holiday",
+      "arc": "arc2",
+      "episode": "s1e09",
+      "status": "approved",
+      "fact": "Kevin calls the Dubai trip a \"business holiday\"; he booked one way because he \"didn't want to rush the return date\".",
+      "knownBy": {
+        "janet": "s1e09",
+        "kevin": "s1e09",
+        "sandra": "s1e09"
+      },
+      "audience": "s1e09",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a2-wedding-venue",
+      "arc": "arc2",
+      "episode": "s1e09",
+      "status": "approved",
+      "fact": "Kevin sent Bella flats, restaurants and a wedding venue (\"just to see what it would cost\").",
+      "knownBy": {
+        "janet": "s1e09",
+        "kevin": "s1e09",
+        "sandra": "s1e09"
+      },
+      "audience": "s1e09",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a2-bins",
+      "arc": "arc2",
+      "episode": "s1e09",
+      "status": "approved",
+      "fact": "Kevin's confessional: Bella always asks how his day was; Janet asks if he's put the bins out.",
+      "knownBy": {
+        "kevin": "s1e09"
+      },
+      "audience": "s1e09",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a2-never-met",
+      "arc": "arc2",
+      "episode": "s1e09",
+      "status": "approved",
+      "fact": "Kevin has never met Bella or video-called her. Her front camera's \"broken\"; she sends photos.",
+      "knownBy": {
+        "janet": "s1e09",
+        "kevin": "s1e09",
+        "sandra": "s1e09"
+      },
+      "audience": "s1e09",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a2-would-have-gone",
+      "arc": "arc2",
+      "episode": "s1e09",
+      "status": "approved",
+      "fact": "Kevin admits that if Janet hadn't seen the ticket he would have gone, to start again with Bella.",
+      "knownBy": {
+        "janet": "s1e09",
+        "kevin": "s1e09",
+        "sandra": "s1e09"
+      },
+      "audience": "s1e09",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a2-loans",
+      "arc": "arc2",
+      "episode": "s1e09",
+      "status": "approved",
+      "fact": "A debt collector (the agent) calls at seven about Kevin's missed loan payments. Janet didn't know about any loans. How much he's borrowed is open.",
+      "knownBy": {
+        "kevin": "before s1e01",
+        "janet": "s1e09"
+      },
+      "audience": "s1e09",
       "approvedOn": "2026-12-06"
     },
     {

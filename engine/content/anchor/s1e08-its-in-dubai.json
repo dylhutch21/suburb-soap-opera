@@ -1,0 +1,318 @@
+{
+  "id": "s1e08-its-in-dubai",
+  "kind": "anchor",
+  "title": "It's in Dubai",
+  "tags": {
+    "absurdity": 4,
+    "darkness": 4,
+    "relatability": 6,
+    "mechanism": "escalation",
+    "dynamic": "Janet vs Kevin",
+    "subject": "secrets and lies",
+    "hook": "accusation",
+    "punchline": "reveal"
+  },
+  "meta": {
+    "series": 1,
+    "episode": 8,
+    "arc": "arc2",
+    "arcEpisode": 1,
+    "theme": "secrets",
+    "conflict": "Janet makes Kevin explain where the savings went: Dubai, and Bella",
+    "hook": "accusation",
+    "rehook": "Bella's message: \"Can't wait till we're together, baby\"",
+    "payoff": "reveal",
+    "cliffhanger": "new evidence",
+    "comedy": "dramatic irony",
+    "question": "Where did Kevin send the savings?",
+    "newQuestion": "Why has Kevin booked a one-way ticket to Dubai?",
+    "cta": {
+      "type": "judgement",
+      "text": "WOULD YOU LEAVE HIM?"
+    }
+  },
+  "scenes": [
+    {
+      "environment": {
+        "type": "hotelRoom"
+      },
+      "openShots": [
+        {
+          "start": 0,
+          "type": "mcu",
+          "target": "janet",
+          "other": "kevin"
+        }
+      ],
+      "openUntil": 3.0,
+      "cast": {
+        "martin": {
+          "character": "martin",
+          "seat": "left",
+          "emotion": "smug"
+        },
+        "sandra": {
+          "character": "sandra",
+          "seat": "midLeft",
+          "nudge": [
+            -0.1,
+            0
+          ],
+          "emotion": "suspicious"
+        },
+        "janet": {
+          "character": "janet",
+          "seat": "midRight",
+          "emotion": "angry"
+        },
+        "kevin": {
+          "character": "kevin",
+          "seat": "right",
+          "emotion": "nervous",
+          "hold": {
+            "right": "phone"
+          }
+        }
+      },
+      "beats": [
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "You sent our savings to some random girl?",
+          "emotion": "angry"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "janet",
+          "text": "Technically, they're not gone.",
+          "emotion": "innocent",
+          "gesture": "hands_up"
+        },
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "Where are they, then?",
+          "emotion": "suspicious"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "janet",
+          "text": "Dubai.",
+          "emotion": "smug",
+          "shot": "cu"
+        },
+        {
+          "hold": 0.9,
+          "speaker": "janet",
+          "action": "stare",
+          "shot": "cu",
+          "emotion": "deadpan"
+        },
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "Dubai isn't a bank account, Kevin. Whose account did you send our money to?",
+          "emotion": "angry"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "janet",
+          "text": "Bella's a business contact. I was investing.",
+          "emotion": "innocent",
+          "gesture": "explain"
+        },
+        {
+          "speaker": "martin",
+          "listener": "sandra",
+          "text": "Oh, this is brilliant.",
+          "emotion": "happy"
+        },
+        {
+          "speaker": "sandra",
+          "listener": "martin",
+          "text": "You've got a hotel room full of lip oil.",
+          "emotion": "deadpan"
+        },
+        {
+          "speaker": "sandra",
+          "listener": "kevin",
+          "text": "Give Janet the phone, Kevin.",
+          "emotion": "angry",
+          "gesture": "point"
+        }
+      ]
+    },
+    {
+      "confessional": "kevin",
+      "beats": [
+        {
+          "text": "Anybody can leave money sitting in a bank.",
+          "emotion": "smug",
+          "gesture": "explain"
+        },
+        {
+          "text": "Bella said I was the only man she trusted with this opportunity.",
+          "emotion": "happy"
+        },
+        {
+          "text": "That's how I knew it was serious.",
+          "emotion": "deadpan",
+          "gesture": "point"
+        }
+      ]
+    },
+    {
+      "environment": {
+        "type": "hotelRoom"
+      },
+      "cast": {
+        "martin": {
+          "character": "martin",
+          "seat": "left",
+          "emotion": "smug"
+        },
+        "sandra": {
+          "character": "sandra",
+          "seat": "midLeft",
+          "nudge": [
+            -0.1,
+            0
+          ],
+          "emotion": "suspicious"
+        },
+        "janet": {
+          "character": "janet",
+          "seat": "midRight",
+          "nudge": [
+            0.04,
+            0
+          ],
+          "emotion": "suspicious",
+          "hold": {
+            "right": "phone"
+          }
+        },
+        "kevin": {
+          "character": "kevin",
+          "seat": "right",
+          "emotion": "nervous"
+        }
+      },
+      "beats": [
+        {
+          "hold": 2.4,
+          "phone": {
+            "from": "Bella_VIP",
+            "messages": [
+              "Can't wait till we're together, baby. xx"
+            ]
+          }
+        },
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "Your business contact can't wait to be with you, baby.",
+          "emotion": "deadpan"
+        },
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "Have you been cheating on me?",
+          "emotion": "angry",
+          "shot": "cu"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "janet",
+          "text": "Nothing physical's happened. We only talk online.",
+          "emotion": "nervous",
+          "gesture": "hands_up"
+        },
+        {
+          "speaker": "sandra",
+          "listener": "kevin",
+          "text": "You sent her real money, though, didn't you?",
+          "emotion": "suspicious"
+        },
+        {
+          "speaker": "martin",
+          "listener": "sandra",
+          "text": "This is better than the telly.",
+          "emotion": "happy"
+        },
+        {
+          "speaker": "sandra",
+          "listener": "martin",
+          "text": "Martin. Shut up.",
+          "emotion": "angry"
+        },
+        {
+          "hold": 0.8,
+          "speaker": "martin",
+          "action": "stare",
+          "shot": "cu",
+          "emotion": "innocent"
+        },
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "Is she your girlfriend? Say it out loud.",
+          "emotion": "angry"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "janet",
+          "text": "Yes. She's my girlfriend. We talk every night. She gets me.",
+          "emotion": "sad"
+        },
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "I thought you were upstairs watching the snooker.",
+          "emotion": "deadpan"
+        },
+        {
+          "hold": 1.0,
+          "speaker": "janet",
+          "action": "stare",
+          "shot": "cu",
+          "emotion": "shocked"
+        },
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "Why the fuck have you booked a one-way ticket to Dubai?",
+          "emotion": "angry",
+          "shot": "cu"
+        }
+      ]
+    }
+  ],
+  "thumbnail": {
+    "character": "janet",
+    "expression": "shocked"
+  },
+  "continuity": {
+    "references": [
+      "a1-lip-oil",
+      "a2-zero-savings",
+      "a2-bella-vip",
+      "a2-bella-janet-sees"
+    ],
+    "reveals": [
+      "a2-in-dubai",
+      "a2-only-man-she-trusts",
+      "a2-bella-girlfriend",
+      "a2-one-way-ticket"
+    ],
+    "introduces": [
+      "Arc 2: Kevin admits Bella is his online girlfriend",
+      "Kevin has booked a one-way ticket to Dubai"
+    ]
+  },
+  "status": {
+    "script": "approved",
+    "approvedOn": "2026-12-06",
+    "source": "Dylan's script (E08, SSO-Episode-08-Its-in-Dubai.md, 2026-12-06), converted line for line."
+  }
+}
