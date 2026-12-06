@@ -74,6 +74,9 @@ export class Overlays {
     if (o.type === "indicator") {
       Object.assign(el.style, { top: `${Math.max(st.top ?? 0, SAFE.top + 0.005) * H}px`, left: `${(st.left ?? SAFE.side) * W}px`, fontSize: `${st.size ?? 34}px` });
       el.textContent = o.text;
+    } else if (o.type === "black") { // a full-frame black card (a beat of black between scenes); optional centred white text
+      Object.assign(el.style, { position: "absolute", left: "0", top: "0", width: `${W}px`, height: `${H}px`, background: "#000", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: `${st.size ?? 80}px`, fontWeight: "800", letterSpacing: "0.04em" });
+      el.textContent = o.text || "";
     } else if (o.type === "text") {
       Object.assign(el.style, { top: `${Math.max(st.top ?? 0.14, SAFE.top + 0.01) * H}px`, fontSize: `${st.size ?? 74}px`, color: st.color ?? "#fff" });
       el.textContent = o.text;

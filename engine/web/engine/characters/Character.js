@@ -99,6 +99,15 @@ export class Character {
       const front = mesh(new THREE.CylinderGeometry(0.06 * g, 0.004, 0.25, 3), flat(spec.shirtFront || "#f2f2ee"), { shadow: false });
       front.rotation.set(-0.08, Math.PI, 0); front.scale.z = 0.25; front.position.set(0, torsoH - 0.115, 0.158 * g); this.spine.add(front);
     }
+    if (spec.extras.includes("openShirt") && !spec.swim) { // collared shirt, top two buttons open: a V of skin, collar points, a couple of buttons
+      const v = mesh(new THREE.CylinderGeometry(0.05 * g, 0.004, 0.13, 3), flat(spec.skin), { shadow: false });
+      v.rotation.set(-0.08, Math.PI, 0); v.scale.z = 0.25; v.position.set(0, torsoH - 0.055, 0.162 * g); this.spine.add(v);
+      for (const s of [1, -1]) {
+        const pt = mesh(new THREE.BoxGeometry(0.075, 0.05, 0.012), flat(shade(spec.shirt, 1.12)), { shadow: false });
+        pt.position.set(s * 0.06 * g, torsoH - 0.005, 0.15 * g); pt.rotation.set(-0.5, 0, s * 0.6); this.spine.add(pt);
+      }
+      for (const y of [0.14, 0.2, 0.26]) { const b = mesh(new THREE.SphereGeometry(0.009, 6, 4), flat("#f2efe6"), { shadow: false }); b.position.set(0, torsoH - y, 0.168 * g); this.spine.add(b); }
+    }
     if (spec.extras.includes("tie") && !spec.swim) {
       const tie = mesh(new THREE.BoxGeometry(0.05, 0.22, 0.02), flat(spec.tieColor || "#b83a3a"));
       tie.position.set(0, torsoH - 0.12, (spec.extras.includes("suit") ? 0.172 : 0.165) * g); tie.rotation.x = -0.08; this.spine.add(tie);
@@ -242,6 +251,11 @@ export class Character {
     // Two hair builders (see SCULPTED_ONLY at the top for the styles only the sculpted one has). Classic (default): stacked caps and boxes, as every existing episode was rendered.
     // Sculpted (hair.sculpted: true, or style "long"): one Mii-style shell that hugs the skull, cuts into points
     // across the forehead and, for longer styles, hangs and flares. Ported from the Thats-Interesting engine.
+    if (style === "horseshoe") { // balding: bald on top, a band of hair round the back and sides
+      add(new THREE.SphereGeometry(R * 1.05, 14, 7, Math.PI * 0.82, Math.PI * 1.36, Math.PI * 0.3, Math.PI * 0.32), m2, [0, -R * 0.02, -R * 0.02]); // band round the back, ear to ear
+      for (const s of [1, -1]) add(new THREE.BoxGeometry(R * 0.2, R * 0.46, R * 0.62), m, [s * R * 0.95, R * 0.12, -R * 0.08], [0, 0, s * 0.14]); // thick tufts over the ears, visible from the front
+      return;
+    }
     if (spec.hair.sculpted || SCULPTED_ONLY.includes(style)) this.#sculptedHair(spec, R, style, m, m2);
     else {
       const cap = (k, tilt, len = 0.42) => add(new THREE.SphereGeometry(R * k, 11, 6, 0, Math.PI * 2, 0, Math.PI * len), m, [0, R * 0.02, -R * 0.02], [tilt, 0, 0]);
@@ -467,6 +481,14 @@ export class Character {
       const mm = mesh(new THREE.BoxGeometry(0.11, 0.028, 0.03), flat(shade(spec.hair.color, 0.9)), { shadow: false });
       mm.position.set(0, -R * 0.27, R * 0.97); mm.rotation.x = -0.25; this.face.add(mm);
     }
+    if (ex.includes("walrus")) { // a big droopy moustache that hangs down past the corners of the mouth
+      const wm = flat(spec.moustacheColor || shade(spec.hair.color, 0.92));
+      const bar = mesh(new THREE.BoxGeometry(0.16, 0.04, 0.04), wm, { shadow: false }); bar.position.set(0, -R * 0.24, R * 0.97); bar.rotation.x = -0.25; this.face.add(bar);
+      for (const s of [1, -1]) {
+        const end = mesh(new THREE.BoxGeometry(0.04, 0.045, 0.035), wm, { shadow: false });
+        end.position.set(s * 0.07, -R * 0.3, R * 0.94); end.rotation.set(-0.3, 0, s * 0.35); this.face.add(end);
+      }
+    }
     if (ex.includes("beard")) this.#buildBeard(spec, R);
     if (ex.includes("stubble")) {
       const st = mesh(new THREE.SphereGeometry(R * 1.004, 12, 6, Math.PI * 0.12, Math.PI * 0.76, Math.PI * 0.64, Math.PI * 0.26), new THREE.MeshLambertMaterial({ color: spec.hair.color, transparent: true, opacity: 0.22, flatShading: true }), { shadow: false });
@@ -518,8 +540,9 @@ export class Character {
   apply(pose, face) {
     const ho = pose.hipsOffset || [0, 0, 0];
     this.hips.position.set(ho[0], 0.07 + ho[1], ho[2]);
-    this.spine.rotation.set(pose.lean || 0, pose.twist || 0, pose.sway || 0);
-    this.head.rotation.set(pose.headX || 0, pose.headY || 0, pose.headZ || 0);
+    const hunch = this.spec.hunch || 0; // spec.hunch: a permanent forward stoop (radians); the head tips back up so the eyes stay level
+    this.spine.rotation.set((pose.lean || 0) + hunch, pose.twist || 0, pose.sway || 0);
+    this.head.rotation.set((pose.headX || 0) - hunch * 0.85, pose.headY || 0, pose.headZ || 0);
     this.neck.rotation.x = (pose.headX || 0) * 0.3;
     for (const side of [1, -1]) {
       const a = pose.arms[side], arm = this.arms[side];

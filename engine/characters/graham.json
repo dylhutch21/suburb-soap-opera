@@ -1,0 +1,22 @@
+{
+  "name": "Graham",
+  "seed": "graham-01",
+  "voice": "bm_fable",
+  "pitch": 0.86,
+  "speed": 0.9,
+  "skin": "#e6c3a8",
+  "hair": { "style": "horseshoe", "color": "#aeb2b8" },
+  "shirt": "#8f7f5a",
+  "trousers": "#5f5d5a",
+  "shoes": "#3a2e26",
+  "sleeves": "long",
+  "build": { "head": 1.02, "girth": 0.96, "height": 0.97 },
+  "hunch": 0.14,
+  "nose": "long",
+  "eyes": { "size": 0.82, "spacing": 0.9 },
+  "brows": { "thickness": 0.9 },
+  "extras": ["walrus", "glasses"],
+  "moustacheColor": "#8d9197",
+  "glassesColor": "#9c8a5a",
+  "blush": false
+}

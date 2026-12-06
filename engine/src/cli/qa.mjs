@@ -62,6 +62,8 @@ else {
     check(!!ov, "Episode indicator on scene 1", ov ? `"${ov.text}" until ${ov.until}s` : "missing");
   }
   check(fs.existsSync(`${base}.srt`) && fs.statSync(`${base}.srt`).size > 0 || (kind === "meme" && !exp.scenes[0].beats.some((b) => b.text)), "Captions file (.srt)", fs.existsSync(`${base}.srt`) ? "present" : "missing");
+  const staging = `${base}.staging.txt`, blockedShots = fs.existsSync(staging) ? fs.readFileSync(staging, "utf8").trim().split("\n").filter(Boolean) : [];
+  check(blockedShots.length === 0, "No blocked close-ups (nobody in front of the speaker)", blockedShots.length ? `${blockedShots.length}: ${blockedShots.join("; ")}` : "clear");
   const thumb = path.join(path.dirname(video), `${item.id}.jpg`);
   check(fs.existsSync(thumb), "Thumbnail", fs.existsSync(thumb) ? path.relative(paths.root, thumb) : "missing: --thumb");
   const cap = path.join(outDir, `${item.id}.txt`);

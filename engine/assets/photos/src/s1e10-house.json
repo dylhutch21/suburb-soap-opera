@@ -1,0 +1,77 @@
+{
+  "id": "s1e10-house-photo",
+  "kind": "anchor",
+  "title": "Kevin's photo of Martin's house, sent to Bella (source for assets/photos/s1e10-martins-house.png)",
+  "meta": {
+    "series": 1,
+    "episode": 10,
+    "arc": "arc2",
+    "arcEpisode": 3,
+    "hook": "discovery",
+    "payoff": "reveal",
+    "cliffhanger": "secret",
+    "question": "-",
+    "newQuestion": "-",
+    "rehook": "-",
+    "cta": {
+      "type": "follow",
+      "text": "-"
+    },
+    "indicator": false
+  },
+  "scenes": [
+    {
+      "environment": {
+        "type": "driveway",
+        "options": {
+          "wide": {
+            "position": [
+              0.2,
+              1.8,
+              4.9
+            ],
+            "look": [
+              0.05,
+              2.7,
+              -3.0
+            ],
+            "fov": 52
+          }
+        }
+      },
+      "captions": {
+        "off": true
+      },
+      "shotBase": "wide",
+      "cast": {
+        "martin": {
+          "character": "martin",
+          "seat": "driveLeft",
+          "emotion": "smug",
+          "nudge": [
+            -8,
+            0
+          ]
+        }
+      },
+      "beats": [
+        {
+          "hold": 1.0,
+          "speaker": "martin",
+          "action": "stare",
+          "shot": "wide",
+          "emotion": "smug"
+        }
+      ]
+    }
+  ],
+  "continuity": {
+    "references": [],
+    "reveals": [],
+    "introduces": []
+  },
+  "status": {
+    "script": "draft",
+    "source": "staging still for the E10 photo overlay"
+  }
+}

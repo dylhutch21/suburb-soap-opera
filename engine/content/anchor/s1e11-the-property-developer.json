@@ -1,0 +1,308 @@
+{
+  "id": "s1e11-the-property-developer",
+  "kind": "anchor",
+  "title": "The Property Developer",
+  "tags": {
+    "absurdity": 6,
+    "darkness": 3,
+    "relatability": 5,
+    "mechanism": "escalation",
+    "dynamic": "Martin vs Kevin",
+    "subject": "status",
+    "hook": "accusation",
+    "punchline": "reveal"
+  },
+  "meta": {
+    "series": 1,
+    "episode": 11,
+    "arc": "arc2",
+    "arcEpisode": 4,
+    "theme": "status",
+    "conflict": "Kevin's fake property-developer persona for Bella: Martin's house, a hire car, their hot tub, and Martin as his junior site manager",
+    "hook": "accusation",
+    "rehook": "Kevin has given Martin a job: junior site manager",
+    "payoff": "reveal",
+    "cliffhanger": "suspicious message",
+    "comedy": "absurd logic",
+    "question": "Why is Kevin claiming he owns Martin's house?",
+    "newQuestion": "Why is Bella messaging Sandra?",
+    "cta": {
+      "type": "speculation",
+      "text": "WHY IS BELLA MESSAGING SANDRA?"
+    }
+  },
+  "rules": {
+    "maxProfanity": {
+      "max": 2,
+      "approvedBy": "Dylan, 2026-12-06 (E11 keeps the opener and the closer; the middle two dropped)"
+    }
+  },
+  "scenes": [
+    {
+      "environment": {
+        "type": "kitchen",
+        "options": {
+          "dressed": true,
+          "group": true
+        }
+      },
+      "openShots": [
+        {
+          "start": 0,
+          "type": "wide"
+        }
+      ],
+      "openUntil": 2.0,
+      "cast": {
+        "sandra": {
+          "character": "sandra",
+          "seat": "groupMidLeft",
+          "emotion": "suspicious"
+        },
+        "janet": {
+          "character": "janet",
+          "seat": "groupLeft",
+          "emotion": "deadpan",
+          "hold": {
+            "right": "phone"
+          }
+        },
+        "kevin": {
+          "character": "kevin",
+          "seat": "groupMidRight",
+          "emotion": "nervous"
+        },
+        "martin": {
+          "character": "martin",
+          "seat": "groupRight",
+          "emotion": "angry"
+        }
+      },
+      "beats": [
+        {
+          "speaker": "martin",
+          "listener": "kevin",
+          "text": "Why the fuck are you claiming you own my house?",
+          "emotion": "angry",
+          "gesture": "hands_up"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "martin",
+          "text": "It was aspirational. I'm hoping to buy something like that eventually.",
+          "emotion": "innocent",
+          "gesture": "explain"
+        },
+        {
+          "speaker": "martin",
+          "listener": "kevin",
+          "text": "You can't aspire to my house. I live there.",
+          "emotion": "angry"
+        },
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "You said you're a property developer. That's a hire car. That's our hot tub.",
+          "emotion": "deadpan"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "janet",
+          "text": "It is a very nice hot tub.",
+          "emotion": "smug"
+        },
+        {
+          "speaker": "martin",
+          "listener": "kevin",
+          "text": "I bloody hate that hot tub.",
+          "emotion": "angry"
+        },
+        {
+          "speaker": "martin",
+          "listener": "kevin",
+          "text": "I can hear the bubbles bubbling late at night while I'm trying to sleep.",
+          "emotion": "angry"
+        }
+      ]
+    },
+    {
+      "confessional": "kevin",
+      "beats": [
+        {
+          "text": "I am a property developer.",
+          "emotion": "smug"
+        },
+        {
+          "text": "I took a wall out in our kitchen. That's developing property.",
+          "emotion": "deadpan",
+          "gesture": "explain"
+        },
+        {
+          "text": "Plus, I've got a conservatory.",
+          "emotion": "smug",
+          "gesture": "point"
+        }
+      ]
+    },
+    {
+      "environment": {
+        "type": "kitchen",
+        "options": {
+          "dressed": true,
+          "group": true
+        }
+      },
+      "cast": {
+        "sandra": {
+          "character": "sandra",
+          "seat": "groupMidLeft",
+          "emotion": "suspicious",
+          "hold": {
+            "right": "phone"
+          }
+        },
+        "janet": {
+          "character": "janet",
+          "seat": "groupLeft",
+          "emotion": "deadpan",
+          "hold": {
+            "right": "phone"
+          }
+        },
+        "kevin": {
+          "character": "kevin",
+          "seat": "groupMidRight",
+          "emotion": "nervous"
+        },
+        "martin": {
+          "character": "martin",
+          "seat": "groupRight",
+          "emotion": "angry"
+        }
+      },
+      "beats": [
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "“That's Martin. He works for me.”",
+          "emotion": "deadpan"
+        },
+        {
+          "speaker": "martin",
+          "listener": "kevin",
+          "text": "Hang on. What do you mean I work for you?",
+          "emotion": "shocked"
+        },
+        {
+          "speaker": "martin",
+          "listener": "kevin",
+          "text": "What position have you given me?",
+          "emotion": "suspicious"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "martin",
+          "text": "Junior site manager.",
+          "emotion": "smug"
+        },
+        {
+          "speaker": "martin",
+          "listener": "kevin",
+          "text": "Do I get a van?",
+          "emotion": "smug"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "martin",
+          "text": "You get a lanyard.",
+          "emotion": "deadpan"
+        },
+        {
+          "speaker": "martin",
+          "listener": "kevin",
+          "text": "Junior? I'm older than you.",
+          "emotion": "angry"
+        },
+        {
+          "speaker": "sandra",
+          "listener": "martin",
+          "text": "And the only one of you who owns the house.",
+          "emotion": "deadpan"
+        },
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "You invented a job, a house and a payroll.",
+          "emotion": "deadpan"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "janet",
+          "text": "She asked who did my accounts. I gave her Sandra's number.",
+          "emotion": "innocent",
+          "gesture": "shrug"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "janet",
+          "text": "Bella loves me for who I am.",
+          "emotion": "happy"
+        },
+        {
+          "speaker": "janet",
+          "listener": "sandra",
+          "text": "I think I feel sick. I'm so sorry, Sandra.",
+          "emotion": "sad"
+        },
+        {
+          "speaker": "sandra",
+          "listener": "kevin",
+          "text": "I'm changing my number.",
+          "emotion": "deadpan"
+        },
+        {
+          "hold": 1.1,
+          "speaker": "sandra",
+          "action": "stare",
+          "emotion": "shocked",
+          "shot": "cu",
+          "sfx": "buzz"
+        },
+        {
+          "speaker": "sandra",
+          "listener": "kevin",
+          "text": "Why the fuck is your girlfriend messaging me?",
+          "emotion": "shocked",
+          "shot": "cu"
+        }
+      ]
+    }
+  ],
+  "continuity": {
+    "references": [
+      "a2-martins-house-photo",
+      "a2-bella-girlfriend",
+      "a2-only-man-she-trusts"
+    ],
+    "reveals": [
+      "a2-property-developer",
+      "a2-wall-out",
+      "a2-junior-site-manager",
+      "a2-sandra-accounts",
+      "a2-bella-messages-sandra"
+    ],
+    "introduces": [
+      "Kevin's fake property-developer persona",
+      "Bella messages Sandra"
+    ]
+  },
+  "status": {
+    "script": "approved",
+    "source": "Dylan's script (E11, SSO-Episode-11-The-Property-Developer.md, 2026-12-06), converted line for line. Dylan's call: keep two f-words (opener and closer). Dylan approved script and canon 2026-12-06. E11 extra lines by Claude/Dylan (hot tub, van/lanyard, Janet 'I think I feel sick'); kitchen dressed and everyone standing per Dylan.",
+    "approvedOn": "2026-12-06"
+  },
+  "thumbnail": {
+    "character": "sandra",
+    "expression": "shocked"
+  }
+}

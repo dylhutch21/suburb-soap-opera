@@ -16,7 +16,7 @@ import { validateEpisode } from "../pipeline/validate.mjs";
 import { expand, validateItem, estimateRuntime, outDirFor, FORMAT } from "../pipeline/formats.mjs";
 import { checkItem as continuityCheck } from "../pipeline/continuity.mjs";
 import { writeMetadata, writeManifest } from "../pipeline/metadata.mjs";
-import { renderVideo, renderStills } from "../render/capture.mjs";
+import { renderVideo, renderStills, stagingWarnings } from "../render/capture.mjs";
 import { renderEndCard, joinPieces, probeDuration } from "../render/endcard.mjs";
 import { writeCatalogue } from "../pipeline/tags.mjs";
 import { openDb, syncEpisodes } from "../analytics/store.mjs";
@@ -62,7 +62,7 @@ if (kind !== "pilot" && item.status?.script !== "approved" && !test && !flag("--
 console.log("1/3 voices + alignment");
 const built = [];
 const only = flag("--scene") ? Number(flag("--scene")) - 1 : null;
-for (const [k, s] of scenes.entries()) { if (only != null && k !== only) continue; built.push({ k, ...(await buildTimeline(s)) }); }
+for (const [k, s] of scenes.entries()) { if (only != null && k !== only) continue; built.push({ k, ...(await buildTimeline(s, { gaps: kind === "pilot" ? "longest" : "nearest" })) }); }
 if (flag("--voice-only")) process.exit(0);
 
 const outDir = test ? path.join(paths.build, item.id) : outDirFor(kind);
@@ -115,11 +115,13 @@ if (only != null) { console.error("✖ --scene is for --stills; a full render ne
 // 3. render: one piece per scene, then (anchor) the end card, then join
 console.log("2/3 rendering frames");
 const out = path.join(outDir, `${item.id}${test ? "-test" : ""}.mp4`);
-const pieces = [];
+const pieces = [], blocked = [];
 for (const b of built) {
+  const seen = stagingWarnings.length;
   const piece = built.length === 1 && kind !== "anchor" ? out : path.join(paths.build, item.id, `scene-${b.k + 1}.mp4`);
   if (built.length > 1) console.log(`  scene ${b.k + 1}/${built.length} (${b.timeline.duration.toFixed(2)}s)`);
   await renderVideo(b.timeline, b.audioFile, piece);
+  for (const w of stagingWarnings.slice(seen)) blocked.push(`scene ${b.k + 1}: ${w.replace(/^camera: /, "")}`);
   pieces.push({ file: piece, timeline: b.timeline, outDir: b.outDir });
 }
 console.log("3/3 packaging");
@@ -134,6 +136,9 @@ for (const p of pieces) {
   offset += pieces.length > 1 ? probeDuration(p.file) : p.timeline.duration;
 }
 fs.writeFileSync(path.join(outDir, `${item.id}${test ? "-test" : ""}.srt`), toSRT(chunks));
+// the camera's no-clipping rule (Director.js): close-ups it couldn't clear are listed beside the video; qa.mjs fails on them
+const stagingFile = path.join(outDir, `${item.id}${test ? "-test" : ""}.staging.txt`);
+if (blocked.length) fs.writeFileSync(stagingFile, blocked.join("\n") + "\n"); else fs.rmSync(stagingFile, { force: true });
 const runtime = probeDuration(out);
 console.log(`✔ ${out} (${runtime.toFixed(2)}s, built in ${((Date.now() - t0) / 1000).toFixed(1)}s)`);
 if (kind === "anchor") {
@@ -141,6 +146,7 @@ if (kind === "anchor") {
   if (runtime < a.minDuration || runtime > a.maxDuration) console.log(`  ⚠ runtime ${runtime.toFixed(1)}s is outside ${a.minDuration}–${a.maxDuration}s; tighten or extend the script (never pad).`);
   if (runtime < 61) console.log(`  ⚠ under 61s: not comfortably over one minute for monetised programmes.`);
 }
+if (blocked.length) console.log(`  ⚠ ${blocked.length} close-up(s) with someone in front (see ${path.relative(paths.root, stagingFile)}): fix the staging (seat or cast nudge)`);
 if (kind !== "pilot") console.log(`  thumbnail: ${await thumbnail()}`);
 if (test) { console.log("  (test render: not written to output/, no metadata)"); process.exit(0); }
 if (kind !== "pilot") { writeMetadata(item, { runtime }); writeManifest(); }

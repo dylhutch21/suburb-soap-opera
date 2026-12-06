@@ -21,10 +21,10 @@ const ENVIRONMENTS = {
   livingRoom: ["sofa", "sofaLeft", "armchair", "rug", "coffeeTable", "scooter", "standBack", "standRight"],
   garden: ["bench", "benchLeft", "chair", "sofa", "sofaLeft", "armchair", "patio", "table", "fenceLeft", "fenceRight"],
   bedroom: ["bedLeft", "bedRight", "sofa", "armchair", "bedside", "bedFoot", "floor", "hotTubLeft", "hotTubRight"],
-  kitchen: ["chairLeft", "chairRight", "chairSide", "sofa", "sofaLeft", "armchair", "worktop", "floor"],
-  confessional: ["confessional"], driveway: ["driveLeft", "driveRight", "scooter", "doorIn", "doorBeside", "doorstep"], hotel: ["standLeft", "standRight"], audi: ["driver", "passenger"], garage: ["standLeft", "standRight", "standKid", "centre"], corridor: ["doorLeft", "doorRight", "inLeft", "inRight", "doorway", "behind", "threshold", "thresholdSide"], hotelRoom: ["left", "midLeft", "midRight", "right"], // options.set: martin | sandra | kevin | janet | doris
+  kitchen: ["chairLeft", "chairRight", "chairSide", "sofa", "sofaLeft", "armchair", "worktop", "floor", "standBack", "standRight", "groupLeft", "groupMidLeft", "groupMidRight", "groupRight"],
+  confessional: ["confessional"], driveway: ["driveLeft", "driveRight", "scooter", "doorIn", "doorBeside", "doorstep", "stepNear", "stepMid", "stepFar", "caller"], hotel: ["standLeft", "standRight"], audi: ["driver", "passenger"], garage: ["standLeft", "standRight", "standKid", "centre"], corridor: ["doorLeft", "doorRight", "inLeft", "inRight", "doorway", "behind", "threshold", "thresholdSide"], hotelRoom: ["left", "midLeft", "midRight", "right"], // options.set: martin | sandra | kevin | janet | doris
 };
-const PROPS = { livingRoom: ["book"], bedroom: ["poo", "hotTub"], kitchen: ["dishwasher", "yoghurt", "phone", "burnerPhone"], garden: ["chainsaw", "flask", "border"], driveway: ["sockPhone"] }; // environment.options.props; each can be the target of an "insert" shot
+const PROPS = { livingRoom: ["book", "trophy"], bedroom: ["poo", "hotTub"], kitchen: ["dishwasher", "yoghurt", "phone", "burnerPhone"], garden: ["chainsaw", "flask", "border"], driveway: ["sockPhone"] }; // environment.options.props; each can be the target of an "insert" shot
 const ACTIONS = ["glitch", "stare"];                                            // human action beats
 const CAT_ACTIONS = Object.keys(CAT_GESTURES).filter((g) => g !== "none"); // what a silent (cat) cast member can do
 

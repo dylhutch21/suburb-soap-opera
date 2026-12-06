@@ -1,0 +1,289 @@
+{
+  "id": "s1e12-bellas-next-victim",
+  "kind": "anchor",
+  "title": "Bella's Next Victim",
+  "tags": {
+    "absurdity": 6,
+    "darkness": 4,
+    "relatability": 5,
+    "mechanism": "escalation",
+    "dynamic": "Sandra and Janet vs Kevin",
+    "subject": "scams",
+    "hook": "accusation",
+    "punchline": "reveal"
+  },
+  "meta": {
+    "series": 1,
+    "episode": 12,
+    "arc": "arc2",
+    "arcEpisode": 5,
+    "theme": "money",
+    "conflict": "Bella asks Sandra for £600; Doris spots a Swindon bowls trophy in Bella's 'Dubai flat'; Sandra invites Bella to collect cash from Kevin",
+    "hook": "accusation",
+    "rehook": "The 'Dubai flat' has a Swindon bowls trophy in it",
+    "payoff": "reveal",
+    "cliffhanger": "secret",
+    "comedy": "denial",
+    "question": "Why is Bella messaging Sandra?",
+    "newQuestion": "Who is Bella_VIP?",
+    "cta": {
+      "type": "speculation",
+      "text": "WHO IS BELLA_VIP?"
+    }
+  },
+  "rules": {
+    "maxProfanity": {
+      "max": 2,
+      "approvedBy": "Dylan, 2026-12-06 (E12 keeps both f-words and Doris's 'bastard')"
+    }
+  },
+  "thumbnail": {
+    "character": "doris",
+    "expression": "shocked"
+  },
+  "continuity": {
+    "references": [
+      "a2-bella-vip",
+      "a2-bella-girlfriend",
+      "a2-in-dubai",
+      "a2-sandra-accounts",
+      "a2-bella-messages-sandra"
+    ],
+    "reveals": [
+      "a2-six-hundred",
+      "a2-dubai-flat-trophy",
+      "a2-cash-invite"
+    ],
+    "introduces": [
+      "Bella asks Sandra for £600 (the same 'frozen account' story)",
+      "Doris recognises the Swindon doubles bowls trophy in Bella's 'Dubai flat'",
+      "Sandra tells Bella to collect cash from Kevin's door"
+    ]
+  },
+  "status": {
+    "script": "approved",
+    "source": "Dylan's script (E12, SSO-Episode-12-Bellas-Next-Victim.md, 2026-12-06), converted line for line. Dylan's call: keep both f-words and Doris's 'bastard'. Dylan approved script, Graham's model and canon 2026-12-06.",
+    "approvedOn": "2026-12-06"
+  },
+  "scenes": [
+    {
+      "environment": {
+        "type": "kitchen",
+        "options": {
+          "dressed": true,
+          "standing": true
+        }
+      },
+      "cast": {
+        "sandra": {
+          "character": "sandra",
+          "seat": "chairLeft",
+          "emotion": "shocked",
+          "hold": {
+            "right": "phone"
+          }
+        },
+        "janet": {
+          "character": "janet",
+          "seat": "chairSide",
+          "emotion": "deadpan"
+        },
+        "kevin": {
+          "character": "kevin",
+          "seat": "chairRight",
+          "emotion": "innocent"
+        }
+      },
+      "beats": [
+        {
+          "speaker": "sandra",
+          "listener": "janet",
+          "text": "Kevin's girlfriend wants six hundred fucking quid off me.",
+          "emotion": "shocked"
+        },
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "Frozen account. She used that one on him.",
+          "emotion": "deadpan"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "janet",
+          "text": "Banks do freeze accounts.",
+          "emotion": "innocent",
+          "gesture": "shrug"
+        },
+        {
+          "speaker": "sandra",
+          "listener": "kevin",
+          "text": "Yours worked every time she asked.",
+          "emotion": "deadpan"
+        },
+        {
+          "hold": 0.8,
+          "speaker": "kevin",
+          "action": "stare",
+          "emotion": "nervous",
+          "shot": "cu"
+        },
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "She says this is her flat in Dubai.",
+          "emotion": "suspicious"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "janet",
+          "text": "She sends me pictures from there all the time.",
+          "emotion": "smug",
+          "gesture": "explain"
+        },
+        {
+          "speaker": "sandra",
+          "listener": "janet",
+          "text": "I've asked Doris to come over. She's good at noticing things.",
+          "emotion": "deadpan"
+        }
+      ]
+    },
+    {
+      "confessional": "doris",
+      "beats": [
+        {
+          "text": "Everyone looks at the face.",
+          "emotion": "suspicious"
+        },
+        {
+          "text": "I look at what's behind it.",
+          "emotion": "smug",
+          "gesture": "point"
+        },
+        {
+          "text": "You'd be amazed how many people take a photo with their own bloody address in it.",
+          "emotion": "smug",
+          "gesture": "explain"
+        }
+      ]
+    },
+    {
+      "environment": {
+        "type": "kitchen",
+        "options": {
+          "dressed": true,
+          "standing": true
+        }
+      },
+      "cast": {
+        "sandra": {
+          "character": "sandra",
+          "seat": "chairLeft",
+          "emotion": "shocked",
+          "hold": {
+            "right": "phone"
+          }
+        },
+        "janet": {
+          "character": "janet",
+          "seat": "chairSide",
+          "emotion": "deadpan"
+        },
+        "kevin": {
+          "character": "kevin",
+          "seat": "chairRight",
+          "emotion": "innocent"
+        },
+        "doris": {
+          "character": "doris",
+          "seat": "standBack",
+          "emotion": "suspicious",
+          "hold": {
+            "right": "phone"
+          }
+        }
+      },
+      "beats": [
+        {
+          "hold": 2.6,
+          "phone": {
+            "type": "photo",
+            "photos": [
+              {
+                "image": "photos/s1e12-trophy.png",
+                "label": "MY FLAT IN DUBAI ☀️"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "doris",
+          "listener": "sandra",
+          "text": "That's the Swindon doubles trophy. I was there when they handed it out.",
+          "emotion": "suspicious"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "doris",
+          "text": "Could be her grandad's. People take family things abroad.",
+          "emotion": "innocent",
+          "gesture": "explain"
+        },
+        {
+          "hold": 1.2,
+          "speaker": "doris",
+          "action": "stare",
+          "emotion": "deadpan",
+          "shot": "cu"
+        },
+        {
+          "speaker": "sandra",
+          "listener": "janet",
+          "text": "And now she wants my money. I'd like to see her ask for it in person.",
+          "emotion": "angry"
+        },
+        {
+          "speaker": "janet",
+          "listener": "sandra",
+          "text": "Offer cash. Tell her to collect it from Kevin. Let's see if she's actually nearby.",
+          "emotion": "suspicious",
+          "gesture": "point"
+        },
+        {
+          "speaker": "sandra",
+          "listener": "kevin",
+          "text": "I'll tell her you'll have the money at your door, Kevin.",
+          "emotion": "smug"
+        },
+        {
+          "speaker": "sandra",
+          "listener": "kevin",
+          "text": "And I'm not bringing any fucking cash.",
+          "emotion": "deadpan"
+        },
+        {
+          "hold": 0.9,
+          "speaker": "kevin",
+          "action": "stare",
+          "emotion": "nervous",
+          "shot": "wide",
+          "sfx": "buzz"
+        },
+        {
+          "hold": 1,
+          "speaker": "doris",
+          "action": "stare",
+          "emotion": "shocked",
+          "shot": "cu"
+        },
+        {
+          "speaker": "doris",
+          "listener": "sandra",
+          "text": "Oh, you dirty little bastard.",
+          "emotion": "shocked",
+          "shot": "cu"
+        }
+      ]
+    }
+  ]
+}

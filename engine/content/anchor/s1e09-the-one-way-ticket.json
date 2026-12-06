@@ -99,7 +99,7 @@
         },
         "sandra": {
           "character": "sandra",
-          "seat": "standBack",
+          "seat": "sofaLeft",
           "emotion": "suspicious",
           "hold": {
             "right": "phone"
@@ -255,7 +255,7 @@
         },
         "sandra": {
           "character": "sandra",
-          "seat": "standBack",
+          "seat": "sofaLeft",
           "emotion": "suspicious"
         }
       },
@@ -379,7 +379,11 @@
         "janet": {
           "character": "janet",
           "seat": "doorBeside",
-          "emotion": "angry"
+          "emotion": "angry",
+          "nudge": [
+            0.0,
+            0.14
+          ]
         },
         "agent": {
           "character": "agent",

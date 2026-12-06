@@ -2,6 +2,7 @@
 // Options: colours (see DEFAULTS: wall, sofa, curtains, art [3 colours]…) restyle it as another house (Kevin and Janet's: s1e09).
 //          { wide: {position, look, fov} } overrides the wide.
 //          { props: ["book"] } puts a cheap "Dominate Your Cat" paperback on the coffee table, Martin's end (insert shot).
+//          { props: ["trophy"] } a bowls trophy on the coffee table with a legible plaque (options.trophyText: lines; insert shot "trophy").
 //          { scooter: true } parks Doris's mobility scooter left of the sofa (seat "scooter");
 //          { standing: true } adds standing marks: "standBack" (behind the armchair) and "standRight".
 import * as THREE from "three";
@@ -65,6 +66,25 @@ function book(parent, pos, rotY) {
   const pages = M("#f3ecd6"), spine = M("#b52a21"), cover = new THREE.MeshLambertMaterial({ map: bookCover() });
   const b = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.03, 0.2), [pages, spine, cover, spine, pages, pages]);
   b.position.y = 0.015; b.castShadow = true; b.receiveShadow = true; g.add(b);
+  return g;
+}
+
+// a bowls trophy: wooden plinth with an engraved brass plaque (canvas text, so it reads in a photo), gold cup, a bowl on top
+function trophy(room, pos, lines) {
+  const g = new THREE.Group(); g.position.set(...pos); room.add(g);
+  const gold = M("#d9b13b"), wood = M("#5a3a22");
+  const base = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.09, 0.14), wood); base.position.y = 0.045; base.castShadow = true; g.add(base);
+  const c = document.createElement("canvas"); c.width = 512; c.height = 200; const x = c.getContext("2d");
+  x.fillStyle = "#e2c25a"; x.fillRect(0, 0, 512, 200); x.strokeStyle = "#8a6a1e"; x.lineWidth = 10; x.strokeRect(8, 8, 496, 184);
+  x.fillStyle = "#2a1d0a"; x.textAlign = "center"; x.textBaseline = "middle";
+  lines.forEach((l, i) => { x.font = `bold ${i === 0 ? 46 : 40}px Arial, sans-serif`; x.fillText(l, 256, 48 + i * 54); });
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const plaque = new THREE.Mesh(new THREE.PlaneGeometry(0.17, 0.066), new THREE.MeshBasicMaterial({ map: tex })); plaque.position.set(0, 0.045, 0.0705); g.add(plaque);
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.03, 0.08, 8), gold); stem.position.y = 0.13; g.add(stem);
+  const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.035, 0.12, 10), gold); cup.position.y = 0.23; cup.castShadow = true; g.add(cup);
+  for (const s of [1, -1]) { const hdl = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.007, 4, 8, Math.PI), gold); hdl.position.set(s * 0.075, 0.23, 0); hdl.rotation.z = -s * Math.PI / 2; g.add(hdl); }
+  const bowl = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 8), M("#1f1f24")); bowl.position.y = 0.335; bowl.castShadow = true; g.add(bowl);
+  const spot = new THREE.Mesh(new THREE.CircleGeometry(0.012, 8), M("#f2c94c")); spot.position.set(0, 0.335, 0.046); g.add(spot);
   return g;
 }
 
@@ -140,6 +160,12 @@ export function build(scene, opts = {}) {
     const p = new THREE.Vector3(0.34, 0.36, 0.2); // world: coffee table, Martin's end, front edge
     props.book = book(room, p.toArray(), -0.12);
     inserts.book = { position: [p.x + 0.02, p.y + 0.5, p.z + 0.4], look: [p.x, p.y + 0.02, p.z - 0.01], fov: 36 };
+  }
+
+  if (o.props.includes("trophy")) {
+    const p = new THREE.Vector3(0.05, 0.36, 0.1); // world: middle of the coffee table
+    props.trophy = trophy(room, p.toArray(), o.trophyText || ["SWINDON BOWLS", "OVER-60s DOUBLES", "2018"]);
+    inserts.trophy = { position: [p.x + 0.05, p.y + 0.42, p.z + 0.75], look: [p.x, p.y + 0.2, p.z], fov: 34 };
   }
 
   // seating

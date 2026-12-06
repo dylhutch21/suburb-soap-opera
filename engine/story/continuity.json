@@ -164,7 +164,7 @@
     "graham": {
       "role": "63-year-old local man who catfishes neighbours as 'Bella_VIP'",
       "age": 63,
-      "status": "approved (Arc 2 storyline, 2026-12-05)",
+      "status": "approved (model, voice and E12–E14 storyline, 2026-12-06)",
       "personality": [
         "suggested, for approval:",
         "unremarkable",
@@ -172,12 +172,12 @@
         "plays Tuesday bowls with Doris",
         "runs the scam like a small business"
       ],
-      "lives": "three streets away",
+      "lives": "three streets away, Swindon",
       "confessional": null,
-      "model": null,
-      "voice": null,
-      "modelNote": "NO MODEL YET: needs a character design and voice approved before E12",
-      "note": "The joke is the scam and Kevin's vanity, never that Graham is a man posing as a woman."
+      "model": "characters/graham.json",
+      "voice": "bm_fable, pitch 0.86, speed 0.9",
+      "note": "The joke is the scam and Kevin's vanity, never that Graham is a man posing as a woman.",
+      "look": "bald on top with grey hair at the back and sides, grey walrus moustache, gold-rimmed glasses, khaki shirt, grey trousers, slight hunch"
     }
   },
   "locations": {
@@ -210,6 +210,10 @@
       "name": "Premier Inn, Swindon",
       "sets": [],
       "note": "no set built; Arc 1 location"
+    },
+    "town": {
+      "name": "Swindon",
+      "note": "The street is in Swindon (Dylan, 2026-12-06)."
     }
   },
   "vehicles": {
@@ -966,6 +970,380 @@
       "approvedOn": "2026-12-06"
     },
     {
+      "id": "a2-missed-payments",
+      "arc": "arc2",
+      "episode": "s1e10",
+      "status": "approved",
+      "fact": "Kevin has missed two loan payments; the agent says they need to discuss what he can repay.",
+      "knownBy": {
+        "kevin": "before s1e01",
+        "janet": "s1e10"
+      },
+      "audience": "s1e10",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a2-janet-own-account",
+      "arc": "arc2",
+      "episode": "s1e10",
+      "status": "approved",
+      "fact": "Janet demands every statement and every loan, and moves her wages into her own account.",
+      "knownBy": {
+        "janet": "s1e10",
+        "kevin": "s1e10",
+        "sandra": "s1e10",
+        "martin": "s1e10"
+      },
+      "audience": "s1e10",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a2-one-invoice",
+      "arc": "arc2",
+      "episode": "s1e10",
+      "status": "approved",
+      "fact": "Bella had a 'rent emergency' and a 'business emergency'; Kevin asked her to put them on one invoice (Kevin's confessional).",
+      "knownBy": {
+        "kevin": "before s1e01"
+      },
+      "audience": "s1e10",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a2-street-lender",
+      "arc": "arc2",
+      "episode": "s1e10",
+      "status": "approved",
+      "fact": "Kevin also borrowed money from someone on the street. The lender is unnamed and unresolved; Martin goes quiet as a tease only.",
+      "knownBy": {
+        "kevin": "before s1e01",
+        "janet": "s1e10",
+        "sandra": "s1e10",
+        "martin": "s1e10"
+      },
+      "audience": "s1e10",
+      "approvedOn": "2026-12-06",
+      "note": "Lender identity is open, not canon."
+    },
+    {
+      "id": "a2-bella-will-repay",
+      "arc": "arc2",
+      "episode": "s1e10",
+      "status": "approved",
+      "fact": "Kevin insists Bella promised to pay him back and opens her chat to prove it.",
+      "knownBy": {
+        "kevin": "s1e10",
+        "janet": "s1e10",
+        "sandra": "s1e10",
+        "martin": "s1e10"
+      },
+      "audience": "s1e10",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a2-audi-might-go",
+      "arc": "arc2",
+      "episode": "s1e10",
+      "status": "approved",
+      "fact": "Janet says the Audi might have to go. Its fate is conditional; canon still has it leased on finance.",
+      "knownBy": {
+        "kevin": "s1e10",
+        "janet": "s1e10",
+        "sandra": "s1e10",
+        "martin": "s1e10"
+      },
+      "audience": "s1e10",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a2-martins-house-photo",
+      "arc": "arc2",
+      "episode": "s1e10",
+      "status": "approved",
+      "fact": "Kevin sent Bella a photo of Martin's house captioned 'ONE OF MY PROPERTIES'.",
+      "knownBy": {
+        "kevin": "before s1e01",
+        "janet": "s1e10",
+        "sandra": "s1e10",
+        "martin": "s1e10"
+      },
+      "audience": "s1e10",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a2-property-developer",
+      "arc": "arc2",
+      "episode": "s1e11",
+      "status": "approved",
+      "fact": "Kevin told Bella he's a property developer: Martin's house, a hire car and Kevin's own hot tub as his 'portfolio'. Martin hates the hot tub (hears it bubbling at night).",
+      "knownBy": {
+        "kevin": "s1e11",
+        "janet": "s1e11",
+        "sandra": "s1e11",
+        "martin": "s1e11"
+      },
+      "audience": "s1e11",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a2-wall-out",
+      "arc": "arc2",
+      "episode": "s1e11",
+      "status": "approved",
+      "fact": "Kevin's justification: he took a wall out in their kitchen and has a conservatory (Kevin's confessional).",
+      "knownBy": {
+        "kevin": "before s1e01"
+      },
+      "audience": "s1e11",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a2-junior-site-manager",
+      "arc": "arc2",
+      "episode": "s1e11",
+      "status": "approved",
+      "fact": "In Kevin's story Martin is his junior site manager (with a lanyard, no van). Martin is older than Kevin.",
+      "knownBy": {
+        "kevin": "s1e11",
+        "janet": "s1e11",
+        "sandra": "s1e11",
+        "martin": "s1e11"
+      },
+      "audience": "s1e11",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a2-sandra-accounts",
+      "arc": "arc2",
+      "episode": "s1e11",
+      "status": "approved",
+      "fact": "Bella asked who does Kevin's accounts; he gave her Sandra's number.",
+      "knownBy": {
+        "kevin": "s1e11",
+        "janet": "s1e11",
+        "sandra": "s1e11",
+        "martin": "s1e11"
+      },
+      "audience": "s1e11",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a2-bella-messages-sandra",
+      "arc": "arc2",
+      "episode": "s1e11",
+      "status": "approved",
+      "fact": "Bella starts messaging Sandra.",
+      "knownBy": {
+        "sandra": "s1e11",
+        "kevin": "s1e11",
+        "janet": "s1e11",
+        "martin": "s1e11"
+      },
+      "audience": "s1e11",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a2-six-hundred",
+      "arc": "arc2",
+      "episode": "s1e12",
+      "status": "approved",
+      "fact": "Bella asks Sandra for £600, using the same \"frozen account\" emergency she used on Kevin.",
+      "knownBy": {
+        "sandra": "s1e12",
+        "janet": "s1e12",
+        "kevin": "s1e12",
+        "doris": "s1e12"
+      },
+      "audience": "s1e12",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a2-dubai-flat-trophy",
+      "arc": "arc2",
+      "episode": "s1e12",
+      "status": "approved",
+      "fact": "Bella's \"flat in Dubai\" photo has a Swindon Bowls over-60s doubles trophy (2018) in it. Doris was there when it was handed out. Kevin suggests it could be her grandad's.",
+      "knownBy": {
+        "sandra": "s1e12",
+        "janet": "s1e12",
+        "kevin": "s1e12",
+        "doris": "s1e12"
+      },
+      "audience": "s1e12",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a2-cash-invite",
+      "arc": "arc2",
+      "episode": "s1e12",
+      "status": "approved",
+      "fact": "On Janet's plan, Sandra tells Bella the cash will be at Kevin's door. Sandra isn't bringing any cash. Doris sees a second photo from the profile and recognises who it is (\"you dirty little bastard\").",
+      "knownBy": {
+        "sandra": "s1e12",
+        "janet": "s1e12",
+        "kevin": "s1e12",
+        "doris": "s1e12"
+      },
+      "audience": "s1e12",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a2-dinner-invite",
+      "arc": "arc2",
+      "episode": "s1e13",
+      "status": "approved",
+      "fact": "Janet \"invites Bella round for dinner\" at Kevin and Janet's. Bella agrees to collect the cash from Kevin alone at the door; everyone else waits out of sight. Janet says Martin is there as Kevin's \"employee\". Doris has a hunch.",
+      "knownBy": {
+        "janet": "s1e13",
+        "kevin": "s1e13",
+        "sandra": "s1e13",
+        "martin": "s1e13",
+        "doris": "s1e13"
+      },
+      "audience": "s1e13",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a2-best-shirt",
+      "arc": "arc2",
+      "episode": "s1e13",
+      "status": "approved",
+      "fact": "Kevin wears his best shirt (plum, long sleeves) for Bella, and asks whether to leave the top two buttons open. He's shown her photo to friends.",
+      "knownBy": {
+        "janet": "s1e13",
+        "kevin": "s1e13",
+        "sandra": "s1e13",
+        "martin": "s1e13",
+        "doris": "s1e13"
+      },
+      "audience": "s1e13",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a2-doris-footage-text",
+      "arc": "arc2",
+      "episode": "s1e13",
+      "status": "approved",
+      "fact": "Doris gets a text from \"Graham 🎳\": \"Have you still got the footage from last Thursday?\" She turns the phone face down.",
+      "knownBy": {
+        "doris": "s1e13"
+      },
+      "audience": "s1e13",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a2-bella-outside",
+      "arc": "arc2",
+      "episode": "s1e13",
+      "status": "approved",
+      "fact": "Bella messages that she's outside and wants Kevin at the door. Kevin opens it and realises: \"Wait. You're not Bella.\"",
+      "knownBy": {
+        "janet": "s1e13",
+        "kevin": "s1e13",
+        "sandra": "s1e13",
+        "martin": "s1e13",
+        "doris": "s1e13"
+      },
+      "audience": "s1e13",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a2-daddy-audi",
+      "arc": "arc2",
+      "episode": "s1e14",
+      "status": "approved",
+      "fact": "Kevin asked Bella to call him \"Daddy Audi\". Bella told him the Audi looked expensive.",
+      "knownBy": {
+        "janet": "s1e14",
+        "kevin": "s1e14",
+        "sandra": "s1e14",
+        "martin": "s1e14",
+        "doris": "s1e14"
+      },
+      "audience": "s1e14",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a2-reporting",
+      "arc": "arc2",
+      "episode": "s1e14",
+      "status": "approved",
+      "fact": "Graham spent some of the money (the flowers were on offer). Janet is reporting the fraud and wants the money back; repayment isn't guaranteed.",
+      "knownBy": {
+        "janet": "s1e14",
+        "kevin": "s1e14",
+        "sandra": "s1e14",
+        "martin": "s1e14",
+        "doris": "s1e14"
+      },
+      "audience": "s1e14",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a2-finance-company",
+      "arc": "arc2",
+      "episode": "s1e14",
+      "status": "approved",
+      "fact": "Janet is calling the Audi's finance company; the Audi might have to go. Kevin asks to talk away from the car.",
+      "knownBy": {
+        "janet": "s1e14",
+        "kevin": "s1e14",
+        "sandra": "s1e14",
+        "martin": "s1e14",
+        "doris": "s1e14"
+      },
+      "audience": "s1e14",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a2-martin-owes-sandra",
+      "arc": "arc2",
+      "episode": "s1e14",
+      "status": "approved",
+      "fact": "Martin still owes Sandra for the lip oil.",
+      "knownBy": {
+        "sandra": "s1e14",
+        "martin": "s1e14",
+        "janet": "s1e14",
+        "kevin": "s1e14",
+        "doris": "s1e14"
+      },
+      "audience": "s1e14",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a2-raffle",
+      "arc": "arc2",
+      "episode": "s1e14",
+      "status": "approved",
+      "fact": "Graham owes Doris four quid from the raffle.",
+      "knownBy": {
+        "doris": "s1e14",
+        "janet": "s1e14",
+        "kevin": "s1e14",
+        "sandra": "s1e14",
+        "martin": "s1e14"
+      },
+      "audience": "s1e14",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a3-doris-cameras",
+      "arc": "arc3",
+      "episode": "s1e14",
+      "status": "approved",
+      "fact": "Graham says Doris still owes him for installing cameras in Sandra's house. Sandra didn't know. What Doris has been doing is open.",
+      "knownBy": {
+        "doris": "s1e14",
+        "janet": "s1e14",
+        "kevin": "s1e14",
+        "sandra": "s1e14",
+        "martin": "s1e14"
+      },
+      "audience": "s1e14",
+      "approvedOn": "2026-12-06"
+    },
+    {
       "id": "a1-lip-oil",
       "arc": "arc1",
       "episode": "s1e07",
@@ -1033,42 +1411,46 @@
     {
       "id": "a2-graham",
       "arc": "arc2",
-      "episode": "s1e12",
+      "episode": "s1e14",
       "status": "approved",
-      "fact": "Twist: Bella is Graham, a 63-year-old man who lives three streets away. Doris recognises him from her Tuesday bowls club.",
+      "fact": "Bella_VIP is Graham, 63, who lives three streets away in Swindon. He turns up at Kevin's door with reduced supermarket flowers: \"It's me. Bella.\" The photos were someone else's, the Dubai flat is his front room in Swindon, the trophy is his bowls trophy, and the front camera worked fine. Doris knows him from bowls.",
       "knownBy": {
         "doris": "s1e12",
-        "janet": "s1e12",
-        "kevin": "s1e14"
+        "kevin": "s1e14",
+        "janet": "s1e14",
+        "sandra": "s1e14",
+        "martin": "s1e14"
       },
-      "audience": null,
+      "audience": "s1e14",
       "protected": true,
-      "episodeNote": "placement proposed in the outline"
+      "approvedOn": "2026-12-06"
     },
     {
       "id": "a2-reunion",
       "arc": "arc2",
       "episode": "s1e14",
-      "status": "approved",
+      "status": "draft",
       "fact": "Finale: Janet arranges a romantic reunion between Kevin and Bella at a local restaurant without telling Kevin what she's found out.",
       "knownBy": {
         "janet": "s1e13",
         "kevin": "s1e14"
       },
       "audience": null,
-      "episodeNote": "placement proposed in the outline"
+      "episodeNote": "placement proposed in the outline",
+      "note": "Superseded 2026-12-06: the meeting became E13's dinner at home (a2-dinner-invite) and E14's doorstep reveal. Kept as an unused idea."
     },
     {
       "id": "a3-other-customers",
       "arc": "arc3",
       "episode": "s1e14",
-      "status": "approved",
+      "status": "draft",
       "fact": "Arc 3 setup: Graham reveals Kevin isn't his only 'customer' on the street.",
       "knownBy": {
         "kevin": "s1e14",
         "janet": "s1e14"
       },
-      "audience": null
+      "audience": null,
+      "note": "Not used in E14 (replaced by a3-doris-cameras). Kept open as an Arc 3 idea; see q-other-customers."
     }
   ],
   "beliefs": [
@@ -1101,7 +1483,9 @@
       "id": "q-bella",
       "question": "Who is Bella_VIP?",
       "raised": "s1e07",
-      "status": "open"
+      "status": "resolved",
+      "resolved": "s1e14",
+      "by": "a2-graham"
     },
     {
       "id": "q-money",
@@ -1126,6 +1510,12 @@
       "question": "Who else on the street is Graham catfishing?",
       "raised": "s1e14",
       "status": "planned"
+    },
+    {
+      "id": "q-doris-cameras",
+      "question": "What has Doris been doing?",
+      "raised": "s1e14",
+      "status": "open"
     }
   ]
 }

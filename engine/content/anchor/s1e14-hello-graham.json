@@ -1,0 +1,378 @@
+{
+  "id": "s1e14-hello-graham",
+  "kind": "anchor",
+  "title": "Hello Graham",
+  "tags": {
+    "absurdity": 7,
+    "darkness": 4,
+    "relatability": 5,
+    "mechanism": "reveal",
+    "dynamic": "Kevin vs Graham",
+    "subject": "scams",
+    "hook": "discovery",
+    "punchline": "cliffhanger"
+  },
+  "meta": {
+    "series": 1,
+    "episode": 14,
+    "arc": "arc2",
+    "arcEpisode": 7,
+    "theme": "secrets",
+    "conflict": "Bella turns out to be Graham, 63, with supermarket flowers; Janet reports the fraud; Graham outs Doris's cameras in Sandra's house",
+    "hook": "discovery",
+    "rehook": "'You asked me to call you Daddy Audi.'",
+    "payoff": "reveal",
+    "cliffhanger": "secret",
+    "comedy": "humiliation",
+    "question": "Who's at the door?",
+    "newQuestion": "What has Doris been doing?",
+    "cta": {
+      "type": "speculation",
+      "text": "WHAT HAS DORIS BEEN DOING?"
+    }
+  },
+  "thumbnail": {
+    "character": "graham",
+    "expression": "smug"
+  },
+  "continuity": {
+    "references": [
+      "a2-bella-vip",
+      "a2-bella-girlfriend",
+      "a2-dubai-flat-trophy",
+      "a2-never-met",
+      "a2-zero-savings",
+      "a2-audi-might-go",
+      "a2-bella-outside",
+      "a2-doris-footage-text"
+    ],
+    "reveals": [
+      "a2-graham",
+      "a2-daddy-audi",
+      "a2-reporting",
+      "a2-finance-company",
+      "a2-martin-owes-sandra",
+      "a2-raffle",
+      "a3-doris-cameras"
+    ],
+    "introduces": [
+      "Bella_VIP is Graham, 63, from Swindon (the street's town)",
+      "Graham installed cameras in Sandra's house for Doris"
+    ]
+  },
+  "status": {
+    "script": "approved",
+    "source": "Dylan's script (E14, SSO-Episode-14-Hello-Graham.md, 2026-12-06), converted line for line. Graham's model: creepy old man, grey hair, moustache, slight hunch (Dylan's brief). Dylan approved script, Graham's model and canon 2026-12-06.",
+    "approvedOn": "2026-12-06"
+  },
+  "scenes": [
+    {
+      "environment": {
+        "type": "driveway",
+        "options": {
+          "house": "kevin",
+          "night": true,
+          "car": "none",
+          "door": "open",
+          "crowd": true
+        }
+      },
+      "cast": {
+        "graham": {
+          "character": "graham",
+          "seat": "caller",
+          "emotion": "smug",
+          "hold": {
+            "right": "flowers"
+          }
+        },
+        "kevin": {
+          "character": "kevin",
+          "seat": "doorIn",
+          "emotion": "shocked",
+          "overrides": {
+            "shirt": "#7a2f5b",
+            "sleeves": "long",
+            "extras": [
+              "moustache",
+              "openShirt"
+            ]
+          },
+          "nudge": [
+            0.03,
+            0.24
+          ]
+        },
+        "janet": {
+          "character": "janet",
+          "seat": "doorBeside",
+          "emotion": "angry",
+          "nudge": [
+            0,
+            0.27
+          ]
+        },
+        "martin": {
+          "character": "martin",
+          "seat": "stepNear",
+          "emotion": "happy"
+        },
+        "sandra": {
+          "character": "sandra",
+          "seat": "stepMid",
+          "emotion": "shocked"
+        },
+        "doris": {
+          "character": "doris",
+          "seat": "stepFar",
+          "emotion": "suspicious"
+        }
+      },
+      "beats": [
+        {
+          "speaker": "graham",
+          "listener": "kevin",
+          "text": "Hello, gorgeous.",
+          "emotion": "smug",
+          "shot": "mcu"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "graham",
+          "text": "Sorry?",
+          "emotion": "shocked"
+        },
+        {
+          "speaker": "graham",
+          "listener": "kevin",
+          "text": "It's me. Bella.",
+          "emotion": "happy"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "graham",
+          "text": "No. Where is she?",
+          "emotion": "shocked"
+        },
+        {
+          "speaker": "graham",
+          "listener": "kevin",
+          "text": "You're looking at her.",
+          "emotion": "smug"
+        },
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "Kevin, let him finish.",
+          "emotion": "deadpan"
+        },
+        {
+          "speaker": "martin",
+          "listener": "kevin",
+          "text": "He's even brought you flowers.",
+          "emotion": "happy"
+        },
+        {
+          "speaker": "graham",
+          "listener": "kevin",
+          "text": "Photos were someone else's. The flat was my front room in Swindon.",
+          "emotion": "deadpan",
+          "gesture": "explain"
+        },
+        {
+          "speaker": "graham",
+          "listener": "kevin",
+          "text": "That was my bowls trophy.",
+          "emotion": "smug"
+        },
+        {
+          "speaker": "janet",
+          "listener": "graham",
+          "text": "And the broken camera?",
+          "emotion": "suspicious"
+        },
+        {
+          "speaker": "graham",
+          "listener": "janet",
+          "text": "Worked fine. I just looked like this.",
+          "emotion": "deadpan",
+          "gesture": "shrug"
+        }
+      ]
+    },
+    {
+      "confessional": "kevin",
+      "overrides": {
+        "shirt": "#7a2f5b",
+        "sleeves": "long",
+        "extras": [
+          "moustache",
+          "openShirt"
+        ]
+      },
+      "beats": [
+        {
+          "text": "I think anyone could've fallen for it.",
+          "emotion": "angry"
+        },
+        {
+          "text": "She knew exactly what I wanted to hear.",
+          "emotion": "sad",
+          "gesture": "explain"
+        },
+        {
+          "text": "For instance, she told me the Audi looked expensive.",
+          "emotion": "smug",
+          "gesture": "point"
+        }
+      ]
+    },
+    {
+      "environment": {
+        "type": "driveway",
+        "options": {
+          "house": "kevin",
+          "night": true,
+          "car": "none",
+          "door": "open",
+          "crowd": true
+        }
+      },
+      "cast": {
+        "graham": {
+          "character": "graham",
+          "seat": "caller",
+          "emotion": "smug",
+          "hold": {
+            "right": "flowers"
+          }
+        },
+        "kevin": {
+          "character": "kevin",
+          "seat": "doorIn",
+          "emotion": "shocked",
+          "overrides": {
+            "shirt": "#7a2f5b",
+            "sleeves": "long",
+            "extras": [
+              "moustache",
+              "openShirt"
+            ]
+          },
+          "nudge": [
+            0.03,
+            0.24
+          ]
+        },
+        "janet": {
+          "character": "janet",
+          "seat": "doorBeside",
+          "emotion": "angry",
+          "nudge": [
+            0,
+            0.27
+          ]
+        },
+        "martin": {
+          "character": "martin",
+          "seat": "stepNear",
+          "emotion": "happy"
+        },
+        "sandra": {
+          "character": "sandra",
+          "seat": "stepMid",
+          "emotion": "shocked"
+        },
+        "doris": {
+          "character": "doris",
+          "seat": "stepFar",
+          "emotion": "suspicious"
+        }
+      },
+      "beats": [
+        {
+          "speaker": "graham",
+          "listener": "kevin",
+          "text": "You asked me to call you Daddy Audi.",
+          "emotion": "deadpan"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "graham",
+          "text": "That was private.",
+          "emotion": "nervous",
+          "gesture": "hands_up"
+        },
+        {
+          "speaker": "janet",
+          "listener": "graham",
+          "text": "What did you do with our money?",
+          "emotion": "angry"
+        },
+        {
+          "speaker": "graham",
+          "listener": "janet",
+          "text": "Spent some of it. The flowers were on offer.",
+          "emotion": "smug"
+        },
+        {
+          "speaker": "janet",
+          "listener": "graham",
+          "text": "I'm reporting it. And I want our money back.",
+          "emotion": "angry",
+          "gesture": "point"
+        },
+        {
+          "speaker": "martin",
+          "listener": "kevin",
+          "text": "Daddy Audi.",
+          "emotion": "happy"
+        },
+        {
+          "speaker": "sandra",
+          "listener": "martin",
+          "text": "You still owe me for the lip oil.",
+          "emotion": "deadpan"
+        },
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "I'm calling the finance company. The Audi might have to go.",
+          "emotion": "deadpan"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "janet",
+          "text": "Can we talk away from the car?",
+          "emotion": "nervous"
+        },
+        {
+          "speaker": "doris",
+          "listener": "graham",
+          "text": "Graham. You still owe me four quid from the raffle.",
+          "emotion": "suspicious"
+        },
+        {
+          "speaker": "graham",
+          "listener": "doris",
+          "text": "Doris, you still owe me for installing those cameras in Sandra's house.",
+          "emotion": "smug"
+        },
+        {
+          "hold": 0.9,
+          "speaker": "doris",
+          "action": "stare",
+          "emotion": "nervous",
+          "shot": "cu"
+        },
+        {
+          "speaker": "sandra",
+          "listener": "doris",
+          "text": "Doris, what fucking cameras?",
+          "emotion": "angry",
+          "shot": "cu"
+        }
+      ]
+    }
+  ]
+}

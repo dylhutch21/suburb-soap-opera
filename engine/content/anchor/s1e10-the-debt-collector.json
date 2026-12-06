@@ -1,0 +1,486 @@
+{
+  "id": "s1e10-the-debt-collector",
+  "kind": "anchor",
+  "title": "The Debt Collector",
+  "tags": {
+    "absurdity": 5,
+    "darkness": 4,
+    "relatability": 6,
+    "mechanism": "escalation",
+    "dynamic": "Janet vs Kevin",
+    "subject": "money",
+    "hook": "accusation",
+    "punchline": "reveal"
+  },
+  "meta": {
+    "series": 1,
+    "episode": 10,
+    "arc": "arc2",
+    "arcEpisode": 3,
+    "theme": "money",
+    "conflict": "Janet learns about Kevin's loans and takes control of the money; Kevin has told Bella he owns Martin's house",
+    "hook": "accusation",
+    "rehook": "Kevin borrowed some off someone on this street",
+    "payoff": "reveal",
+    "cliffhanger": "secret",
+    "comedy": "denial",
+    "question": "What loans?",
+    "newQuestion": "Why is Kevin telling Bella he owns Martin's house?",
+    "cta": {
+      "type": "discussion",
+      "text": "SELL THE AUDI?"
+    }
+  },
+  "scenes": [
+    {
+      "environment": {
+        "type": "driveway",
+        "options": {
+          "house": "kevin",
+          "night": true,
+          "car": "none",
+          "door": "open"
+        }
+      },
+      "cast": {
+        "kevin": {
+          "character": "kevin",
+          "seat": "doorIn",
+          "emotion": "nervous",
+          "hold": {
+            "right": "letter"
+          }
+        },
+        "janet": {
+          "character": "janet",
+          "seat": "doorBeside",
+          "nudge": [
+            -0.16,
+            0.14
+          ],
+          "emotion": "angry"
+        },
+        "agent": {
+          "character": "agent",
+          "seat": "doorstep",
+          "emotion": "deadpan"
+        }
+      },
+      "beats": [
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "You borrowed money for your fucking girlfriend?",
+          "emotion": "angry"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "janet",
+          "text": "It was temporary help.",
+          "emotion": "innocent",
+          "gesture": "explain",
+          "shot": "cu"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "agent",
+          "text": "You can tell her.",
+          "emotion": "innocent",
+          "gesture": "shrug",
+          "shot": "cu"
+        },
+        {
+          "speaker": "agent",
+          "listener": "janet",
+          "text": "You've missed two payments. We need to discuss what you can repay.",
+          "emotion": "deadpan",
+          "shot": "wide"
+        },
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "Two?",
+          "emotion": "shocked",
+          "shot": "cu"
+        }
+      ]
+    },
+    {
+      "environment": {
+        "type": "livingRoom",
+        "options": {
+          "standing": true,
+          "seed": 19,
+          "wall": "#b9bec4",
+          "wallSide": "#d9d6cf",
+          "floor": "#8f8174",
+          "skirting": "#f4f4f1",
+          "rug": "#e3e0d8",
+          "rugBorder": "#9aa1aa",
+          "sofa": "#55595f",
+          "armchair": "#b8a68e",
+          "wood": "#3f3a36",
+          "lampShade": "#f2ece0",
+          "sky": "#18203a",
+          "curtains": "#9aa3ad",
+          "art": [
+            "#dcdcd6",
+            "#3f4a5a",
+            "#c9b48a"
+          ],
+          "wide": {
+            "position": [
+              0.15,
+              1.45,
+              4.9
+            ],
+            "look": [
+              0.15,
+              0.95,
+              -0.8
+            ],
+            "fov": 46
+          }
+        }
+      },
+      "openShots": [
+        {
+          "start": 0,
+          "type": "wide"
+        }
+      ],
+      "openUntil": 2.0,
+      "cast": {
+        "kevin": {
+          "character": "kevin",
+          "seat": "sofa",
+          "emotion": "nervous"
+        },
+        "sandra": {
+          "character": "sandra",
+          "seat": "sofaLeft",
+          "emotion": "suspicious"
+        },
+        "janet": {
+          "character": "janet",
+          "seat": "armchair",
+          "emotion": "angry",
+          "hold": {
+            "right": "letter"
+          }
+        },
+        "martin": {
+          "character": "martin",
+          "seat": "standRight",
+          "emotion": "smug"
+        }
+      },
+      "beats": [
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "I want every statement and every loan.",
+          "emotion": "angry",
+          "gesture": "point"
+        },
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "My wages are going into my own account from now on.",
+          "emotion": "deadpan"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "janet",
+          "text": "You're making it sound like I can't be trusted with money.",
+          "emotion": "innocent",
+          "gesture": "hands_up"
+        },
+        {
+          "hold": 0.9,
+          "speaker": "janet",
+          "action": "stare",
+          "emotion": "deadpan",
+          "shot": "cu"
+        }
+      ]
+    },
+    {
+      "confessional": "kevin",
+      "beats": [
+        {
+          "text": "Bella had a rent emergency and a business emergency.",
+          "emotion": "sad",
+          "gesture": "explain"
+        },
+        {
+          "text": "I asked if she could put them on one invoice.",
+          "emotion": "smug"
+        },
+        {
+          "text": "I was being responsible.",
+          "emotion": "deadpan",
+          "gesture": "point"
+        }
+      ]
+    },
+    {
+      "environment": {
+        "type": "livingRoom",
+        "options": {
+          "standing": true,
+          "seed": 19,
+          "wall": "#b9bec4",
+          "wallSide": "#d9d6cf",
+          "floor": "#8f8174",
+          "skirting": "#f4f4f1",
+          "rug": "#e3e0d8",
+          "rugBorder": "#9aa1aa",
+          "sofa": "#55595f",
+          "armchair": "#b8a68e",
+          "wood": "#3f3a36",
+          "lampShade": "#f2ece0",
+          "sky": "#18203a",
+          "curtains": "#9aa3ad",
+          "art": [
+            "#dcdcd6",
+            "#3f4a5a",
+            "#c9b48a"
+          ],
+          "wide": {
+            "position": [
+              0.15,
+              1.45,
+              4.9
+            ],
+            "look": [
+              0.15,
+              0.95,
+              -0.8
+            ],
+            "fov": 46
+          }
+        }
+      },
+      "cast": {
+        "kevin": {
+          "character": "kevin",
+          "seat": "sofa",
+          "emotion": "nervous"
+        },
+        "sandra": {
+          "character": "sandra",
+          "seat": "sofaLeft",
+          "emotion": "suspicious"
+        },
+        "janet": {
+          "character": "janet",
+          "seat": "armchair",
+          "emotion": "angry",
+          "hold": {
+            "right": "letter"
+          }
+        },
+        "martin": {
+          "character": "martin",
+          "seat": "standRight",
+          "emotion": "smug"
+        }
+      },
+      "beats": [
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "Is that all of it?",
+          "emotion": "suspicious"
+        },
+        {
+          "hold": 0.8,
+          "speaker": "kevin",
+          "action": "stare",
+          "emotion": "nervous",
+          "shot": "cu"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "janet",
+          "text": "I borrowed some off someone on this street.",
+          "emotion": "nervous"
+        },
+        {
+          "hold": 0.9,
+          "speaker": "martin",
+          "action": "stare",
+          "emotion": "nervous",
+          "shot": "cu"
+        },
+        {
+          "hold": 0.8,
+          "speaker": "sandra",
+          "action": "stare",
+          "emotion": "suspicious",
+          "shot": "cu"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "janet",
+          "text": "Bella said she'd pay me back. It's all in the messages.",
+          "emotion": "smug",
+          "gesture": "explain"
+        }
+      ]
+    },
+    {
+      "environment": {
+        "type": "livingRoom",
+        "options": {
+          "standing": true,
+          "seed": 19,
+          "wall": "#b9bec4",
+          "wallSide": "#d9d6cf",
+          "floor": "#8f8174",
+          "skirting": "#f4f4f1",
+          "rug": "#e3e0d8",
+          "rugBorder": "#9aa1aa",
+          "sofa": "#55595f",
+          "armchair": "#b8a68e",
+          "wood": "#3f3a36",
+          "lampShade": "#f2ece0",
+          "sky": "#18203a",
+          "curtains": "#9aa3ad",
+          "art": [
+            "#dcdcd6",
+            "#3f4a5a",
+            "#c9b48a"
+          ],
+          "wide": {
+            "position": [
+              0.15,
+              1.45,
+              4.9
+            ],
+            "look": [
+              0.15,
+              0.95,
+              -0.8
+            ],
+            "fov": 46
+          }
+        }
+      },
+      "cast": {
+        "kevin": {
+          "character": "kevin",
+          "seat": "sofa",
+          "emotion": "nervous"
+        },
+        "sandra": {
+          "character": "sandra",
+          "seat": "sofaLeft",
+          "emotion": "suspicious"
+        },
+        "janet": {
+          "character": "janet",
+          "seat": "armchair",
+          "emotion": "angry",
+          "hold": {
+            "right": "phone"
+          }
+        },
+        "martin": {
+          "character": "martin",
+          "seat": "standRight",
+          "emotion": "smug"
+        }
+      },
+      "beats": [
+        {
+          "speaker": "sandra",
+          "listener": "janet",
+          "text": "I'm losing track of who is supposed to be paying who.",
+          "emotion": "deadpan"
+        },
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "Exactly how much do you owe, Kevin?",
+          "emotion": "angry"
+        },
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "You've missed payments and there's nothing in savings.",
+          "emotion": "deadpan"
+        },
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "We'll have to look at what you can afford. The Audi might have to go.",
+          "emotion": "deadpan"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "janet",
+          "text": "No, not my beautiful Audi, anything but that.",
+          "emotion": "shocked",
+          "gesture": "hands_up"
+        },
+        {
+          "hold": 2.4,
+          "phone": {
+            "type": "photo",
+            "photos": [
+              {
+                "image": "photos/s1e10-martins-house.png",
+                "label": "ONE OF MY PROPERTIES"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "Kevin, why are you telling her you own Martin's house?",
+          "emotion": "angry",
+          "shot": "cu"
+        },
+        {
+          "speaker": "martin",
+          "listener": "kevin",
+          "text": "He did what?",
+          "emotion": "shocked",
+          "shot": "cu"
+        }
+      ]
+    }
+  ],
+  "continuity": {
+    "references": [
+      "a2-loans",
+      "a2-bella-girlfriend",
+      "a2-zero-savings"
+    ],
+    "reveals": [
+      "a2-missed-payments",
+      "a2-janet-own-account",
+      "a2-one-invoice",
+      "a2-street-lender",
+      "a2-bella-will-repay",
+      "a2-audi-might-go",
+      "a2-martins-house-photo"
+    ],
+    "introduces": [
+      "Kevin borrowed from someone on the street (unnamed)",
+      "Kevin told Bella that Martin's house is one of his properties"
+    ]
+  },
+  "status": {
+    "script": "approved",
+    "source": "Dylan's script (E10, SSO-Episode-10-The-Debt-Collector.md, 2026-12-06), converted line for line. Dylan's call: \"Exactly how much do you owe, Kevin?\" Dylan approved script and canon 2026-12-06.",
+    "approvedOn": "2026-12-06"
+  },
+  "thumbnail": {
+    "character": "martin",
+    "expression": "shocked"
+  }
+}

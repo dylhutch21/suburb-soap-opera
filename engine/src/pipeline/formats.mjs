@@ -100,7 +100,7 @@ function confessionalScene(src, who, common, standalone) {
   return {
     ...common,
     environment: { type: "confessional", options: { set: who } },
-    cast: { [who]: { character: who, seat: "confessional", emotion: src.startEmotion || beats[0]?.emotion || "neutral", lookAt: "camera" } },
+    cast: { [who]: { character: who, seat: "confessional", emotion: src.startEmotion || beats[0]?.emotion || "neutral", lookAt: "camera", ...(src.overrides ? { overrides: src.overrides } : {}) } }, // overrides: e.g. Kevin's best shirt
     beats, shotBase: "wide", shots: src.shots,
     overlays: strapCfg.show && src.strap !== false ? [{ type: "strap", text: src.strap?.name || name, sub: src.strap?.sub, from: strapCfg.from, until: standalone ? strapCfg.until : Math.min(strapCfg.until, 3), fade: 0.25 }] : [],
     captionStyle: { top: FORMAT.confessional.captions.top },

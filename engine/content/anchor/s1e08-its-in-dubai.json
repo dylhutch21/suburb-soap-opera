@@ -63,7 +63,11 @@
         "janet": {
           "character": "janet",
           "seat": "midRight",
-          "emotion": "angry"
+          "emotion": "angry",
+          "nudge": [
+            0.0,
+            -0.3
+          ]
         },
         "kevin": {
           "character": "kevin",
@@ -169,14 +173,18 @@
         "martin": {
           "character": "martin",
           "seat": "left",
-          "emotion": "smug"
+          "emotion": "smug",
+          "nudge": [
+            0.0,
+            -0.2
+          ]
         },
         "sandra": {
           "character": "sandra",
           "seat": "midLeft",
           "nudge": [
             -0.1,
-            0
+            0.1
           ],
           "emotion": "suspicious"
         },
@@ -184,8 +192,8 @@
           "character": "janet",
           "seat": "midRight",
           "nudge": [
-            0.04,
-            0
+            0.0,
+            -0.3
           ],
           "emotion": "suspicious",
           "hold": {

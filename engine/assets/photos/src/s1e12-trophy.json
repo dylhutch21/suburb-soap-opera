@@ -1,0 +1,100 @@
+{
+  "id": "s1e12-trophy-photo",
+  "kind": "anchor",
+  "title": "Bella's 'Dubai flat' photo: Graham's front room in Swindon, bowls trophy on the coffee table (source for assets/photos/s1e12-trophy.png)",
+  "meta": {
+    "series": 1,
+    "episode": 12,
+    "arc": "arc2",
+    "arcEpisode": 5,
+    "hook": "discovery",
+    "payoff": "reveal",
+    "cliffhanger": "secret",
+    "question": "-",
+    "newQuestion": "-",
+    "rehook": "-",
+    "cta": {
+      "type": "follow",
+      "text": "-"
+    },
+    "indicator": false
+  },
+  "scenes": [
+    {
+      "environment": {
+        "type": "livingRoom",
+        "options": {
+          "props": [
+            "trophy"
+          ],
+          "seed": 23,
+          "wall": "#d8c7a4",
+          "wallSide": "#e3d5b6",
+          "floor": "#6d5a48",
+          "rug": "#7a2f3a",
+          "rugBorder": "#c9a86a",
+          "sofa": "#7c6a8a",
+          "armchair": "#a9876a",
+          "wood": "#5a3a22",
+          "curtains": "#c58a8a",
+          "art": [
+            "#b8c9a0",
+            "#7a5a8a",
+            "#d9b36a"
+          ],
+          "wide": {
+            "position": [
+              0.1,
+              0.66,
+              0.62
+            ],
+            "look": [
+              0.05,
+              0.5,
+              0.1
+            ],
+            "fov": 40
+          },
+          "trophyText": [
+            "SWINDON BOWLS",
+            "OVER-60s DOUBLES",
+            "2018"
+          ]
+        }
+      },
+      "captions": {
+        "off": true
+      },
+      "shotBase": "wide",
+      "cast": {
+        "martin": {
+          "character": "martin",
+          "seat": "sofa",
+          "emotion": "smug",
+          "nudge": [
+            -8,
+            0
+          ]
+        }
+      },
+      "beats": [
+        {
+          "hold": 1.0,
+          "speaker": "martin",
+          "action": "stare",
+          "shot": "wide",
+          "emotion": "smug"
+        }
+      ]
+    }
+  ],
+  "continuity": {
+    "references": [],
+    "reveals": [],
+    "introduces": []
+  },
+  "status": {
+    "script": "draft",
+    "source": "staging still for the E12 trophy photo insert"
+  }
+}

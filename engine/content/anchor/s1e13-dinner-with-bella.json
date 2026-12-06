@@ -1,0 +1,559 @@
+{
+  "id": "s1e13-dinner-with-bella",
+  "kind": "anchor",
+  "title": "Dinner With Bella",
+  "tags": {
+    "absurdity": 6,
+    "darkness": 3,
+    "relatability": 5,
+    "mechanism": "escalation",
+    "dynamic": "Janet vs Kevin",
+    "subject": "scams",
+    "hook": "absurd premise",
+    "punchline": "cliffhanger"
+  },
+  "meta": {
+    "series": 1,
+    "episode": 13,
+    "arc": "arc2",
+    "arcEpisode": 6,
+    "theme": "secrets",
+    "conflict": "Janet 'invites Bella to dinner'; Kevin dresses up for the cash collection while everyone waits out of sight",
+    "hook": "absurd premise",
+    "rehook": "Kevin brings his best shirt, top two buttons open",
+    "payoff": "reversal",
+    "cliffhanger": "arrival",
+    "comedy": "vanity",
+    "question": "Who is Bella_VIP?",
+    "newQuestion": "Who is Bella?",
+    "cta": {
+      "type": "speculation",
+      "text": "WHO IS BELLA?"
+    }
+  },
+  "thumbnail": {
+    "character": "kevin",
+    "expression": "happy"
+  },
+  "continuity": {
+    "references": [
+      "a2-bella-girlfriend",
+      "a2-cash-invite",
+      "a2-junior-site-manager",
+      "a2-loans",
+      "a2-dubai-flat-trophy"
+    ],
+    "reveals": [
+      "a2-dinner-invite",
+      "a2-best-shirt",
+      "a2-doris-footage-text",
+      "a2-bella-outside"
+    ],
+    "introduces": [
+      "Janet invites Bella round; Bella agrees to collect the cash from Kevin alone at the door",
+      "Doris gets a text: 'Have you still got the footage from last Thursday?'"
+    ]
+  },
+  "status": {
+    "script": "approved",
+    "source": "Dylan's script (E13, SSO-Episode-13-Dinner-With-Bella.md, 2026-12-06), converted line for line. Dylan's notes 2026-12-06: Doris present throughout; black beat before LATER; ending is Kevin's close-up, 'Wait. You're not Bella.' Dylan approved script, Graham's model and canon 2026-12-06.",
+    "approvedOn": "2026-12-06"
+  },
+  "scenes": [
+    {
+      "environment": {
+        "type": "livingRoom",
+        "options": {
+          "standing": true,
+          "seed": 19,
+          "wall": "#b9bec4",
+          "wallSide": "#d9d6cf",
+          "floor": "#8f8174",
+          "skirting": "#f4f4f1",
+          "rug": "#e3e0d8",
+          "rugBorder": "#9aa1aa",
+          "sofa": "#55595f",
+          "armchair": "#b8a68e",
+          "wood": "#3f3a36",
+          "lampShade": "#f2ece0",
+          "sky": "#18203a",
+          "curtains": "#9aa3ad",
+          "art": [
+            "#dcdcd6",
+            "#3f4a5a",
+            "#c9b48a"
+          ],
+          "wide": {
+            "position": [
+              0.15,
+              1.45,
+              4.9
+            ],
+            "look": [
+              0.15,
+              0.95,
+              -0.8
+            ],
+            "fov": 46
+          },
+          "scooter": true
+        }
+      },
+      "openShots": [
+        {
+          "start": 0,
+          "type": "wide"
+        }
+      ],
+      "openUntil": 2.6,
+      "cast": {
+        "kevin": {
+          "character": "kevin",
+          "seat": "sofa",
+          "emotion": "happy"
+        },
+        "janet": {
+          "character": "janet",
+          "seat": "armchair",
+          "emotion": "deadpan"
+        },
+        "sandra": {
+          "character": "sandra",
+          "seat": "sofaLeft",
+          "emotion": "deadpan"
+        },
+        "doris": {
+          "character": "doris",
+          "seat": "scooter",
+          "emotion": "suspicious",
+          "hold": {
+            "right": "phone"
+          }
+        }
+      },
+      "beats": [
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "I've invited your girlfriend round for dinner, Kevin.",
+          "emotion": "deadpan"
+        },
+        {
+          "hold": 0.9,
+          "speaker": "kevin",
+          "action": "stare",
+          "emotion": "happy",
+          "shot": "cu"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "janet",
+          "text": "I appreciate how mature you're being about this.",
+          "emotion": "happy",
+          "gesture": "explain"
+        },
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "I thought you'd want to see who you emptied our account for.",
+          "emotion": "deadpan"
+        },
+        {
+          "hold": 0.8,
+          "speaker": "janet",
+          "action": "stare",
+          "emotion": "deadpan",
+          "shot": "cu"
+        }
+      ]
+    },
+    {
+      "environment": {
+        "type": "livingRoom",
+        "options": {
+          "standing": true,
+          "seed": 19,
+          "wall": "#b9bec4",
+          "wallSide": "#d9d6cf",
+          "floor": "#8f8174",
+          "skirting": "#f4f4f1",
+          "rug": "#e3e0d8",
+          "rugBorder": "#9aa1aa",
+          "sofa": "#55595f",
+          "armchair": "#b8a68e",
+          "wood": "#3f3a36",
+          "lampShade": "#f2ece0",
+          "sky": "#18203a",
+          "curtains": "#9aa3ad",
+          "art": [
+            "#dcdcd6",
+            "#3f4a5a",
+            "#c9b48a"
+          ],
+          "wide": {
+            "position": [
+              0.15,
+              1.45,
+              4.9
+            ],
+            "look": [
+              0.15,
+              0.95,
+              -0.8
+            ],
+            "fov": 46
+          },
+          "scooter": true
+        }
+      },
+      "cast": {
+        "kevin": {
+          "character": "kevin",
+          "seat": "sofa",
+          "emotion": "happy",
+          "overrides": {
+            "shirt": "#7a2f5b",
+            "sleeves": "long",
+            "extras": [
+              "moustache",
+              "openShirt"
+            ]
+          }
+        },
+        "janet": {
+          "character": "janet",
+          "seat": "armchair",
+          "emotion": "deadpan"
+        },
+        "sandra": {
+          "character": "sandra",
+          "seat": "sofaLeft",
+          "emotion": "deadpan",
+          "hold": {
+            "right": "phone"
+          }
+        },
+        "doris": {
+          "character": "doris",
+          "seat": "scooter",
+          "emotion": "suspicious",
+          "hold": {
+            "right": "phone"
+          }
+        }
+      },
+      "beats": [
+        {
+          "hold": 0.7,
+          "speaker": "kevin",
+          "action": "stare",
+          "emotion": "smug",
+          "shot": "wide"
+        },
+        {
+          "hold": 1,
+          "speaker": "kevin",
+          "action": "stare",
+          "emotion": "smug",
+          "shot": "wide",
+          "overlay": {
+            "type": "text",
+            "text": "LATER",
+            "style": {
+              "top": 0.22,
+              "size": 80
+            }
+          },
+          "overlayFor": 1.8
+        },
+        {
+          "speaker": "kevin",
+          "listener": "sandra",
+          "text": "She wants cash and just me at the door.",
+          "emotion": "smug"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "sandra",
+          "text": "Should I leave the top two buttons of my shirt open?",
+          "emotion": "happy",
+          "gesture": "explain"
+        },
+        {
+          "speaker": "sandra",
+          "listener": "kevin",
+          "text": "She's coming for the cash, Kevin. The buttons don't matter.",
+          "emotion": "deadpan"
+        }
+      ],
+      "overlays": [
+        {
+          "type": "black",
+          "from": 0,
+          "until": 0.74,
+          "fade": 0.001
+        }
+      ]
+    },
+    {
+      "confessional": "kevin",
+      "overrides": {
+        "shirt": "#7a2f5b",
+        "sleeves": "long",
+        "extras": [
+          "moustache",
+          "openShirt"
+        ]
+      },
+      "beats": [
+        {
+          "text": "Physical attraction is the least important part of what we have.",
+          "emotion": "smug",
+          "gesture": "explain"
+        },
+        {
+          "text": "Obviously she's stunning.",
+          "emotion": "happy"
+        },
+        {
+          "text": "I've shown her photo to friends.",
+          "emotion": "smug",
+          "gesture": "point"
+        }
+      ]
+    },
+    {
+      "environment": {
+        "type": "livingRoom",
+        "options": {
+          "standing": true,
+          "seed": 19,
+          "wall": "#b9bec4",
+          "wallSide": "#d9d6cf",
+          "floor": "#8f8174",
+          "skirting": "#f4f4f1",
+          "rug": "#e3e0d8",
+          "rugBorder": "#9aa1aa",
+          "sofa": "#55595f",
+          "armchair": "#b8a68e",
+          "wood": "#3f3a36",
+          "lampShade": "#f2ece0",
+          "sky": "#18203a",
+          "curtains": "#9aa3ad",
+          "art": [
+            "#dcdcd6",
+            "#3f4a5a",
+            "#c9b48a"
+          ],
+          "wide": {
+            "position": [
+              0.15,
+              1.45,
+              4.9
+            ],
+            "look": [
+              0.15,
+              0.95,
+              -0.8
+            ],
+            "fov": 46
+          },
+          "scooter": true
+        }
+      },
+      "cast": {
+        "kevin": {
+          "character": "kevin",
+          "seat": "sofa",
+          "emotion": "happy",
+          "overrides": {
+            "shirt": "#7a2f5b",
+            "sleeves": "long",
+            "extras": [
+              "moustache",
+              "openShirt"
+            ]
+          }
+        },
+        "janet": {
+          "character": "janet",
+          "seat": "armchair",
+          "emotion": "deadpan"
+        },
+        "sandra": {
+          "character": "sandra",
+          "seat": "sofaLeft",
+          "emotion": "deadpan",
+          "hold": {
+            "right": "phone"
+          }
+        },
+        "martin": {
+          "character": "martin",
+          "seat": "standRight",
+          "emotion": "smug"
+        },
+        "doris": {
+          "character": "doris",
+          "seat": "scooter",
+          "emotion": "suspicious",
+          "hold": {
+            "right": "phone"
+          }
+        }
+      },
+      "beats": [
+        {
+          "speaker": "kevin",
+          "listener": "janet",
+          "text": "Why's Martin here?",
+          "emotion": "suspicious"
+        },
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "I thought you'd want your employees to meet her.",
+          "emotion": "deadpan"
+        },
+        {
+          "speaker": "martin",
+          "listener": "kevin",
+          "text": "I'm only here in a professional capacity.",
+          "emotion": "smug"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "martin",
+          "text": "You'll make her uncomfortable.",
+          "emotion": "angry",
+          "gesture": "point"
+        },
+        {
+          "speaker": "sandra",
+          "listener": "kevin",
+          "text": "You're the only one here who thinks this is a date.",
+          "emotion": "deadpan"
+        },
+        {
+          "hold": 2.2,
+          "sfx": "buzz",
+          "phone": {
+            "from": "Graham 🎳",
+            "messages": [
+              "Have you still got the footage from last Thursday?"
+            ]
+          }
+        },
+        {
+          "hold": 0.7,
+          "speaker": "doris",
+          "action": "stare",
+          "emotion": "nervous",
+          "shot": "cu"
+        },
+        {
+          "speaker": "janet",
+          "listener": "sandra",
+          "text": "Doris has a hunch. Let's hear what Bella says first.",
+          "emotion": "suspicious"
+        },
+        {
+          "speaker": "sandra",
+          "listener": "kevin",
+          "text": "She says she's outside. She wants you at the door.",
+          "emotion": "deadpan"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "janet",
+          "text": "Right. Nobody mention the loans.",
+          "emotion": "nervous",
+          "gesture": "hands_up"
+        },
+        {
+          "speaker": "kevin",
+          "listener": "janet",
+          "text": "I'd like her first impression of me to be positive.",
+          "emotion": "smug"
+        },
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "text": "Off you go, then.",
+          "emotion": "deadpan"
+        },
+        {
+          "hold": 1.3,
+          "speaker": "kevin",
+          "action": "stare",
+          "emotion": "happy",
+          "shot": "wide",
+          "sfx": "doorbell"
+        }
+      ]
+    },
+    {
+      "environment": {
+        "type": "driveway",
+        "options": {
+          "house": "kevin",
+          "night": true,
+          "car": "none",
+          "door": "open",
+          "wide": {
+            "position": [
+              -0.52,
+              1.5,
+              -1.4
+            ],
+            "look": [
+              -1.2,
+              1.22,
+              -2.72
+            ],
+            "fov": 34
+          }
+        }
+      },
+      "shotBase": "wide",
+      "cast": {
+        "kevin": {
+          "character": "kevin",
+          "seat": "doorIn",
+          "emotion": "happy",
+          "overrides": {
+            "shirt": "#7a2f5b",
+            "sleeves": "long",
+            "extras": [
+              "moustache",
+              "openShirt"
+            ]
+          }
+        }
+      },
+      "beats": [
+        {
+          "hold": 0.9,
+          "speaker": "kevin",
+          "action": "stare",
+          "emotion": "happy",
+          "shot": "wide"
+        },
+        {
+          "hold": 0.8,
+          "speaker": "kevin",
+          "action": "stare",
+          "emotion": "shocked",
+          "shot": "wide"
+        },
+        {
+          "speaker": "kevin",
+          "text": "Wait. You're not Bella.",
+          "emotion": "shocked",
+          "shot": "wide",
+          "look": "camera"
+        }
+      ]
+    }
+  ]
+}

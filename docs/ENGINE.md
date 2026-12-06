@@ -44,6 +44,22 @@ Every profile outputs 1080×1920, 30fps, H.264 yuv420p BT.709, AAC 48kHz stereo,
 | QA scorecard | `src/cli/qa.mjs` | Run on all three test renders |
 | Analytics by format | `src/analytics/analyse.mjs` `byFormat` | Weekly report dry run on real data (pilot posts only) |
 
+## Staging rule: nobody in front of the speaker (added 2026-12-06)
+
+Close-ups must never have another character clipping in front of, or overlapping, the person speaking.
+
+- **The camera enforces it.** Before each `mcu`, `cu`, `xcu` or `zoom` shot, `Director.js` (`#clearSide`) tests the camera position against every other character's head and chest. A blocker is anyone nearer the camera than the speaker and in frame, or anyone not well behind them who overlaps their head. A neighbour level with them at the edge of frame is fine. If the usual angle is blocked, the camera swings less towards the listener, then round the other side, until it is clear. The choice is made once per shot from rest positions, so it is stable and deterministic.
+- **It reports what it can't fix.** If no angle is clear, the render log prints `camera: no clear <shot> of <who> at <t>s`. The render writes these to `output/…/<id>.staging.txt` (`-test.staging.txt` for test renders), and QA fails **No blocked close-ups**.
+- **Fix the staging, not the camera.** Move someone to another seat, or shift them with `cast.<id>.nudge: [dx, dz]` (metres off their mark; negative z is further from the camera). Give neighbours about 0.6m. Keep gestures that sweep across the body (`point`) off anyone standing shoulder to shoulder.
+- **Tested:** E08 and E09 re-staged with the old, clipping positions. The camera cleared Kevin's close-ups in the hotel room and Sandra's in Janet and Kevin's living room. It flagged the close-ups it couldn't clear (Sandra between Martin and Janet). The episodes as staged now report none.
+
+## Caption timing: pause matching (added 2026-12-06)
+
+Kokoro gives no word timings, so `src/tts/align.mjs` splits each line at its punctuation and matches each phrase break to a silence in the audio. It used to take the longest silences, which could pick a trailing gap over a short comma pause: in S1E14 "Doris," sat on screen for most of Graham's line, then the rest rushed through. Series 1 now uses `gaps: "nearest"`: it picks the silences whose phrase lengths best fit each phrase's share of the phonemes, and falls back to an even split by phonemes when nothing fits. Pilots keep `"longest"`, the old behaviour, so their captions are unchanged (`make.mjs` chooses by kind; not re-rendered to confirm).
+
+- **Tested:** S1E12–E14 renders; the E14 `.srt` puts "Doris," at 53.73–54.28s and the rest of the line evenly to 58.38s.
+- **Not yet re-checked:** S1E01–E11 were rendered with the old method. An audit found 17 lines where the two methods differ by more than 0.35s; nothing has been re-rendered.
+
 ## Blender models (added 2026-12-06)
 
 Detailed props are modelled in Blender in the same low-poly, flat-shaded style and loaded as `.glb`. Characters stay procedural (their rig drives lip sync, expressions and gestures).

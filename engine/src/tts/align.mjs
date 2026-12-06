@@ -76,7 +76,43 @@ export function splitWords(text) {
  * Align a single line. Times are relative to the clip start.
  * Returns { words: [{text,start,end}], visemes: [{t,v}], speech: {start,end} }
  */
-export async function alignLine(text, samples, sampleRate, lang) {
+// Pick which internal silences are the phrase breaks (one per punctuation break, in order).
+//  "longest" (pilots, kept so they reproduce): the N-1 longest silences. Fails when a comma pause is shorter than a
+//            breath elsewhere in the line: "Doris, you still owe me…" put the break before "you", so "DORIS," sat on
+//            screen for 2.5s and the rest of the line crammed into the last second.
+//  "nearest" (default): the set of silences that makes every phrase last closest to its phoneme share (longer
+//            pauses preferred a little), chosen in order by dynamic programming; no plausible set: split by phoneme share.
+function pickGaps(silences, phrases, words, sp, method) {
+  const need = phrases.length - 1;
+  if (need <= 0 || silences.length < need) return [];
+  if (method === "longest") return [...silences].sort((a, b) => (b.end - b.start) - (a.end - a.start)).slice(0, need).sort((a, b) => a.start - b.start);
+  // each phrase should last roughly its share of the phonemes; score a choice of breaks by how far every phrase's length
+  // strays from that (log ratio), with a small bonus for longer pauses. If even the best choice is implausible, return []
+  // and the caller splits by phoneme share instead.
+  const totalW = words.reduce((s, w) => s + w.weight, 0), span = sp.end - sp.start, S = silences;
+  const share = phrases.map((ph) => (ph.reduce((s, w) => s + w.weight, 0) / totalW) * span);
+  const fit = (k, d) => Math.abs(Math.log(Math.max(d, 0.03) / share[k]));
+  const best = [], from = [];
+  for (let k = 0; k < need; k++) {
+    best.push(new Array(S.length).fill(Infinity)); from.push(new Array(S.length).fill(-1));
+    for (let i = k; i < S.length - (need - 1 - k); i++) {
+      const bonus = 2 * (S[i].end - S[i].start);
+      if (k === 0) { best[0][i] = fit(0, S[i].start - sp.start) - bonus; continue; }
+      for (let j = k - 1; j < i; j++) {
+        const c = best[k - 1][j] + fit(k, S[i].start - S[j].end) - bonus;
+        if (c < best[k][i]) { best[k][i] = c; from[k][i] = j; }
+      }
+    }
+  }
+  let bi = -1, bc = Infinity;
+  best[need - 1].forEach((c, i) => { const t = c + fit(need, sp.end - S[i].end); if (t < bc) { bc = t; bi = i; } });
+  if (bi < 0 || bc / phrases.length > 0.45) return [];
+  const out = [];
+  for (let k = need - 1, i = bi; k >= 0; k--) { out.unshift(S[i]); i = from[k][i]; }
+  return out;
+}
+
+export async function alignLine(text, samples, sampleRate, lang, { gaps: method = "nearest" } = {}) {
   const env = envelope(samples, sampleRate);
   const sp = analyseSpeech(env);
   const words = splitWords(text);
@@ -87,9 +123,8 @@ export async function alignLine(text, samples, sampleRate, lang) {
   const phrases = [[]];
   words.forEach((w, i) => { phrases.at(-1).push(w); if (w.breakAfter && i < words.length - 1) phrases.push([]); });
 
-  // choose the N-1 longest silences for the N phrase boundaries, keep temporal order
-  const gaps = [...sp.silences].sort((a, b) => (b.end - b.start) - (a.end - a.start))
-    .slice(0, phrases.length - 1).sort((a, b) => a.start - b.start);
+  // which silences are the phrase boundaries (see pickGaps)
+  const gaps = pickGaps(sp.silences, phrases, words, sp, method);
 
   // phrase time ranges
   const totalW = words.reduce((s, w) => s + w.weight, 0);

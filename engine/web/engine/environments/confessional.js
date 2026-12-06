@@ -164,7 +164,6 @@ function janet(room, scene) { // immaculate conservatory: white uPVC, cream cush
 }
 
 function doris(room, scene) { // the front-room window, from the street side: a net curtain twitching
-  box(4.4, 3, 0.12, "#c9b9a2", [0, 1.5, 0.75], room, [0, 0, 0], false);       // house front (with a window hole below)
   // window frame around the hole the camera looks through
   const W = 1.5, H = 1.3, cy = 1.25;
   const wall = M("#b7a58c");

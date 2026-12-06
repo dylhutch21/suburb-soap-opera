@@ -5,6 +5,9 @@ import path from "node:path";
 import puppeteer from "puppeteer";
 import { startServer } from "../server/serve.mjs";
 
+// staging problems the camera reports while rendering ("camera: no clear cu of kevin at 12.09s; …"): collected per run so
+// make.mjs can write them beside the video, where qa.mjs fails the "No blocked close-ups" check
+export const stagingWarnings = [];
 async function openEngine(epId, { width, height }, extra = "") {
   const server = await startServer(0); // ephemeral port: never clashes with a running preview
   const port = server.address().port;
@@ -13,7 +16,11 @@ async function openEngine(epId, { width, height }, extra = "") {
     args: ["--ignore-gpu-blocklist", "--enable-gpu-rasterization", "--use-angle=metal", "--disable-background-timer-throttling", "--font-render-hinting=none"],
   });
   const page = await browser.newPage();
-  page.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") console.log("  [page]", m.text()); });
+  page.on("console", (m) => {
+    if (!["error", "warn", "warning"].includes(m.type())) return;
+    const t = m.text(); if (t.startsWith("camera: ")) { if (!stagingWarnings.includes(t)) stagingWarnings.push(t); else return; }
+    console.log("  [page]", t);
+  });
   page.on("pageerror", (e) => console.log("  [page error]", e.message));
   await page.setViewport({ width, height, deviceScaleFactor: 1 });
   await page.goto(`http://127.0.0.1:${port}/?ep=${epId}&render=1${extra}`, { waitUntil: "networkidle0" });

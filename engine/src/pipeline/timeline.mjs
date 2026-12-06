@@ -13,6 +13,8 @@ import { execFileSync } from "node:child_process";
 // arm poses for holding props (see Performer: flex = forward raise, abd = outward, yaw = inward/outward swing, bend = elbow)
 const HOLD_POSES = {
   phone: { flex: 0.62, abd: 0.12, yaw: -0.45, bend: 1.75, lift: 0, reach: 1 },   // held up in front of the chest, screen towards her
+  flowers: { flex: 0.42, abd: 0.1, yaw: -0.3, bend: 1.2, lift: 0, reach: 1 },  // bouquet held up in front, at his side of the chest
+  letter: { flex: 0.62, abd: 0.12, yaw: -0.45, bend: 1.75, lift: 0, reach: 1 },  // held up to read, like the phone
   sock: { flex: 0.32, abd: 0.16, yaw: 0.05, bend: 0.75, lift: 0, reach: 1 },     // dangling from a hand by her side
   default: { flex: 0.5, abd: 0.12, yaw: -0.2, bend: 1.4, lift: 0, reach: 1 },
   // two-handed ("both"): the same pose on each arm, the prop sits on the chest between the hands
@@ -62,7 +64,7 @@ function mixSfx(mix, sr, e, level) {
   for (let s = 0; s < len; s++) { const k = at + s; if (k >= mix.length) break; mix[k] += src[s] * g * Math.min(1, (len - s) / fade); }
 }
 
-export async function buildTimeline(ep, { log = console.log } = {}) {
+export async function buildTimeline(ep, { log = console.log, gaps = "nearest" } = {}) { // gaps: "longest" for pilots (see tts/align.mjs)
   const outDir = path.join(paths.build, ep.id);
   fs.mkdirSync(outDir, { recursive: true });
   const castIds = Object.keys(ep.cast);
@@ -85,7 +87,7 @@ export async function buildTimeline(ep, { log = console.log } = {}) {
     const cast = ep.cast[b.speaker];
     const t0 = Date.now();
     const a = repitch(await synthesize(b.say ?? b.text, { voice: cast.voice, speed: speedOf(b) }), pitchOf(b.speaker));
-    const al = await alignLine(b.say ?? b.text, a.samples, a.sampleRate, voiceLang(cast.voice));
+    const al = await alignLine(b.say ?? b.text, a.samples, a.sampleRate, voiceLang(cast.voice), { gaps });
     if (b.say) { const shown = b.text.split(/\s+/).filter(Boolean); al.words.forEach((w, k) => (w.text = shown[k] ?? w.text)); }
     clips.push({ ...a, ...al });
     log(`  voice ${i + 1}/${ep.beats.length} ${b.speaker}: "${b.text}" (${(al.speech.end - al.speech.start).toFixed(2)}s speech, ${Date.now() - t0}ms)`);

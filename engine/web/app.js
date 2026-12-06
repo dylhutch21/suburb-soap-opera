@@ -52,7 +52,7 @@ for (const [id, c] of Object.entries(tl.cast)) {
     // plant the soles on the floor: thigh + shin + half a shoe reach 0.525*height + 0.035 below the hips (0.07 above root)
     const s = c.spec.scale || 1, h = ch.spec?.build?.height ?? c.spec.build?.height ?? 1;
     ch.root.position.y = seat.floor + s * (0.525 * h + 0.035 - 0.07);
-    scene.add(contactShadow(seat.position, seat.floor)); // soft dark patch under standing feet: grounds them
+    scene.add(contactShadow(c.nudge ? seat.position.clone().add(new THREE.Vector3(c.nudge[0], 0, c.nudge[1] || 0)) : seat.position, seat.floor)); // soft dark patch under standing feet: grounds them
   }
   for (const [hand, prop] of Object.entries(c.hold || {})) { // props held in a hand (the arm is locked by the Performer)
     const mesh = heldProp(prop); if (!mesh) continue;
@@ -134,6 +134,23 @@ function heldProp(name) {
     const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.15, 0.075), new THREE.MeshBasicMaterial({ color: "#7fc4ff" })); scr.position.z = -0.009; scr.rotation.y = Math.PI; g.add(scr); // screen faces the player
     for (const [x, c] of [[-0.12, "#e8473c"], [0.12, "#2f8fe0"]]) { const grip = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.09, 0.022), new THREE.MeshLambertMaterial({ color: c })); grip.position.x = x; g.add(grip); }
     g.rotation.x = -0.5;
+  } else if (name === "letter") { // an opened A4 letter, folded in thirds, held up to read: white sheet, a printed letterhead band and lines
+    const paper = new THREE.MeshLambertMaterial({ color: "#f6f4ee", side: THREE.DoubleSide });
+    const ink = new THREE.MeshBasicMaterial({ color: "#5d6470" }), head = new THREE.MeshBasicMaterial({ color: "#b3262d" });
+    for (const [y, rx] of [[0.07, 0.1], [0, 0], [-0.07, -0.1]]) { const f = new THREE.Mesh(new THREE.PlaneGeometry(0.21, 0.07), paper); f.position.y = y; f.rotation.x = rx; g.add(f); }
+    const band = new THREE.Mesh(new THREE.PlaneGeometry(0.17, 0.014), head); band.position.set(0, 0.092, -0.004); band.rotation.set(0.1, Math.PI, 0); g.add(band);
+    for (let i = 0; i < 6; i++) { const l = new THREE.Mesh(new THREE.PlaneGeometry(0.15 - (i % 3) * 0.02, 0.005), ink); l.position.set(0, 0.05 - i * 0.02, -0.004); l.rotation.y = Math.PI; g.add(l); }
+    g.rotation.x = -0.3; g.position.set(0, 0.02, 0.06);
+  } else if (name === "flowers") { // supermarket bouquet in a clear cellophane cone, with a yellow reduced sticker
+    const cello = new THREE.MeshLambertMaterial({ color: "#eef6f8", transparent: true, opacity: 0.55, side: THREE.DoubleSide, flatShading: true });
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.34, 8, 1, true), cello); cone.rotation.x = Math.PI; cone.position.y = 0.12; g.add(cone);
+    const stem = new THREE.MeshLambertMaterial({ color: "#4f8a4a", flatShading: true });
+    for (let i = 0; i < 7; i++) { const st = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.3, 4), stem); st.position.set(Math.sin(i * 2.3) * 0.03, 0.08, Math.cos(i * 2.3) * 0.03); st.rotation.set(Math.cos(i * 2.3) * 0.15, 0, -Math.sin(i * 2.3) * 0.15); g.add(st); }
+    const cols = ["#e8457a", "#f2c94c", "#e86f5b", "#f4f1ea", "#9b7ed6", "#e8457a", "#f2c94c"];
+    for (let i = 0; i < 7; i++) { const a = i * 2.3, d = i === 0 ? 0 : 0.055; const b = new THREE.Mesh(new THREE.IcosahedronGeometry(0.04, 0), new THREE.MeshLambertMaterial({ color: cols[i], flatShading: true })); b.position.set(Math.sin(a) * d, 0.26 + (i % 3) * 0.015, Math.cos(a) * d); g.add(b); }
+    for (let i = 0; i < 5; i++) { const lf = new THREE.Mesh(new THREE.ConeGeometry(0.02, 0.09, 3), stem); const a = i * 1.26; lf.position.set(Math.sin(a) * 0.075, 0.21, Math.cos(a) * 0.075); lf.rotation.set(Math.cos(a) * 0.6, 0, -Math.sin(a) * 0.6); g.add(lf); }
+    const sticker = new THREE.Mesh(new THREE.PlaneGeometry(0.05, 0.035), new THREE.MeshBasicMaterial({ color: "#ffd21f", side: THREE.DoubleSide })); sticker.position.set(0, 0.06, 0.07); sticker.rotation.x = 0.3; g.add(sticker);
+    g.position.set(0, -0.05, 0.04); g.rotation.x = 0.15;
   } else if (name === "binoculars") { // two black barrels on a bridge, held at chest height
     const blk = new THREE.MeshLambertMaterial({ color: "#1c1d20", flatShading: true }), lens = new THREE.MeshBasicMaterial({ color: "#3d5a78" });
     for (const x of [-0.045, 0.045]) {

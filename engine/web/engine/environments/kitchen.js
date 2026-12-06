@@ -1,6 +1,11 @@
 // Reusable low-poly kitchen, daytime. Martin and Sandra sit on chairs at a round kitchen table, in the same
 // spots as the sofa/armchair, with the units, sink, dishwasher, hob and fridge along the back wall.
-// Options: { props: ["dishwasher"] } opens the dishwasher door with the bottom rack pulled out (insert shot); "yoghurt" puts a furry 2019 yoghurt pot on the table (insert shot); "phone" puts a smartphone face-up on the table (insert shot "phone"; screen from options.phoneScreen, see props/phone.js).
+// Options: { standing: true } adds standing marks "standBack" and "standRight".
+//          { dressed: true } fills the upper walls: cornice, open shelf of jars, clock, calendar, utensil rail with pans,
+//            cooker hood, pendant lights, wallpaper stripe, doormat and the cat's bowls. Off by default so the pilots reproduce.
+//          { group: true } everyone stands: no table or chairs, four marks in a shallow arc facing the camera
+//            ("groupLeft", "groupMidLeft", "groupMidRight", "groupRight") and a wider opening shot that holds all four.
+//          { props: ["dishwasher"] } opens the dishwasher door with the bottom rack pulled out (insert shot); "yoghurt" puts a furry 2019 yoghurt pot on the table (insert shot); "phone" puts a smartphone face-up on the table (insert shot "phone"; screen from options.phoneScreen, see props/phone.js).
 import * as THREE from "three";
 import { rng, lerp } from "../util/math.js";
 import { smartphone, phoneInsert } from "../props/phone.js";
@@ -67,6 +72,98 @@ function yoghurt(parent, pos, r) { // pot from 2019: peeled foil lid, mouldy fur
   }
   const spoon = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.004, 0.13), M("#c3c9cf")); spoon.position.set(-0.07, 0.003, 0.03); spoon.rotation.y = 0.5; g.add(spoon); // nobody's touching it
   return g;
+}
+
+// Set dressing for the upper half of the room (options.dressed). Uses no rng so it never shifts the floor tiles.
+function dress(room, o) {
+  const unitDark = "#" + new THREE.Color(o.units).multiplyScalar(0.82).getHexString();
+  // wallpaper: soft vertical stripes above the splashback, and a dado rail where they stop
+  const stripe = "#" + new THREE.Color(o.wall).multiplyScalar(0.94).getHexString();
+  for (let x = -2.9; x < 3.0; x += 0.24) box(0.09, 3.8 - 1.42, 0.004, stripe, [x, 1.42 + (3.8 - 1.42) / 2, D0 + 0.002], [0, 0, 0], room, false);
+  box(6, 0.04, 0.03, "#f1ebe0", [0, 1.42, D0 + 0.015], [0, 0, 0], room, false);
+  // cornice along the top of the wall cupboards, and two more cupboards over the fridge
+  for (const [x, w] of [[-2.0, 1.2], [0.7, 1.2]]) box(w + 0.04, 0.05, 0.38, unitDark, [x, 2.285, D0 + 0.19], [0, 0, 0], room);
+  box(0.82, 0.38, 0.4, o.units, [2.1, 2.42, D0 + 0.2], [0, 0, 0], room);
+  box(0.004, 0.36, 0.01, unitDark, [2.1, 2.42, D0 + 0.405], [0, 0, 0], room, false);
+  // cooker hood over the hob
+  box(0.62, 0.16, 0.42, "#c3c9cf", [-2.3, 1.5, D0 + 0.25], [0, 0, 0], room);
+  box(0.24, 0.55, 0.22, "#b3b9bf", [-2.3, 1.84, D0 + 0.12], [0, 0, 0], room);
+  // open shelf above the window: jars, cookbooks, a trailing plant
+  const sh = new THREE.Group(); sh.position.set(-0.5, 2.48, D0); room.add(sh);
+  box(1.3, 0.04, 0.24, o.wood, [0, 0, 0.12], [0, 0, 0], sh);
+  for (const s of [1, -1]) box(0.03, 0.12, 0.2, "#3a3330", [s * 0.5, -0.07, 0.1], [0, 0, 0], sh);
+  [["#f2c94c", 0.16], ["#d65a4a", 0.12], ["#c9a06a", 0.14]].forEach(([lid, h], i) => {
+    const x = -0.55 + i * 0.15;
+    cyl(0.055, 0.055, h, M("#e9f1f2", { transparent: true, opacity: 0.85 }), [x, 0.02 + h / 2, 0.12], sh, 10);
+    cyl(0.06, 0.06, 0.03, lid, [x, 0.035 + h, 0.12], sh, 10);
+  });
+  [["#5d7fa3", 0.24], ["#e86f5b", 0.2], ["#6aa35a", 0.22], ["#f2c94c", 0.19]].forEach(([c, h], i) => box(0.045, h, 0.17, c, [-0.08 + i * 0.05, 0.02 + h / 2, 0.11], [0, 0, i === 3 ? -0.25 : 0], sh));
+  cyl(0.07, 0.055, 0.1, "#c4703f", [0.4, 0.07, 0.12], sh, 8);
+  for (let i = 0; i < 7; i++) {
+    const leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(0.045, 0), M(i % 2 ? "#4f8a4a" : "#6aa35a"));
+    leaf.position.set(0.4 + (i % 3 - 1) * 0.06, 0.12 - i * 0.07, 0.2 + (i % 2) * 0.03); leaf.castShadow = true; sh.add(leaf);
+  }
+  // wall clock above the right cupboards
+  const clk = new THREE.Group(); clk.position.set(0.7, 2.82, D0 + 0.02); room.add(clk);
+  const face = cyl(0.2, 0.2, 0.04, "#f7f5ef", [0, 0, 0], clk, 20); face.rotation.x = Math.PI / 2;
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.02, 6, 20), M("#d65a4a")); rim.position.z = 0.02; clk.add(rim);
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; box(0.015, 0.04, 0.005, "#2b2b2b", [Math.sin(a) * 0.16, Math.cos(a) * 0.16, 0.025], [0, 0, -a], clk, false); }
+  box(0.014, 0.11, 0.006, "#2b2b2b", [0.03, 0.045, 0.03], [0, 0, -0.6], clk, false);   // hour hand
+  box(0.01, 0.15, 0.006, "#2b2b2b", [-0.05, -0.055, 0.034], [0, 0, -2.4], clk, false); // minute hand
+  // calendar between the left cupboards and the window
+  const cal = new THREE.Group(); cal.position.set(-1.19, 1.92, D0 + 0.01); room.add(cal);
+  box(0.3, 0.2, 0.006, "#6aa35a", [0, 0.12, 0], [0, 0, 0], cal, false); // picture
+  box(0.3, 0.22, 0.006, "#ffffff", [0, -0.09, 0], [0, 0, 0], cal, false);
+  for (let j = 0; j < 4; j++) for (let i = 0; i < 6; i++) box(0.03, 0.025, 0.004, (i + j) % 7 === 3 ? "#d65a4a" : "#c9ced3", [-0.11 + i * 0.044, -0.03 - j * 0.04, 0.005], [0, 0, 0], cal, false);
+  // utensil rail under the right cupboards with pans and a ladle hanging off it
+  box(1.0, 0.02, 0.02, "#c3c9cf", [0.7, 1.46, D0 + 0.05], [0, 0, 0], room, false);
+  for (const [x, kind] of [[0.3, "pan"], [0.55, "ladle"], [0.75, "spat"], [1.0, "pan"]]) {
+    box(0.008, 0.05, 0.008, "#8a9096", [x, 1.43, D0 + 0.05], [0, 0, 0], room, false);
+    if (kind === "pan") { const pan = cyl(0.11, 0.09, 0.04, "#2b2b2b", [x, 1.23, D0 + 0.06], room, 12); pan.rotation.x = Math.PI / 2; box(0.025, 0.14, 0.012, "#2b2b2b", [x, 1.36, D0 + 0.06], [0, 0, 0], room); }
+    else { box(0.015, 0.2, 0.01, kind === "ladle" ? "#c3c9cf" : "#3a3330", [x, 1.31, D0 + 0.05], [0, 0, 0], room); box(kind === "ladle" ? 0.06 : 0.05, 0.05, 0.02, kind === "ladle" ? "#c3c9cf" : "#3a3330", [x, 1.19, D0 + 0.05], [0, 0, 0], room); }
+  }
+  // ceiling (the group wide sees up to it)
+  box(6.2, 0.06, 7.2, M("#f4ecd8", { emissive: "#7a7060" }), [0, 3.83, 1.3], [0, 0, 0], room, false);
+  for (let ix = -8; ix < 8; ix++) for (let iz = 12; iz < 18; iz++) box(0.4, 0.02, 0.4, (ix + iz) & 1 ? o.tileB : o.tileA, [ix * 0.4 + 0.2, -0.01, D0 + iz * 0.4 + 0.2], [0, 0, 0], room, false); // floor runs on under the group wide
+  // side walls: same stripe; a back door, coat hooks, radiator and a print on the right; pictures, mug shelf, radiator and a plant on the left
+  for (const sx of [1, -1]) for (let z = -2.1; z < 4.8; z += 0.24) box(0.004, 3.8 - 1.42, 0.09, stripe, [sx * 2.998, 1.42 + (3.8 - 1.42) / 2, z], [0, 0, 0], room, false);
+  for (const sx of [1, -1]) box(0.03, 0.04, 7, "#f1ebe0", [sx * 2.985, 1.42, 1.3], [0, 0, 0], room, false);
+  const wall = (sx, z) => { const g = new THREE.Group(); g.position.set(sx * 3.0, 0, z); g.rotation.y = -sx * Math.PI / 2; room.add(g); return g; }; // local +z faces into the room, local +x runs along the wall
+  const radiator = (g, x, w) => { for (let i = 0; i < Math.round(w / 0.07); i++) box(0.05, 0.55, 0.06, "#f4f1ea", [x - w / 2 + 0.035 + i * 0.07, 0.45, 0.06], [0, 0, 0], g); box(w, 0.03, 0.04, "#e6e1d6", [x, 0.74, 0.06], [0, 0, 0], g); };
+  const frame = (g, x, y, w, h, c, mount = "#f7f5ef") => { box(w, h, 0.03, "#3a3330", [x, y, 0.02], [0, 0, 0], g); box(w - 0.06, h - 0.06, 0.01, mount, [x, y, 0.04], [0, 0, 0], g, false); box(w - 0.16, h - 0.16, 0.01, c, [x, y, 0.046], [0, 0, 0], g, false); };
+  { // right wall (local x = world z)
+    const g = wall(1, 0);
+    box(1.0, 2.15, 0.06, "#f1ebe0", [0.3, 1.075, 0.02], [0, 0, 0], g);            // door frame
+    box(0.86, 2.05, 0.05, unitDark, [0.3, 1.025, 0.05], [0, 0, 0], g);              // back door
+    box(0.6, 0.8, 0.01, M(o.sky, { emissive: "#6a8aa0" }), [0.3, 1.5, 0.08], [0, 0, 0], g, false); // glass
+    box(0.02, 0.8, 0.012, "#f1ebe0", [0.3, 1.5, 0.086], [0, 0, 0], g, false); box(0.6, 0.02, 0.012, "#f1ebe0", [0.3, 1.5, 0.086], [0, 0, 0], g, false);
+    box(0.12, 0.03, 0.04, "#d9b36a", [-0.02, 1.0, 0.09], [0, 0, 0], g);              // handle
+    box(0.5, 0.05, 0.04, o.wood, [1.15, 1.7, 0.03], [0, 0, 0], g);                   // coat hooks
+    for (const x of [0.98, 1.15, 1.32]) box(0.025, 0.06, 0.06, "#d9b36a", [x, 1.66, 0.06], [0, 0, 0], g);
+    box(0.32, 0.6, 0.03, "#d65a4a", [0.98, 1.36, 0.08], [0, 0, 0.04], g);            // apron
+    box(0.3, 0.5, 0.06, "#5d7fa3", [1.32, 1.4, 0.09], [0, 0, -0.03], g);              // shopping bag
+    radiator(g, -0.9, 0.9); frame(g, -0.9, 1.85, 0.6, 0.45, "#6aa35a");
+    frame(g, 2.1, 1.8, 0.45, 0.6, "#f2c94c");
+  }
+  { // left wall (local x = world -z)
+    const g = wall(-1, 0);
+    radiator(g, -0.3, 1.0);
+    frame(g, -0.55, 1.85, 0.45, 0.55, "#5d7fa3"); frame(g, -0.05, 1.95, 0.35, 0.35, "#e86f5b"); frame(g, -0.05, 1.55, 0.35, 0.3, "#f2c94c");
+    box(0.8, 0.04, 0.2, o.wood, [1.0, 1.55, 0.1], [0, 0, 0], g);                     // mug shelf
+    [["#f2c94c"], ["#5d7fa3"], ["#e86f5b"], ["#6aa35a"]].forEach(([c], i) => cyl(0.045, 0.04, 0.1, c, [0.72 + i * 0.18, 1.62, 0.1], g, 8));
+    const pot = cyl(0.16, 0.12, 0.32, "#c4703f", [-1.6, 0.16, 0.25], g, 8);         // tall plant in the corner by the camera
+    for (let i = 0; i < 9; i++) { const lf = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.5, 4), M(i % 2 ? "#4f8a4a" : "#6aa35a")); lf.position.set(-1.6 + Math.sin(i * 2.4) * 0.12, 0.55 + (i % 3) * 0.12, 0.25 + Math.cos(i * 2.4) * 0.12); lf.rotation.set(Math.cos(i * 2.4) * 0.5, 0, -Math.sin(i * 2.4) * 0.5); lf.castShadow = true; g.add(lf); }
+  }
+  // two pendant lights over the middle of the room
+  for (const x of [-0.75, 0.55]) {
+    box(0.01, 0.75, 0.01, "#2b2b2b", [x, 3.42, -0.45], [0, 0, 0], room, false);
+    const shade = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.16, 10, 1, true), M("#d65a4a", { side: THREE.DoubleSide })); shade.position.set(x, 2.98, -0.45); room.add(shade);
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 6), new THREE.MeshBasicMaterial({ color: "#fff4cf" })); bulb.position.set(x, 2.9, -0.45); room.add(bulb);
+  }
+  // doormat in front of the sink and the cat's two bowls by the fridge
+  box(0.8, 0.012, 0.45, "#8a6142", [-0.5, 0.006, FRONT + 0.3], [0, 0, 0], room, false);
+  box(0.7, 0.002, 0.35, "#a8784f", [-0.5, 0.013, FRONT + 0.3], [0, 0, 0], room, false);
+  for (const [x, c] of [[1.55, "#5d7fa3"], [1.75, "#e86f5b"]]) { cyl(0.07, 0.08, 0.05, c, [x, 0.025, FRONT + 0.25], room, 10); cyl(0.055, 0.055, 0.006, "#7a5a3a", [x, 0.048, FRONT + 0.25], room, 10); }
 }
 
 export function build(scene, opts = {}) {
@@ -163,7 +260,7 @@ export function build(scene, opts = {}) {
   for (const [mx, my, c] of [[0.1, 1.73, "#f2c94c"], [-0.15, 1.4, "#5d7fa3"], [0.25, 1.1, "#6aa35a"], [-0.05, 0.9, "#d65a4a"]]) box(0.05, 0.05, 0.02, c, [mx, my, 0.37], [0, 0, 0], fr);
 
   // round kitchen table with a gingham cloth, fruit bowl and mugs
-  const table = new THREE.Group(); table.position.set(0.05, 0, -0.25); room.add(table);
+  const table = new THREE.Group(); table.position.set(0.05, 0, -0.25); if (!o.group) room.add(table);
   cyl(0.06, 0.08, 0.68, o.wood, [0, 0.34, 0], table, 8);
   cyl(0.28, 0.3, 0.04, o.wood, [0, 0.02, 0], table, 10);
   cyl(0.46, 0.46, 0.04, o.wood, [0, 0.7, 0], table, 16);
@@ -178,7 +275,7 @@ export function build(scene, opts = {}) {
 
   // chairs, angled like the sofa/armchair so the existing camera framing works
   const seatAnchor = (grp, top) => ({ position: new THREE.Vector3(0, top, 0.06).applyAxisAngle(new THREE.Vector3(0, 1, 0), grp.rotation.y).add(grp.position), rotationY: grp.rotation.y });
-  const place = (x, z, rot) => { const c = chair(o.chair); c.group.position.set(x, 0, z); c.group.rotation.y = rot; room.add(c.group); return seatAnchor(c.group, c.seatTop); };
+  const place = (x, z, rot) => { const c = chair(o.chair); c.group.position.set(x, 0, z); c.group.rotation.y = rot; if (!o.group) room.add(c.group); return seatAnchor(c.group, c.seatTop); };
   const left = place(-0.62, -0.72, 0.68), right = place(0.74, -0.62, -0.68), side = place(-1.2, -0.25, 1.05);
 
   // props
@@ -210,6 +307,8 @@ export function build(scene, opts = {}) {
     inserts.yoghurt = { position: [p.x + 0.2, p.y + 0.3, p.z + 0.55], look: [p.x, p.y + 0.06, p.z], fov: 34 };
   }
 
+  if (o.dressed) dress(room, o);
+
   // bright daytime lighting
   scene.add(new THREE.HemisphereLight("#fff6e6", "#b89a80", 1.35));
   const key = new THREE.DirectionalLight("#ffeccc", 2.3); key.position.set(2.2, 4.2, 3.6); key.target.position.set(0, 0.6, -0.8);
@@ -227,7 +326,16 @@ export function build(scene, opts = {}) {
     floor: { position: new THREE.Vector3(1.25, 0.01, 0.35), rotationY: -0.4 },               // cat spot: on the floor by Martin
   };
   Object.assign(seats, { sofa: left, armchair: right, sofaLeft: side }); // living-room names still work
+  if (o.standing) { // standing marks for a fourth (or fifth) person: "standBack" (behind the table, in front of the units), "standRight"
+    seats.standBack = { position: new THREE.Vector3(0.1, 0.6, -1.32), rotationY: 0, legs: "stand", floor: 0 };
+    seats.standRight = { position: new THREE.Vector3(1.5, 0.6, 0.1), rotationY: -0.95, legs: "stand", floor: 0 };
+  }
+  if (o.group) { // everyone on their feet in a shallow arc in front of the units, all facing in towards the middle
+    const mark = (x, z, rot) => ({ position: new THREE.Vector3(x, 0.6, z), rotationY: rot, legs: "stand", floor: 0 });
+    Object.assign(seats, { groupLeft: mark(-1.15, 0.2, 0.62), groupMidLeft: mark(-0.45, -0.32, 0.22), groupMidRight: mark(0.3, -0.32, -0.22), groupRight: mark(1.0, 0.2, -0.62) });
+  }
   const cameraHints = { wide: { position: [-0.2, 1.5, 4.45], look: [-0.2, 0.86, -0.7], fov: 49 }, inserts };
+  if (o.group) cameraHints.wide = { position: [-0.075, 1.55, 5.6], look: [-0.075, 1.25, -0.6], fov: 52 }; // head-to-knee on all four
   if (opts.confessional) { // Martin's confessional: a chair pulled out in front of the table, facing the camera
     const c = chair(o.chair); c.group.position.set(0.15, 0, 0.55); room.add(c.group);
     seats.confessional = seatAnchor(c.group, c.seatTop);

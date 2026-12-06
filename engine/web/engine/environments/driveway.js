@@ -10,6 +10,7 @@
 //   { door: "open" }    the front door swung open into a lit hallway (stairs, coats). Doorstep seats: "doorIn" (in the
 //                       doorway, nearest the path), "doorBeside" (beside them, just inside), "doorstep" (a caller on the
 //                       path, to one side, facing the door). The wide becomes a doorstep shot. Use with { car: "none" }.
+//   { crowd: true }     with door "open": "stepNear", "stepMid", "stepFar" and "caller": a shallow arc out front, and a wider wide.
 import * as THREE from "three";
 import { sock } from "../props/sock.js";
 import { scooter } from "../props/scooter.js";
@@ -178,6 +179,10 @@ export function build(scene, opts = {}) {
     const shade = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), new THREE.MeshBasicMaterial({ color: "#fff0cf" })); shade.position.set(dx, 2.32, -4.0); room.add(shade);
     const spill = new THREE.PointLight("#ffd7a3", 2.2, 3.6, 1.3); spill.position.set(dx + 0.2 * -h, 1.75, -2.55); room.add(spill); // hall light spilling out onto the step (lights the caller's face)
   }
+  // the roof: grey concrete tiles pitched back from the top of the front wall, a ridge and a chimney (seen only in wide, high shots)
+  const roof = new THREE.Mesh(new THREE.BoxGeometry(26, 0.12, 3.4), M(kevin ? "#4a4c52" : "#5a524c")); roof.position.set(0, 5.75, -4.2); roof.rotation.x = 0.72; roof.receiveShadow = true; room.add(roof);
+  box(26, 0.1, 0.3, "#3f3a36", [0, 4.62, -2.95], room, [0, 0, 0], false);                                 // fascia
+  box(0.7, 1.2, 0.7, new THREE.MeshLambertMaterial({ map: brick(0.4, 0.6, kevin ? "kevin" : "martin") }), [kevin ? 2.4 : -2.4, 6.6, -4.8], room); // chimney stack
   // the neighbouring semis' side walls either side of the drive: brick behind every camera angle, never open sky
   const side = new THREE.MeshLambertMaterial({ map: brick(8, 5, kevin ? "kevin" : "martin") });
   for (const sx of [-1, 1]) {
@@ -240,6 +245,10 @@ export function build(scene, opts = {}) {
   if (open) { // doorstep marks; x offsets point away from the hinge, rotations mirror with the house
     const at = (x, z, rot) => ({ position: new THREE.Vector3(dx + x * -h, STAND_Y, z), rotationY: rot * -h, legs: "stand", floor: 0 });
     Object.assign(seats, { doorIn: at(0.22, -2.72, 0.5), doorBeside: at(-0.24, -2.8, 0.35), doorstep: at(0.9, -2.2, -1.75) });
+    // { crowd: true }: everyone spills out onto the front in a shallow arc, all turned towards one spot on the path (so close-ups
+    // shoot from the path side, clear of the others): "stepNear", "stepMid", "stepFar" out along the house front on the hinge
+    // side, and "caller" on the path at the far end of the arc (instead of "doorstep")
+    if (o.crowd) Object.assign(seats, { stepNear: at(-0.85, -2.42, 0.3), stepMid: at(-1.4, -2.2, 0.6), stepFar: at(-1.92, -1.9, 0.88), caller: at(1.0, -2.05, -0.75) });
   }
   const props = {}, inserts = {};
   if (o.props.includes("sockPhone")) {
@@ -249,6 +258,7 @@ export function build(scene, opts = {}) {
   }
   // fixed waist-up two-shot, car behind them
   const wide = open ? { position: [dx + 0.45 * -h, 1.45, 1.3], look: [dx + 0.35 * -h, 1.15, -2.5], fov: 40 } : { position: [0.1, 1.25, 4.3], look: [0.05, 0.86, -0.45], fov: 40 };
+  if (open && o.crowd) Object.assign(wide, { position: [dx + 2.35 * -h, 1.75, 1.2], look: [dx + -0.45 * -h, 1.05, -2.3], fov: 60 }); // three-quarter view along the arc from the caller's end
   return { root: room, seats, props, cameraHints: { closeSide: open ? 0.3 : undefined, wide, inserts } };
 }
 

@@ -13,7 +13,7 @@ Britain's most unhinged animated soap opera. A serialised British animated soap 
 7. **Don't claim it works until it's tested.** Report what was verified (render, stills, QA) and what wasn't.
 8. **Secrets.** Never read `alfred.secrets.local`. Never request or display the Buffer API key (Keychain only). Nothing Jeeves-related goes in this repo.
 9. **Audience.** Keep it suitable for a broad audience, including younger viewers. Max one f-word per video. Don't stereotype viewers, and not every storyline is about cheating.
-10. **David** gets no confessional without approval. **Doris** was approved on 2026-12-05 (`characters/doris.json`). **Graham** has no model yet; don't use him until one is approved.
+10. **David** gets no confessional without approval. **Doris** was approved on 2026-12-05 (`characters/doris.json`). **Graham** was approved on 2026-12-06 (`characters/graham.json`).
 
 ## Daily schedule (UK time)
 
@@ -30,5 +30,6 @@ Set in `engine/series.json` → `schedule`.
 - Read `docs/FORMATS.md` before writing any script, `docs/STORY.md` before touching story, `docs/ENGINE.md` before changing the engine.
 - Check every script: `node src/cli/make.mjs <file> --check` (format, script and continuity rules). Then QA: `node src/cli/qa.mjs <file>`.
 - Ask Dylan for the length and the absurdity and darkness ratings if the brief doesn't give them.
+- Nobody stands in front of the speaker. The camera avoids it and QA fails on `<id>.staging.txt` when it can't. Fix it in the staging (seat or `nudge`); see `docs/ENGINE.md` "Staging rule".
 - Keep pacing quick. Write the post caption `.txt` after each render.
 - Pilot episodes (`engine/episodes/`, the 21-video test) keep their own rules in `engine/SCRIPT_GUIDE.md`. They are finished: don't edit them.
