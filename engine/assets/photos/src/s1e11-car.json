@@ -1,0 +1,82 @@
+{
+  "id": "s1e11-car-photo",
+  "kind": "anchor",
+  "title": "Kevin's photo of a hire car, sent to Bella (source for assets/photos/s1e11-hire-car.png)",
+  "meta": {
+    "series": 1,
+    "episode": 11,
+    "arc": "arc2",
+    "arcEpisode": 3,
+    "hook": "discovery",
+    "payoff": "reveal",
+    "cliffhanger": "secret",
+    "question": "-",
+    "newQuestion": "-",
+    "rehook": "-",
+    "cta": {
+      "type": "follow",
+      "text": "-"
+    },
+    "indicator": false
+  },
+  "scenes": [
+    {
+      "environment": {
+        "type": "driveway",
+        "options": {
+          "house": "kevin",
+          "car": "audi",
+          "carColors": {
+            "body": "#24406e"
+          },
+          "wide": {
+            "position": [
+              3.6,
+              1.4,
+              3.4
+            ],
+            "look": [
+              0.1,
+              0.7,
+              -1.4
+            ],
+            "fov": 42
+          }
+        }
+      },
+      "captions": {
+        "off": true
+      },
+      "shotBase": "wide",
+      "cast": {
+        "kevin": {
+          "character": "kevin",
+          "seat": "driveLeft",
+          "emotion": "smug",
+          "nudge": [
+            -8,
+            0
+          ]
+        }
+      },
+      "beats": [
+        {
+          "hold": 1,
+          "speaker": "kevin",
+          "action": "stare",
+          "shot": "wide",
+          "emotion": "smug"
+        }
+      ]
+    }
+  ],
+  "continuity": {
+    "references": [],
+    "reveals": [],
+    "introduces": []
+  },
+  "status": {
+    "script": "draft",
+    "source": "staging still for the E11 hire-car photo insert"
+  }
+}

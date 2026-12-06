@@ -52,7 +52,7 @@
           "type": "wide"
         }
       ],
-      "openUntil": 2.0,
+      "openUntil": 2,
       "cast": {
         "sandra": {
           "character": "sandra",
@@ -102,8 +102,40 @@
         {
           "speaker": "janet",
           "listener": "kevin",
-          "text": "You said you're a property developer. That's a hire car. That's our hot tub.",
-          "emotion": "deadpan"
+          "emotion": "deadpan",
+          "text": "You said you're a property developer.",
+          "pauseAfter": 0.15
+        },
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "emotion": "deadpan",
+          "text": "That's a hire car.",
+          "phone": {
+            "type": "photo",
+            "photos": [
+              {
+                "image": "photos/s1e11-hire-car.png",
+                "label": "MY COMPANY CAR 🚘"
+              }
+            ]
+          },
+          "pauseAfter": 0.15
+        },
+        {
+          "speaker": "janet",
+          "listener": "kevin",
+          "emotion": "deadpan",
+          "text": "That's our hot tub.",
+          "phone": {
+            "type": "photo",
+            "photos": [
+              {
+                "image": "photos/s1e11-hot-tub.png",
+                "label": "MY SPA 💦"
+              }
+            ]
+          }
         },
         {
           "speaker": "kevin",
@@ -238,7 +270,7 @@
         {
           "speaker": "kevin",
           "listener": "janet",
-          "text": "She asked who did my accounts. I gave her Sandra's number.",
+          "text": "She wanted to meet my friends, so I gave her Sandra's number.",
           "emotion": "innocent",
           "gesture": "shrug"
         },
@@ -288,7 +320,7 @@
       "a2-property-developer",
       "a2-wall-out",
       "a2-junior-site-manager",
-      "a2-sandra-accounts",
+      "a2-sandra-number",
       "a2-bella-messages-sandra"
     ],
     "introduces": [
@@ -298,7 +330,7 @@
   },
   "status": {
     "script": "approved",
-    "source": "Dylan's script (E11, SSO-Episode-11-The-Property-Developer.md, 2026-12-06), converted line for line. Dylan's call: keep two f-words (opener and closer). Dylan approved script and canon 2026-12-06. E11 extra lines by Claude/Dylan (hot tub, van/lanyard, Janet 'I think I feel sick'); kitchen dressed and everyone standing per Dylan.",
+    "source": "Dylan's script (E11, SSO-Episode-11-The-Property-Developer.md, 2026-12-06), converted line for line. Dylan's call: keep two f-words (opener and closer). Dylan approved script and canon 2026-12-06. E11 extra lines by Claude/Dylan (hot tub, van/lanyard, Janet 'I think I feel sick'); kitchen dressed and everyone standing per Dylan. Fixes approved by Dylan 2026-12-06 (items 22, 23): photo inserts for the hire car and hot tub; Kevin gave Bella Sandra's number as a friend (not her accounts).",
     "approvedOn": "2026-12-06"
   },
   "thumbnail": {

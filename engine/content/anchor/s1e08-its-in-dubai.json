@@ -44,7 +44,7 @@
           "other": "kevin"
         }
       ],
-      "openUntil": 3.0,
+      "openUntil": 3,
       "cast": {
         "martin": {
           "character": "martin",
@@ -53,20 +53,20 @@
         },
         "sandra": {
           "character": "sandra",
-          "seat": "midLeft",
+          "seat": "midRight",
+          "emotion": "suspicious",
           "nudge": [
-            -0.1,
-            0
-          ],
-          "emotion": "suspicious"
+            0.05,
+            -0.35
+          ]
         },
         "janet": {
           "character": "janet",
-          "seat": "midRight",
+          "seat": "midLeft",
           "emotion": "angry",
           "nudge": [
-            0.0,
-            -0.3
+            0,
+            0.15
           ]
         },
         "kevin": {
@@ -135,14 +135,16 @@
           "speaker": "sandra",
           "listener": "martin",
           "text": "You've got a hotel room full of lip oil.",
-          "emotion": "deadpan"
+          "emotion": "deadpan",
+          "shot": "cu"
         },
         {
           "speaker": "sandra",
           "listener": "kevin",
           "text": "Give Janet the phone, Kevin.",
           "emotion": "angry",
-          "gesture": "point"
+          "gesture": "point",
+          "shot": "cu"
         }
       ]
     },
@@ -175,30 +177,30 @@
           "seat": "left",
           "emotion": "smug",
           "nudge": [
-            0.0,
+            0,
             -0.2
           ]
         },
         "sandra": {
           "character": "sandra",
-          "seat": "midLeft",
+          "seat": "midRight",
+          "emotion": "suspicious",
           "nudge": [
-            -0.1,
-            0.1
-          ],
-          "emotion": "suspicious"
+            0.05,
+            -0.35
+          ]
         },
         "janet": {
           "character": "janet",
-          "seat": "midRight",
-          "nudge": [
-            0.0,
-            -0.3
-          ],
+          "seat": "midLeft",
           "emotion": "suspicious",
           "hold": {
             "right": "phone"
-          }
+          },
+          "nudge": [
+            0,
+            0.15
+          ]
         },
         "kevin": {
           "character": "kevin",
@@ -240,7 +242,8 @@
           "speaker": "sandra",
           "listener": "kevin",
           "text": "You sent her real money, though, didn't you?",
-          "emotion": "suspicious"
+          "emotion": "suspicious",
+          "shot": "cu"
         },
         {
           "speaker": "martin",
@@ -252,7 +255,8 @@
           "speaker": "sandra",
           "listener": "martin",
           "text": "Martin. Shut up.",
-          "emotion": "angry"
+          "emotion": "angry",
+          "shot": "cu"
         },
         {
           "hold": 0.8,
@@ -280,7 +284,7 @@
           "emotion": "deadpan"
         },
         {
-          "hold": 1.0,
+          "hold": 1,
           "speaker": "janet",
           "action": "stare",
           "shot": "cu",
@@ -321,6 +325,6 @@
   "status": {
     "script": "approved",
     "approvedOn": "2026-12-06",
-    "source": "Dylan's script (E08, SSO-Episode-08-Its-in-Dubai.md, 2026-12-06), converted line for line."
+    "source": "Dylan's script (E08, SSO-Episode-08-Its-in-Dubai.md, 2026-12-06), converted line for line. Fix approved by Dylan 2026-12-06 (item 13): Janet and Sandra in their E07 positions."
   }
 }

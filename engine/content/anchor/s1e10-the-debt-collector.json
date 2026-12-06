@@ -143,13 +143,6 @@
           }
         }
       },
-      "openShots": [
-        {
-          "start": 0,
-          "type": "wide"
-        }
-      ],
-      "openUntil": 2.0,
       "cast": {
         "kevin": {
           "character": "kevin",
@@ -177,6 +170,13 @@
       },
       "beats": [
         {
+          "speaker": "martin",
+          "listener": "janet",
+          "text": "I saw a debt collector at your door. Everything all right?",
+          "emotion": "smug",
+          "shot": "mcu"
+        },
+        {
           "speaker": "janet",
           "listener": "kevin",
           "text": "I want every statement and every loan.",
@@ -197,7 +197,7 @@
           "gesture": "hands_up"
         },
         {
-          "hold": 0.9,
+          "hold": 0.6,
           "speaker": "janet",
           "action": "stare",
           "emotion": "deadpan",
@@ -295,7 +295,7 @@
           "emotion": "suspicious"
         },
         {
-          "hold": 0.8,
+          "hold": 0.6,
           "speaker": "kevin",
           "action": "stare",
           "emotion": "nervous",
@@ -308,14 +308,14 @@
           "emotion": "nervous"
         },
         {
-          "hold": 0.9,
+          "hold": 0.6,
           "speaker": "martin",
           "action": "stare",
           "emotion": "nervous",
           "shot": "cu"
         },
         {
-          "hold": 0.8,
+          "hold": 0.6,
           "speaker": "sandra",
           "action": "stare",
           "emotion": "suspicious",
@@ -407,6 +407,12 @@
           "emotion": "angry"
         },
         {
+          "speaker": "kevin",
+          "listener": "janet",
+          "text": "Roughly? Or with the interest?",
+          "emotion": "innocent"
+        },
+        {
           "speaker": "janet",
           "listener": "kevin",
           "text": "You've missed payments and there's nothing in savings.",
@@ -426,7 +432,7 @@
           "gesture": "hands_up"
         },
         {
-          "hold": 2.4,
+          "hold": 2,
           "phone": {
             "type": "photo",
             "photos": [
@@ -476,7 +482,7 @@
   },
   "status": {
     "script": "approved",
-    "source": "Dylan's script (E10, SSO-Episode-10-The-Debt-Collector.md, 2026-12-06), converted line for line. Dylan's call: \"Exactly how much do you owe, Kevin?\" Dylan approved script and canon 2026-12-06.",
+    "source": "Dylan's script (E10, SSO-Episode-10-The-Debt-Collector.md, 2026-12-06), converted line for line. Dylan's call: \"Exactly how much do you owe, Kevin?\" Dylan approved script and canon 2026-12-06. Fixes approved by Dylan 2026-12-06 (items 18, 19): Martin's entrance line; Kevin's 'Roughly? Or with the interest?'. Silent holds trimmed (about 1.4s) to keep it under 68s after the two new lines.",
     "approvedOn": "2026-12-06"
   },
   "thumbnail": {

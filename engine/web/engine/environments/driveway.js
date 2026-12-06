@@ -4,7 +4,7 @@
 // Options: { props: ["sockPhone"] } adds an insert corner: a phone half inside a grey sock on the Corsa's passenger
 // seat (insert shot "sockPhone"). Fixed two-shot: cameraHints.wide.
 //   { house: "kevin" }  Kevin and Janet's house next door instead (darker brick, mirrored front, anthracite composite door)
-//   { car: "corsa" (default) | "audi" (Kevin's white Audi) | "none" }
+//   { car: "corsa" (default) | "audi" (Kevin's white Audi) | "none" }  carColors: { body: "#…" } recolours the Audi model
 //   { night: true }     after dark: moonlight, porch light, lamplit bay window, a streetlamp behind the camera
 //   { scooter: true }   Doris's mobility scooter at the left mark; seat "scooter" (Doris sits on it)
 //   { door: "open" }    the front door swung open into a lit hallway (stairs, coats). Doorstep seats: "doorIn" (in the
@@ -97,9 +97,9 @@ function sockPhone(parent, at) {
 }
 
 /** Kevin's white Audi A3-style hatchback on finance: clean, glossy, low and sleek, black grille, no badges. Front faces -x. */
-function audi(parent, pos) {
+function audi(parent, pos, colors) {
   const g = new THREE.Group(); g.position.set(...pos); parent.add(g);
-  const built = model("audi"); if (built) { g.add(built); return g; }   // Blender build (src/blender/audi.py), same footprint
+  const built = model("audi", { colors }); if (built) { g.add(built); return g; }   // Blender build (src/blender/audi.py), same footprint
   const white = M("#f2f3f5", { flatShading: false }), whiteShade = M("#dfe1e5"), glass = M("#1f2a35", { flatShading: false }), black = M("#141518"), rubber = M("#1d1d1f"), alloy = M("#c3c7cc");
   const L = 3.1, W = 1.3;
   box(L, 0.44, W, white, [0, 0.42, 0], g);                                          // lower body
@@ -211,7 +211,7 @@ export function build(scene, opts = {}) {
   // the Corsa, side-on behind the two of them
   const car = o.car || "corsa";
   if (car === "corsa") corsa(room, [0.1, 0, -1.35]);
-  else if (car === "audi") audi(room, [0.1, 0, -1.4]);
+  else if (car === "audi") audi(room, [0.1, 0, -1.4], o.carColors); // carColors: e.g. { body: "#1b1d22" } for a different car (a photo prop)
   // lighting: overcast-bright British daytime, or { night: true }: dark blue sky, cool moonlight, a warm porch
   // light over the door and lamplight glowing through the bay window
   const night = !!o.night;

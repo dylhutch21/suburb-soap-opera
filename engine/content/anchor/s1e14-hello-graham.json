@@ -62,7 +62,7 @@
   },
   "status": {
     "script": "approved",
-    "source": "Dylan's script (E14, SSO-Episode-14-Hello-Graham.md, 2026-12-06), converted line for line. Graham's model: creepy old man, grey hair, moustache, slight hunch (Dylan's brief). Dylan approved script, Graham's model and canon 2026-12-06.",
+    "source": "Dylan's script (E14, SSO-Episode-14-Hello-Graham.md, 2026-12-06), converted line for line. Graham's model: creepy old man, grey hair, moustache, slight hunch (Dylan's brief). Dylan approved script, Graham's model and canon 2026-12-06. Fix approved by Dylan 2026-12-06 (item 28): Kevin's \"Can we talk away from the car?\" plays over a cutaway of his Audi on the drive.",
     "approvedOn": "2026-12-06"
   },
   "scenes": [
@@ -339,13 +339,124 @@
           "listener": "kevin",
           "text": "I'm calling the finance company. The Audi might have to go.",
           "emotion": "deadpan"
+        }
+      ]
+    },
+    {
+      "environment": {
+        "type": "driveway",
+        "options": {
+          "house": "kevin",
+          "night": true,
+          "car": "audi",
+          "door": "open",
+          "wide": {
+            "position": [
+              3.6,
+              1.15,
+              2.2
+            ],
+            "look": [
+              0,
+              0.7,
+              -1.4
+            ],
+            "fov": 40
+          }
+        }
+      },
+      "shotBase": "wide",
+      "cast": {
+        "kevin": {
+          "character": "kevin",
+          "seat": "driveLeft",
+          "emotion": "nervous",
+          "nudge": [
+            -8,
+            0
+          ]
+        }
+      },
+      "beats": [
+        {
+          "hold": 0.5,
+          "speaker": "kevin",
+          "action": "stare",
+          "shot": "wide",
+          "emotion": "nervous"
         },
         {
           "speaker": "kevin",
           "listener": "janet",
           "text": "Can we talk away from the car?",
-          "emotion": "nervous"
+          "emotion": "nervous",
+          "shot": "wide"
+        }
+      ]
+    },
+    {
+      "environment": {
+        "type": "driveway",
+        "options": {
+          "house": "kevin",
+          "night": true,
+          "car": "none",
+          "door": "open",
+          "crowd": true
+        }
+      },
+      "cast": {
+        "graham": {
+          "character": "graham",
+          "seat": "caller",
+          "emotion": "smug",
+          "hold": {
+            "right": "flowers"
+          }
         },
+        "kevin": {
+          "character": "kevin",
+          "seat": "doorIn",
+          "emotion": "shocked",
+          "overrides": {
+            "shirt": "#7a2f5b",
+            "sleeves": "long",
+            "extras": [
+              "moustache",
+              "openShirt"
+            ]
+          },
+          "nudge": [
+            0.03,
+            0.24
+          ]
+        },
+        "janet": {
+          "character": "janet",
+          "seat": "doorBeside",
+          "emotion": "angry",
+          "nudge": [
+            0,
+            0.27
+          ]
+        },
+        "martin": {
+          "character": "martin",
+          "seat": "stepNear",
+          "emotion": "happy"
+        },
+        "sandra": {
+          "character": "sandra",
+          "seat": "stepMid",
+          "emotion": "shocked"
+        },
+        "doris": {
+          "character": "doris",
+          "seat": "stepFar",
+          "emotion": "suspicious"
+        }
+      },
+      "beats": [
         {
           "speaker": "doris",
           "listener": "graham",

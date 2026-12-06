@@ -25,10 +25,10 @@
     "cliffhanger": "secret",
     "comedy": "denial",
     "question": "Why is Bella messaging Sandra?",
-    "newQuestion": "Who is Bella_VIP?",
+    "newQuestion": "What did Doris see?",
     "cta": {
       "type": "speculation",
-      "text": "WHO IS BELLA_VIP?"
+      "text": "WHAT DID DORIS SEE?"
     }
   },
   "rules": {
@@ -46,7 +46,7 @@
       "a2-bella-vip",
       "a2-bella-girlfriend",
       "a2-in-dubai",
-      "a2-sandra-accounts",
+      "a2-sandra-number",
       "a2-bella-messages-sandra"
     ],
     "reveals": [
@@ -62,7 +62,7 @@
   },
   "status": {
     "script": "approved",
-    "source": "Dylan's script (E12, SSO-Episode-12-Bellas-Next-Victim.md, 2026-12-06), converted line for line. Dylan's call: keep both f-words and Doris's 'bastard'. Dylan approved script, Graham's model and canon 2026-12-06.",
+    "source": "Dylan's script (E12, SSO-Episode-12-Bellas-Next-Victim.md, 2026-12-06), converted line for line. Dylan's call: keep both f-words and Doris's 'bastard'. Dylan approved script, Graham's model and canon 2026-12-06. Fixes approved by Dylan 2026-12-06 (items 24, 25): Bella's £600 message shown on Sandra's phone; end card 'WHAT DID DORIS SEE?'.",
     "approvedOn": "2026-12-06"
   },
   "scenes": [
@@ -99,7 +99,13 @@
           "speaker": "sandra",
           "listener": "janet",
           "text": "Kevin's girlfriend wants six hundred fucking quid off me.",
-          "emotion": "shocked"
+          "emotion": "shocked",
+          "phone": {
+            "from": "Bella_VIP",
+            "messages": [
+              "Hi Sandra, Kevin's friend! 💕 My bank account's frozen. Can you send me £600 till Friday? xx"
+            ]
+          }
         },
         {
           "speaker": "janet",

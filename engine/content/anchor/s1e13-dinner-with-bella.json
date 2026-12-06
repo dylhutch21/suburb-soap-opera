@@ -56,7 +56,7 @@
   },
   "status": {
     "script": "approved",
-    "source": "Dylan's script (E13, SSO-Episode-13-Dinner-With-Bella.md, 2026-12-06), converted line for line. Dylan's notes 2026-12-06: Doris present throughout; black beat before LATER; ending is Kevin's close-up, 'Wait. You're not Bella.' Dylan approved script, Graham's model and canon 2026-12-06.",
+    "source": "Dylan's script (E13, SSO-Episode-13-Dinner-With-Bella.md, 2026-12-06), converted line for line. Dylan's notes 2026-12-06: Doris present throughout; black beat before LATER; ending is Kevin's close-up, 'Wait. You're not Bella.' Dylan approved script, Graham's model and canon 2026-12-06. Fixes approved by Dylan 2026-12-06 (items 26, 27): opening line ties to E12's cash plan; Doris's footage text moved to the start of scene 4 (the rehook slot).",
     "approvedOn": "2026-12-06"
   },
   "scenes": [
@@ -135,7 +135,7 @@
         {
           "speaker": "janet",
           "listener": "kevin",
-          "text": "I've invited your girlfriend round for dinner, Kevin.",
+          "text": "Your girlfriend's coming round tonight, Kevin. To collect the cash.",
           "emotion": "deadpan"
         },
         {
@@ -404,6 +404,23 @@
       },
       "beats": [
         {
+          "hold": 2.2,
+          "sfx": "buzz",
+          "phone": {
+            "from": "Graham 🎳",
+            "messages": [
+              "Have you still got the footage from last Thursday?"
+            ]
+          }
+        },
+        {
+          "hold": 0.7,
+          "speaker": "doris",
+          "action": "stare",
+          "emotion": "nervous",
+          "shot": "cu"
+        },
+        {
           "speaker": "kevin",
           "listener": "janet",
           "text": "Why's Martin here?",
@@ -433,23 +450,6 @@
           "listener": "kevin",
           "text": "You're the only one here who thinks this is a date.",
           "emotion": "deadpan"
-        },
-        {
-          "hold": 2.2,
-          "sfx": "buzz",
-          "phone": {
-            "from": "Graham 🎳",
-            "messages": [
-              "Have you still got the footage from last Thursday?"
-            ]
-          }
-        },
-        {
-          "hold": 0.7,
-          "speaker": "doris",
-          "action": "stare",
-          "emotion": "nervous",
-          "shot": "cu"
         },
         {
           "speaker": "janet",

@@ -961,7 +961,7 @@
       "arc": "arc2",
       "episode": "s1e09",
       "status": "approved",
-      "fact": "A debt collector (the agent) calls at seven about Kevin's missed loan payments. Janet didn't know about any loans. How much he's borrowed is open.",
+      "fact": "A debt collector (the agent) calls at seven about Kevin's missed loan payments. Janet didn't know about any loans. How much he's borrowed is open. In E10 Kevin dodges: \"Roughly? Or with the interest?\"",
       "knownBy": {
         "kevin": "before s1e01",
         "janet": "s1e09"
@@ -1113,11 +1113,11 @@
       "approvedOn": "2026-12-06"
     },
     {
-      "id": "a2-sandra-accounts",
+      "id": "a2-sandra-number",
       "arc": "arc2",
       "episode": "s1e11",
       "status": "approved",
-      "fact": "Bella asked who does Kevin's accounts; he gave her Sandra's number.",
+      "fact": "Bella wanted to meet Kevin's friends, so Kevin gave her Sandra's number.",
       "knownBy": {
         "kevin": "s1e11",
         "janet": "s1e11",
@@ -1125,7 +1125,9 @@
         "martin": "s1e11"
       },
       "audience": "s1e11",
-      "approvedOn": "2026-12-06"
+      "approvedOn": "2026-12-06",
+      "changedOn": "2026-12-06",
+      "changeNote": "Was: Bella asked who does Kevin's accounts (Sandra's job was never set up). Changed with Dylan's approval, continuity review item 23."
     },
     {
       "id": "a2-bella-messages-sandra",
@@ -1192,7 +1194,7 @@
       "arc": "arc2",
       "episode": "s1e13",
       "status": "approved",
-      "fact": "Janet \"invites Bella round for dinner\" at Kevin and Janet's. Bella agrees to collect the cash from Kevin alone at the door; everyone else waits out of sight. Janet says Martin is there as Kevin's \"employee\". Doris has a hunch.",
+      "fact": "Janet tells Kevin his girlfriend is coming round tonight to collect the cash (E12's plan); Bella expects Kevin alone at the door and everyone else waits out of sight. Janet says Martin is there as Kevin's \"employee\". Doris has a hunch.",
       "knownBy": {
         "janet": "s1e13",
         "kevin": "s1e13",

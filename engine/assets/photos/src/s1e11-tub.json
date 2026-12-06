@@ -1,0 +1,64 @@
+{
+  "id": "s1e11-tub-photo",
+  "kind": "anchor",
+  "title": "Kevin's photo of his hot tub, sent to Bella (source for assets/photos/s1e11-hot-tub.png)",
+  "meta": {
+    "series": 1,
+    "episode": 11,
+    "arc": "arc2",
+    "arcEpisode": 3,
+    "hook": "discovery",
+    "payoff": "reveal",
+    "cliffhanger": "secret",
+    "question": "-",
+    "newQuestion": "-",
+    "rehook": "-",
+    "cta": {
+      "type": "follow",
+      "text": "-"
+    },
+    "indicator": false
+  },
+  "scenes": [
+    {
+      "environment": {
+        "type": "bedroom",
+        "options": {
+          "props": [
+            "hotTub"
+          ]
+        }
+      },
+      "captions": {
+        "off": true
+      },
+      "shotBase": "wide",
+      "cast": {
+        "kevin": {
+          "character": "kevin",
+          "seat": "bedLeft",
+          "emotion": "smug"
+        }
+      },
+      "beats": [
+        {
+          "hold": 1,
+          "speaker": "kevin",
+          "action": "stare",
+          "shot": "insert",
+          "shotTarget": "hotTub",
+          "emotion": "smug"
+        }
+      ]
+    }
+  ],
+  "continuity": {
+    "references": [],
+    "reveals": [],
+    "introduces": []
+  },
+  "status": {
+    "script": "draft",
+    "source": "staging still for the E11 hot-tub photo insert"
+  }
+}

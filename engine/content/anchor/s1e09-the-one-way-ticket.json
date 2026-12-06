@@ -82,7 +82,7 @@
           "type": "wide"
         }
       ],
-      "openUntil": 3.0,
+      "openUntil": 3,
       "cast": {
         "kevin": {
           "character": "kevin",
@@ -108,10 +108,9 @@
       },
       "beats": [
         {
-          "hold": 1.2,
           "speaker": "janet",
-          "action": "stare",
-          "shot": "wide",
+          "listener": "kevin",
+          "text": "You were going to leave me for Dubai?",
           "emotion": "angry",
           "overlay": {
             "type": "text",
@@ -121,13 +120,7 @@
               "size": 80
             }
           },
-          "overlayFor": 2.6
-        },
-        {
-          "speaker": "janet",
-          "listener": "kevin",
-          "text": "You were going to leave me for Dubai?",
-          "emotion": "angry"
+          "overlayFor": 2.2
         },
         {
           "speaker": "kevin",
@@ -150,7 +143,7 @@
           "gesture": "shrug"
         },
         {
-          "hold": 1.0,
+          "hold": 1,
           "speaker": "janet",
           "action": "stare",
           "shot": "cu",
@@ -159,7 +152,7 @@
         {
           "speaker": "janet",
           "listener": "kevin",
-          "text": "You sent her flats, restaurants and a fucking wedding venue.",
+          "text": "You sent her links to flats, restaurants and a fucking wedding venue.",
           "emotion": "angry",
           "gesture": "point"
         },
@@ -173,7 +166,7 @@
         {
           "speaker": "janet",
           "listener": "kevin",
-          "text": "You're married. I can tell you what it'll cost.",
+          "text": "You've already got a wife, Kevin. You can't afford a second one.",
           "emotion": "angry"
         },
         {
@@ -294,7 +287,7 @@
         {
           "speaker": "sandra",
           "listener": "kevin",
-          "text": "She can borrow a phone?",
+          "text": "Can't she borrow a phone?",
           "emotion": "deadpan"
         },
         {
@@ -381,7 +374,7 @@
           "seat": "doorBeside",
           "emotion": "angry",
           "nudge": [
-            0.0,
+            0,
             0.14
           ]
         },
@@ -393,7 +386,7 @@
       },
       "beats": [
         {
-          "hold": 1.0,
+          "hold": 1,
           "speaker": "agent",
           "action": "stare",
           "shot": "wide",
@@ -444,6 +437,6 @@
   "status": {
     "script": "approved",
     "approvedOn": "2026-12-06",
-    "source": "Dylan's script (E09, SSO-Episode-09-The-One-Way-Ticket.md, 2026-12-06), converted line for line. Dylan's calls: keep both f-words; build a one-off model for the agent (debt collector)."
+    "source": "Dylan's script (E09, SSO-Episode-09-The-One-Way-Ticket.md, 2026-12-06), converted line for line. Dylan's calls: keep both f-words; build a one-off model for the agent (debt collector). Fixes approved by Dylan 2026-12-06 (items 14–17): 'LATER THAT NIGHT' over the first line; 'Can't she borrow a phone?'; 'links to flats'; 'You can't afford a second one'."
   }
 }

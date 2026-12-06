@@ -141,7 +141,7 @@
           "gesture": "hands_up"
         },
         {
-          "hold": 2.0,
+          "hold": 2,
           "phone": {
             "from": "Hotel help chat",
             "messages": [
@@ -302,7 +302,7 @@
           "emotion": "smug"
         },
         {
-          "hold": 2.0,
+          "hold": 2,
           "sfx": "buzz",
           "phone": {
             "from": "Hotel help chat",
@@ -315,12 +315,12 @@
               "We have no conference at this hotel on Friday."
             ]
           },
-          "phoneFor": 3.0
+          "phoneFor": 3
         },
         {
           "speaker": "sandra",
           "listener": "martin",
-          "text": "The hotel says there's no conference. Are you sleeping with her?",
+          "text": "The hotel says there's no conference.",
           "emotion": "angry"
         },
         {
@@ -333,14 +333,14 @@
         {
           "speaker": "sandra",
           "listener": "martin",
-          "text": "So why are you seeing Janet in a Premier Inn. Are you cheating on me?",
+          "text": "So why are you seeing Janet in a Premier Inn? Are you cheating on me?",
           "emotion": "angry",
           "gesture": "point"
         },
         {
           "speaker": "martin",
           "listener": "sandra",
-          "text": "No Sandra I'm not. You have to believe me.",
+          "text": "No, Sandra, I'm not. You have to believe me.",
           "emotion": "nervous",
           "gesture": "hands_up"
         }
@@ -354,19 +354,6 @@
           "night": true
         }
       },
-      "overlays": [
-        {
-          "type": "text",
-          "text": "That night...",
-          "from": 0,
-          "until": 2.6,
-          "fade": 0.2,
-          "style": {
-            "top": 0.13,
-            "size": 66
-          }
-        }
-      ],
       "cast": {
         "doris": {
           "character": "doris",
@@ -417,6 +404,6 @@
     "approvedOn": "2026-12-05",
     "runtimeApproved": 75.5,
     "revised": "2026-12-05: Dylan's changes (camera, night scene, Doris line)",
-    "source": "Dylan's script (SSO-Episode-02-Just-a-Friend.md), converted line for line"
+    "source": "Dylan's script (SSO-Episode-02-Just-a-Friend.md), converted line for line Fixes approved by Dylan 2026-12-06 (items 5–7): dropped the 'That night...' card and 'Are you sleeping with her?'; punctuation."
   }
 }
