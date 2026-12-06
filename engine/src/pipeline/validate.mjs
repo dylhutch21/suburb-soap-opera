@@ -22,7 +22,7 @@ const ENVIRONMENTS = {
   garden: ["bench", "benchLeft", "chair", "sofa", "sofaLeft", "armchair", "patio", "table", "fenceLeft", "fenceRight"],
   bedroom: ["bedLeft", "bedRight", "sofa", "armchair", "bedside", "bedFoot", "floor", "hotTubLeft", "hotTubRight"],
   kitchen: ["chairLeft", "chairRight", "chairSide", "sofa", "sofaLeft", "armchair", "worktop", "floor"],
-  confessional: ["confessional"], driveway: ["driveLeft", "driveRight", "scooter"], hotel: ["standLeft", "standRight"], // options.set: martin | sandra | kevin | janet | doris
+  confessional: ["confessional"], driveway: ["driveLeft", "driveRight", "scooter"], hotel: ["standLeft", "standRight"], audi: ["driver", "passenger"], // options.set: martin | sandra | kevin | janet | doris
 };
 const PROPS = { livingRoom: ["book"], bedroom: ["poo", "hotTub"], kitchen: ["dishwasher", "yoghurt", "phone", "burnerPhone"], garden: ["chainsaw", "flask", "border"], driveway: ["sockPhone"] }; // environment.options.props; each can be the target of an "insert" shot
 const ACTIONS = ["glitch", "stare"];                                            // human action beats
@@ -38,7 +38,7 @@ export function validateEpisode(ep, rules = RULES) {
   const cast = Object.keys(ep.cast || {});
   const isCat = (id) => !!ep.cast?.[id]?.spec?.silent;
   const dialogue = (ep.beats || []).filter((b) => b.text);
-  if (!dialogue.length && kind !== "meme") errors.push("script has no dialogue beats");
+  if (!dialogue.length && kind !== "meme" && !(kind === "scene" && ep.beats.some((b) => b.hold))) errors.push("script has no dialogue beats"); // anchor scenes may be silent (e.g. a 2s establishing moment)
   if (pilot) for (const e of tagErrors(ep)) errors.push(e); // pilot episodes carry the pilot tags block (src/pipeline/tags.mjs); Series 1 formats carry "meta"
   const env = ep.environment?.type || "livingRoom";
   for (const p of ep.environment?.options?.props || []) if (!(PROPS[env] || []).includes(p)) errors.push(`unknown prop "${p}" for ${env} (use: ${(PROPS[env] || []).join(", ") || "none"})`);

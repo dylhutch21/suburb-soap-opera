@@ -1,0 +1,106 @@
+{
+  "id": "s1e04-operation-martin",
+  "kind": "anchor",
+  "title": "Operation Martin",
+  "tags": {"absurdity": 4, "darkness": 4, "relatability": 6, "mechanism": "escalation", "dynamic": "Sandra and Kevin", "subject": "secrets and lies", "hook": "accusation", "punchline": "reveal"},
+  "meta": {
+    "series": 1, "episode": 4, "arc": "arc1", "arcEpisode": 4,
+    "theme": "secrets", "conflict": "Sandra and Kevin stake out the Premier Inn to find out why Janet paid Martin",
+    "hook": "accusation", "rehook": "Martin and Janet talk about a shipment within earshot",
+    "payoff": "reveal", "cliffhanger": "suspicious message", "comedy": "deadpan",
+    "question": "Why did Janet pay Martin?", "newQuestion": "400 units of what?",
+    "cta": { "type": "speculation", "text": "400 units of what?" }
+  },
+  "scenes": [
+    { "environment": { "type": "audi" },
+      "cast": {
+        "kevin": { "character": "kevin", "seat": "driver", "emotion": "suspicious" },
+        "sandra": { "character": "sandra", "seat": "passenger", "emotion": "suspicious", "hold": { "right": "phone" } }
+      },
+      "openShots": [ { "start": 0, "type": "wide" } ], "openUntil": "phone",
+      "beats": [
+        { "speaker": "kevin", "listener": "sandra", "text": "Sandra, our spouses are in organised crime.", "emotion": "suspicious",
+          "phone": { "type": "bank", "title": "Joint account", "heading": "RECENT ACTIVITY", "day": "TODAY", "lines": ["Incoming transfer from Janet"] } },
+        { "speaker": "sandra", "listener": "kevin", "text": "Janet paid Martin. I want to know why.", "emotion": "deadpan" },
+        { "speaker": "kevin", "listener": "sandra", "text": "Operation Catch Martin. I'm in charge.", "emotion": "smug", "gesture": "point" },
+        { "speaker": "sandra", "listener": "kevin", "text": "You're in charge of driving and nothing else.", "emotion": "deadpan" }
+      ]
+    },
+    { "environment": { "type": "hotel", "options": { "night": true, "turn": 0.6 } },
+      "overlays": [ { "type": "text", "text": "Later that night...", "from": 0, "until": 2.4, "fade": 0.2, "style": { "top": 0.13, "size": 66 } } ],
+      "cast": {
+        "martin": { "character": "martin", "seat": "standLeft", "emotion": "smug", "hold": { "both": "box" } },
+        "janet": { "character": "janet", "seat": "standRight", "emotion": "suspicious" }
+      },
+      "beats": [ { "hold": 2.4, "speaker": "martin", "action": "stare", "shot": "wide" } ]
+    },
+    { "environment": { "type": "audi", "options": { "night": true } },
+      "cast": {
+        "kevin": { "character": "kevin", "seat": "driver", "emotion": "suspicious", "hold": { "both": "binoculars" } },
+        "sandra": { "character": "sandra", "seat": "passenger", "emotion": "suspicious", "hold": { "both": "binoculars" } }
+      },
+      "beats": [
+        { "speaker": "sandra", "listener": "kevin", "text": "There he is. And that's Janet.", "emotion": "suspicious" },
+        { "speaker": "kevin", "listener": "sandra", "text": "He's giving her a box. That's a drug deal.", "emotion": "shocked" },
+        { "speaker": "sandra", "listener": "kevin", "text": "It's a cardboard box, Kevin. You get one a day off Amazon.", "emotion": "deadpan" }
+      ]
+    },
+    { "confessional": "kevin",
+      "beats": [
+        { "text": "I order a lot of stuff from Amazon.", "emotion": "innocent" },
+        { "text": "Mainly air fresheners for the Audi. I've got fourteen on the mirror.", "emotion": "smug", "gesture": "explain" },
+        { "text": "I'm not addicted, I promise.", "emotion": "nervous", "gesture": "hands_up" }
+      ]
+    },
+    { "environment": { "type": "hotel", "options": { "night": true, "turn": 0.6 } },
+      "cast": {
+        "martin": { "character": "martin", "seat": "standLeft", "emotion": "suspicious" },
+        "janet": { "character": "janet", "seat": "standRight", "emotion": "suspicious", "hold": { "both": "box" } }
+      },
+      "beats": [
+        { "speaker": "martin", "listener": "janet", "text": "Has the shipment cleared?", "emotion": "suspicious" },
+        { "speaker": "janet", "listener": "martin", "text": "Any minute now. Keep your voice down.", "emotion": "angry" }
+      ]
+    },
+    { "environment": { "type": "audi", "options": { "night": true } },
+      "cast": {
+        "kevin": { "character": "kevin", "seat": "driver", "emotion": "shocked" },
+        "sandra": { "character": "sandra", "seat": "passenger", "emotion": "suspicious", "hold": { "both": "binoculars" } }
+      },
+      "beats": [
+        { "speaker": "kevin", "listener": "sandra", "text": "It's drugs, Sandra. Your husband is the Swindon Pablo Escobar.", "emotion": "shocked", "gain": 0.75 },
+        { "speaker": "sandra", "listener": "kevin", "text": "Shut up. I'm still watching.", "emotion": "angry" }
+      ]
+    },
+    { "environment": { "type": "hotel", "options": { "night": true, "turn": 0.6 } },
+      "cast": {
+        "martin": { "character": "martin", "seat": "standLeft", "emotion": "nervous" },
+        "janet": { "character": "janet", "seat": "standRight", "emotion": "smug", "hold": { "both": "box" } }
+      },
+      "beats": [
+        { "speaker": "janet", "listener": "martin", "text": "That money I sent was for the first lot. I want half when this lot sells.", "emotion": "smug", "gesture": "point" }
+      ]
+    },
+    { "environment": { "type": "audi", "options": { "night": true } },
+      "cast": {
+        "kevin": { "character": "kevin", "seat": "driver", "emotion": "smug" },
+        "sandra": { "character": "sandra", "seat": "passenger", "emotion": "suspicious", "hold": { "right": "phone" } }
+      },
+      "beats": [
+        { "speaker": "sandra", "listener": "kevin", "text": "That's why your wife paid my husband. They're selling whatever's in that box.", "emotion": "suspicious" },
+        { "speaker": "kevin", "listener": "sandra", "text": "So you agree. Organised crime.", "emotion": "smug", "gesture": "point" },
+        { "speaker": "sandra", "listener": "kevin", "text": "We don't know what's in the box yet.", "emotion": "deadpan" },
+        { "hold": 1.6, "sfx": "buzz",
+          "phone": { "type": "notification", "app": "Delivery", "title": "Delivery complete", "body": "400 units arrived", "buzz": true }, "phoneFor": 2.6 },
+        { "speaker": "sandra", "listener": "kevin", "text": "It's Martin's burner phone. It says 400 units have arrived.", "emotion": "shocked" },
+        { "speaker": "kevin", "listener": "sandra", "text": "Four hundred of what?", "emotion": "shocked" }
+      ]
+    }
+  ],
+  "continuity": {
+    "references": ["a1-janet-transfer", "a1-kevin-knows", "a1-premier-inn", "a1-burner-phone"],
+    "reveals": ["a1-stakeout", "a1-the-box", "a1-shipment", "a1-first-lot", "a1-400-units", "a1-air-fresheners"],
+    "introduces": ["Sandra and Kevin team up", "Sandra has Martin's burner phone"]
+  },
+  "status": { "script": "approved", "approvedOn": "2026-12-06", "source": "Dylan's script (SSO-Episode-04-Operation-Martin.md), converted line for line; Dylan changed \"Operation Rumble Martin\" to \"Operation Catch Martin\"" }
+}

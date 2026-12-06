@@ -15,6 +15,9 @@ const HOLD_POSES = {
   phone: { flex: 0.62, abd: 0.12, yaw: -0.45, bend: 1.75, lift: 0, reach: 1 },   // held up in front of the chest, screen towards her
   sock: { flex: 0.32, abd: 0.16, yaw: 0.05, bend: 0.75, lift: 0, reach: 1 },     // dangling from a hand by her side
   default: { flex: 0.5, abd: 0.12, yaw: -0.2, bend: 1.4, lift: 0, reach: 1 },
+  // two-handed ("both"): the same pose on each arm, the prop sits on the chest between the hands
+  box: { flex: 0.55, abd: 0.05, yaw: -0.38, bend: 1.15, lift: 0, reach: 1 },         // carried in front of the tummy
+  binoculars: { flex: 0.85, abd: 0.08, yaw: -0.5, bend: 1.95, lift: 0, reach: 1 },   // held at chest height, ready to raise
 };
 const LEAD_IN = 0.04, MIN_PAUSE = 0.12, MIN_TAIL = 0.7;
 export const MAX_STRETCHED_PAUSE = 0.6; // fitting never slows the back-and-forth beyond this
@@ -253,7 +256,7 @@ export async function buildTimeline(ep, { log = console.log } = {}) {
   for (const id of castIds) {
     const h = ep.cast[id].hold; if (!h) continue;
     tracks[id].hold = {};
-    for (const [hand, prop] of Object.entries(h)) tracks[id].hold[hand === "left" ? 1 : -1] = HOLD_POSES[prop] || HOLD_POSES.default;
+    for (const [hand, prop] of Object.entries(h)) for (const side of hand === "both" ? [1, -1] : [hand === "left" ? 1 : -1]) tracks[id].hold[side] = HOLD_POSES[prop] || HOLD_POSES.default;
   }
   const captions = ep.captions?.off ? [] : buildCaptions(lines, ep.captions || {}); // "captions": { "off": true } for staging stills
   fs.writeFileSync(path.join(outDir, "captions.srt"), toSRT(captions));

@@ -482,6 +482,91 @@
       "approvedOn": "2026-12-06"
     },
     {
+      "id": "a1-stakeout",
+      "arc": "arc1",
+      "episode": "s1e04",
+      "status": "approved",
+      "fact": "Sandra and Kevin team up and stake out the Premier Inn at night from Kevin's Audi (\"Operation Catch Martin\"; Kevin is only in charge of driving).",
+      "knownBy": {
+        "sandra": "s1e04",
+        "kevin": "s1e04"
+      },
+      "audience": "s1e04",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a1-the-box",
+      "arc": "arc1",
+      "episode": "s1e04",
+      "status": "approved",
+      "fact": "Outside the Premier Inn, Martin gives Janet a sealed cardboard box. Sandra and Kevin watch through binoculars.",
+      "knownBy": {
+        "martin": "s1e04",
+        "janet": "s1e04",
+        "sandra": "s1e04",
+        "kevin": "s1e04"
+      },
+      "audience": "s1e04",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a1-shipment",
+      "arc": "arc1",
+      "episode": "s1e04",
+      "status": "approved",
+      "fact": "Martin and Janet are waiting for a shipment to clear, and talk about it within earshot of the Audi.",
+      "knownBy": {
+        "martin": "s1e04",
+        "janet": "s1e04",
+        "sandra": "s1e04",
+        "kevin": "s1e04"
+      },
+      "audience": "s1e04",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a1-first-lot",
+      "arc": "arc1",
+      "episode": "s1e04",
+      "status": "approved",
+      "fact": "Janet's transfer to Martin was for \"the first lot\"; she wants half when this lot sells. (Fair clue for the lip-oil answer.)",
+      "knownBy": {
+        "martin": "s1e04",
+        "janet": "s1e04",
+        "sandra": "s1e04",
+        "kevin": "s1e04"
+      },
+      "audience": "s1e04",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a1-400-units",
+      "arc": "arc1",
+      "episode": "s1e04",
+      "status": "approved",
+      "fact": "Sandra has Martin's burner phone. It gets a delivery notification: \"Delivery complete, 400 units arrived\".",
+      "knownBy": {
+        "sandra": "s1e04",
+        "kevin": "s1e04",
+        "martin": "s1e04",
+        "janet": "s1e04"
+      },
+      "audience": "s1e04",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a1-air-fresheners",
+      "arc": "arc1",
+      "episode": "s1e04",
+      "status": "approved",
+      "fact": "Kevin orders a lot from Amazon, mainly air fresheners for the Audi; he has fourteen on the mirror (Kevin's confessional).",
+      "knownBy": {
+        "kevin": "s1e04"
+      },
+      "audience": "s1e04",
+      "approvedOn": "2026-12-06"
+    },
+    {
       "id": "a1-lip-oil",
       "arc": "arc1",
       "episode": "s1e07",

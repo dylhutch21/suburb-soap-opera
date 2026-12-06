@@ -39,6 +39,12 @@ const CSS = `
 .ov-phone .bk-card .l:first-child { color:#2b2f6b; }
 .ov-phone .bk-card hr { border:none; border-top:3px dashed #c9c9d1; margin:0; }
 .ov-phone .ph-img { position:absolute; top:110px; left:0; width:100%; height:62%; object-fit:contain; opacity:0; } /* whole photo in the upper screen, clear of the subtitles */
+.ov-phone .nt-time { position:absolute; top:150px; left:0; right:0; text-align:center; color:#fff; font-size:170px; font-weight:600; letter-spacing:-4px; }
+.ov-phone .nt-date { position:absolute; top:120px; left:0; right:0; text-align:center; color:#e8ecf6; font-size:36px; font-weight:600; }
+.ov-phone .nt-card { position:absolute; top:400px; left:28px; right:28px; background:rgba(245,245,250,.93); border-radius:44px; padding:30px 32px; display:flex; gap:24px; align-items:flex-start; }
+.ov-phone .nt-card .ic { flex:none; width:84px; height:84px; border-radius:20px; background:#e07b1f; color:#fff; font-size:50px; display:flex; align-items:center; justify-content:center; }
+.ov-phone .nt-card .tx { flex:1; min-width:0; } .ov-phone .nt-card .ap { display:flex; justify-content:space-between; font-size:28px; color:#6b6f78; font-weight:600; letter-spacing:1px; }
+.ov-phone .nt-card .tt { font-size:44px; font-weight:800; color:#111; margin-top:6px; } .ov-phone .nt-card .bd { font-size:44px; color:#111; margin-top:4px; line-height:1.2; }
 .ov-phone .ph-label { position:absolute; left:50%; bottom:150px; transform:translateX(-50%); background:#fff; color:#111; font-size:48px; font-weight:800; letter-spacing:2px; padding:16px 30px; border-radius:20px; white-space:nowrap; opacity:0; }
 .ov-phone .ba-head { position:absolute; top:0; left:0; right:0; height:300px; background:#0f5a4a; color:#fff; display:flex; flex-direction:column; justify-content:flex-end; padding:0 0 34px 54px; }
 .ov-phone .ba-head .t { font-size:50px; font-weight:700; } .ov-phone .ba-head .s { font-size:30px; opacity:.8; letter-spacing:2px; margin-top:8px; font-weight:600; }
@@ -80,6 +86,14 @@ export class Overlays {
       el.innerHTML = `<div class="body"><div class="scr" style="background:#000"><div class="island"></div><div class="sb" style="color:#fff"><span>${esc(sc.clock || "9:41")}</span><span>▮▮▮ ▭</span></div>
         ${(sc.photos || []).map((p) => `<img class="ph-img" src="/assets/${esc(p.image)}">${p.label ? `<div class="ph-label">${esc(p.label)}</div>` : '<div class="ph-label" style="display:none"></div>'}`).join("")}</div></div>`;
       o.anim = { list: null, body: el.querySelector(".body"), scroll: false, buzz: !!sc.buzz, photos: [...el.querySelectorAll(".ph-img")].map((img, i) => [img, el.querySelectorAll(".ph-label")[i]]) };
+    } else if (o.type === "phone" && o.screen?.type === "notification") {
+      // lock screen with one notification banner (app, title, body): e.g. a delivery alert on Martin's burner
+      const sc = o.screen, esc = (x) => String(x).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+      el.innerHTML = `<div class="body"><div class="scr" style="background:linear-gradient(#1f2a4d,#4b3a6e)"><div class="island"></div>
+        <div class="nt-date">${esc(sc.date || "Friday")}</div><div class="nt-time">${esc(sc.clock || "22:47")}</div>
+        <div class="nt-card"><div class="ic">${esc(sc.icon || "📦")}</div><div class="tx"><div class="ap"><span>${esc(String(sc.app || "").toUpperCase())}</span><span>now</span></div>
+        <div class="tt">${esc(sc.title || "")}</div><div class="bd">${esc(sc.body || "")}</div></div></div></div></div>`;
+      o.anim = { list: null, body: el.querySelector(".body"), scroll: false, buzz: !!sc.buzz };
     } else if (o.type === "phone" && o.screen?.type === "bank") {
       const sc = o.screen, esc = (x) => String(x).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
       el.innerHTML = `<div class="body"><div class="scr"><div class="island"></div><div class="sb" style="color:#fff"><span>${esc(sc.clock || "9:41")}</span><span>▮▮▮ ▭</span></div>

@@ -47,13 +47,15 @@ export async function renderVideo(timeline, audioFile, outFile, { log = console.
   const { page, close } = await openEngine(timeline.id, timeline);
   const frames = Math.round(timeline.duration * timeline.fps);
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
+  // loudnorm turns digital silence into NaN (aac then refuses it): a silent scene (e.g. a 2s establishing hold) is passed through as is
+  const buf = fs.readFileSync(audioFile); let silent = true; for (let i = 44; i + 1 < buf.length; i += 2) if (buf.readInt16LE(i) !== 0) { silent = false; break; }
   const ff = spawn("ffmpeg", [
     "-y", "-loglevel", "error",
     "-f", "image2pipe", "-framerate", String(timeline.fps), "-c:v", "mjpeg", "-i", "-",
     "-i", audioFile,
     "-map", "0:v", "-map", "1:a",
     ...VIDEO_ARGS(timeline),
-    "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+    ...(silent ? [] : ["-af", "loudnorm=I=-14:TP=-1.5:LRA=11"]), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
     "-t", timeline.duration.toFixed(3), "-movflags", "+faststart", outFile,
   ], { stdio: ["pipe", "inherit", "inherit"] });
   const done = new Promise((res, rej) => ff.on("close", (c) => (c === 0 ? res() : rej(new Error(`ffmpeg exited ${c}`)))));

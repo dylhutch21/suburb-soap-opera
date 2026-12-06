@@ -5,7 +5,8 @@ import * as kitchen from "./kitchen.js";
 import * as confessional from "./confessional.js";
 import * as driveway from "./driveway.js";
 import * as hotel from "./hotel.js";
-export const ENVIRONMENTS = { livingRoom, garden, bedroom, kitchen, confessional, driveway, hotel };
+import * as audi from "./audi.js";
+export const ENVIRONMENTS = { livingRoom, garden, bedroom, kitchen, confessional, driveway, hotel, audi };
 export function buildEnvironment(scene, cfg = {}) {
   const env = ENVIRONMENTS[cfg.type || "livingRoom"];
   if (!env) throw new Error(`Unknown environment ${cfg.type}`);

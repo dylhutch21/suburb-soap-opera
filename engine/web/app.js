@@ -37,6 +37,7 @@ const env = buildEnvironment(scene, tl.environment);
 
 // cast
 const chars = {}, heads = {}, facing = {}, performers = {}, scales = {};
+const twoHanded = []; // { ch, mesh, prop }: props gripped by both hands (box, binoculars)
 for (const [id, c] of Object.entries(tl.cast)) {
   const ch = c.spec.kind === "cat" ? new Cat({ name: id, ...c.spec }) : new Character({ name: id, ...c.spec });
   const seat = env.seats[c.seat] || Object.values(env.seats)[Object.keys(chars).length];
@@ -51,7 +52,9 @@ for (const [id, c] of Object.entries(tl.cast)) {
     scene.add(contactShadow(seat.position, seat.floor)); // soft dark patch under standing feet: grounds them
   }
   for (const [hand, prop] of Object.entries(c.hold || {})) { // props held in a hand (the arm is locked by the Performer)
-    const mesh = heldProp(prop); if (mesh) ch.arms[hand === "left" ? 1 : -1].hand.add(mesh);
+    const mesh = heldProp(prop); if (!mesh) continue;
+    if (hand === "both") { ch.chest.add(mesh); twoHanded.push({ ch, mesh, prop }); } // two-handed: rides on the chest, placed between the hands each frame
+    else ch.arms[hand === "left" ? 1 : -1].hand.add(mesh);
   }
 }
 scene.updateMatrixWorld(true);
@@ -96,12 +99,40 @@ function contactShadow(p, floor) {
   return m;
 }
 
+// two-handed props sit between the hands: the box is centred on them and sized to the gap so the palms hold its sides
+// (not resting on its lid); the binoculars sit level with the hands, barrels between the fingers
+const _a = new THREE.Vector3(), _b = new THREE.Vector3();
+function gripTwoHanded() {
+  for (const { ch, mesh, prop } of twoHanded) {
+    ch.root.updateMatrixWorld(true);
+    ch.arms[1].hand.getWorldPosition(_a); ch.arms[-1].hand.getWorldPosition(_b);
+    const gap = _a.distanceTo(_b) / ch.root.scale.x;
+    ch.chest.worldToLocal(_a.add(_b).multiplyScalar(0.5));
+    if (prop === "box") { mesh.position.set(_a.x, _a.y - 0.03, _a.z - 0.02); mesh.scale.x = Math.max(0.6, (gap - 0.06) / 0.34); }
+    else mesh.position.set(_a.x, _a.y + 0.01, _a.z - 0.01);
+  }
+}
+
 function heldProp(name) {
   const g = new THREE.Group();
   if (name === "phone") { // upright in the palm, screen facing the holder; scaled up a touch so it reads at two-shot size
     const p = smartphone(g, [0, 0, 0], { screen: { type: "lock" } }); p.scale.setScalar(1.25); p.rotation.set(Math.PI / 2 - 0.35, Math.PI, 0); p.position.set(0, -0.02, 0.05);
   } else if (name === "sock") { // grey sock pinched at the cuff, hanging from the fingers
     const k = sock({ flat: 0.42 }); k.scale.setScalar(1.3); k.position.set(0, -0.01, 0.02); g.add(k);
+  } else if (name === "box") { // sealed brown cardboard box with a strip of parcel tape (in chest space, in front of the tummy)
+    const card = new THREE.MeshLambertMaterial({ color: "#b08452", flatShading: true });
+    const b = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.24, 0.26), card); g.add(b);
+    const tape = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.005, 0.265), new THREE.MeshLambertMaterial({ color: "#d9c39a" })); tape.position.y = 0.122; g.add(tape);
+    const tapeF = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.06, 0.005), tape.material); tapeF.position.set(0, 0.09, 0.131); g.add(tapeF);
+    g.position.set(0, -0.3, 0.3);
+  } else if (name === "binoculars") { // two black barrels on a bridge, held at chest height
+    const blk = new THREE.MeshLambertMaterial({ color: "#1c1d20", flatShading: true }), lens = new THREE.MeshBasicMaterial({ color: "#3d5a78" });
+    for (const x of [-0.045, 0.045]) {
+      const t = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.038, 0.15, 10), blk); t.rotation.x = Math.PI / 2; t.position.x = x; g.add(t);
+      const l = new THREE.Mesh(new THREE.CircleGeometry(0.03, 12), lens); l.position.set(x, 0, 0.076); g.add(l);
+    }
+    const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.03, 0.06), blk); g.add(bridge);
+    g.position.set(0, -0.01, 0.25);
   } else return null;
   g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
   return g;
@@ -118,6 +149,7 @@ function renderAt(t) {
   else { const f = window.__engine.freeCam; camera.position.fromArray(f.pos); camera.fov = f.fov || 40; camera.lookAt(new THREE.Vector3().fromArray(f.look)); camera.updateProjectionMatrix(); }
   for (const p of Object.values(performers)) p.update(t);
   applyEntrances(t);
+  gripTwoHanded();
   captions.update(t);
   overlays.update(t);
   renderer.render(scene, camera);

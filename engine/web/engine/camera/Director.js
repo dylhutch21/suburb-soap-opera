@@ -39,6 +39,7 @@ export class Director {
         const a = SHOT.mcu, b = SHOT.xcu;
         cfg = { dist: lerp(a.dist, b.dist, z) / 0.9, fov: lerp(a.fov, b.fov, z), side: lerp(a.side, b.side, z), frame: lerp(a.frame, b.frame, z) };
       }
+      if (this.hints.closeSide != null) cfg = { ...cfg, side: Math.min(cfg.side, this.hints.closeSide) }; // tight sets (a car): close-ups swing less, so the camera stays in front of the glass
       const A = this.heads[s.target].clone(), B = this.heads[s.other] ? this.heads[s.other].clone() : A.clone().add(new THREE.Vector3(1, 0, 0));
       const toOther = B.clone().sub(A).setY(0).normalize();
       const dir = this.facing[s.target].clone().multiplyScalar(1).add(toOther.multiplyScalar(cfg.side)).normalize();

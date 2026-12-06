@@ -1,7 +1,8 @@
 // Budget hotel entrance, Swindon: rendered facade, purple sign band reading PREMIER INN (name only, no logo),
 // open sliding glass doors under a canopy, a lit lobby behind, pavement, bollards and planters.
 // Used for Doris's long-lens photos (s1e03). Seats: "standLeft", "standRight" (standing, feet on the pavement).
-//   options: { night: true } dusk lighting (not used yet)
+//   options: { turn: 0.6 } how far the two stand turned towards each other (default 0.12, nearly to camera)
+//            { night: true } night: dim sky, orange streetlamp, lit lobby and canopy downlights, some rooms lit (s1e04)
 import * as THREE from "three";
 import { rng } from "../util/math.js";
 
@@ -32,8 +33,9 @@ export function build(scene, opts = {}) {
     box(8.8, 0.5, 0.34, "#8d8a85", [s * 5.6, 0.25, FZ - 0.13], room);
   }
   box(2.4, 4.6, 0.3, wall, [0, 4.7, FZ - 0.15], room);                                     // over the doorway
+  const winLit = new THREE.MeshBasicMaterial({ color: "#f0c27a" });
   for (const x of [-6.6, -4.4, 4.4, 6.6, -2.2, 2.2]) for (const y of [3.9, 5.7]) {
-    box(1.2, 1.1, 0.08, "#2c3442", [x, y, FZ + 0.02], room, false);
+    box(1.2, 1.1, 0.08, o.night && r() > 0.45 ? winLit : "#2c3442", [x, y, FZ + 0.02], room, false); // at night some rooms are lit
     box(1.34, 0.08, 0.14, "#f2efe8", [x, y - 0.6, FZ + 0.05], room, false);
   }
   for (const x of [-4.4, 4.4, -6.6, 6.6]) box(1.4, 1.5, 0.08, "#2c3442", [x, 1.45, FZ + 0.02], room, false); // ground-floor windows
@@ -69,19 +71,23 @@ export function build(scene, opts = {}) {
     const bush = new THREE.Mesh(new THREE.IcosahedronGeometry(0.38, 0), M("#4f7d3a")); bush.position.set(x, 0.72, FZ + 0.5); bush.castShadow = true; room.add(bush);
   }
   for (const x of [-1.9, 1.9]) box(0.14, 0.85, 0.14, "#2b2c30", [x, 0.42, 0.6], room);
-  // lighting: overcast afternoon
-  scene.add(new THREE.HemisphereLight("#eef3ff", "#9a958c", 1.5));
-  const key = new THREE.DirectionalLight("#fff3dd", 1.9); key.position.set(-2.5, 7, 4); key.target.position.set(0, 0.6, -0.5);
+  // lighting: overcast afternoon, or night (dim blue sky, an orange streetlamp, the lobby and canopy lights doing the work)
+  scene.add(o.night ? new THREE.HemisphereLight("#4a5a8a", "#1a1a24", 0.9) : new THREE.HemisphereLight("#eef3ff", "#9a958c", 1.5));
+  if (o.night) {
+    const canopy = new THREE.PointLight("#ffe2b0", 3.2, 6, 1.0); canopy.position.set(0, 2.3, FZ + 2.2); room.add(canopy); // downlight under the canopy: faces stay readable
+    for (const x of [-1.2, 1.2]) { const spot = new THREE.Mesh(new THREE.CircleGeometry(0.12, 12), new THREE.MeshBasicMaterial({ color: "#fff1d0" })); spot.rotation.x = Math.PI / 2; spot.position.set(x, 2.545, FZ + 1.1); room.add(spot); }
+  }
+  const key = o.night ? new THREE.DirectionalLight("#ffb86a", 1.1) : new THREE.DirectionalLight("#fff3dd", 1.9); key.position.set(-2.5, 7, 4); key.target.position.set(0, 0.6, -0.5);
   key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 2.5; key.shadow.bias = -0.0002; key.shadow.normalBias = 0.004;
   Object.assign(key.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 16 });
   scene.add(key, key.target);
   scene.background = new THREE.Color(o.night ? "#1a2240" : "#c9d3dd");
-  scene.fog = new THREE.Fog("#c9d3dd", 12, 24);
+  scene.fog = new THREE.Fog(o.night ? "#1a2240" : "#c9d3dd", 12, 24);
 
   const stand = (x, rotY) => ({ position: new THREE.Vector3(x, 0.6, -0.35), rotationY: rotY, legs: "stand", floor: 0 });
   return {
     root: room,
-    seats: { standLeft: stand(-0.34, 0.12), standRight: stand(0.34, -0.12) },
+    seats: { standLeft: stand(-0.34, o.turn ?? 0.12), standRight: stand(0.34, -(o.turn ?? 0.12)) },
     props: {},
     cameraHints: { wide: { position: [0.25, 1.45, 5.4], look: [0, 1.6, -1.5], fov: 40 } },
   };
