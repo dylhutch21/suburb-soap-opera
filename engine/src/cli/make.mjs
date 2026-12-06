@@ -42,6 +42,11 @@ for (const [k, s] of scenes.entries()) {
   bad += c.errors.length;
   if (!c.errors.length) console.log(`${tag}script ok: ${c.stats.lines} lines, ${c.stats.words} words (~${c.stats.estSpeech}s speech), profanity ${c.stats.profanity}/1`);
 }
+// the f-word cap is per video, so count across every scene; an episode can only go over it with Dylan's recorded sign-off
+{ const total = scenes.reduce((n, s) => n + validateEpisode(s).stats.profanity, 0), ov = item.rules?.maxProfanity;
+  const max = ov?.max ?? 1;
+  if (total > max) { console.error(`  ✖ ${total} uses of "fuck"/"fucking" across the episode; max ${max} per video`); bad++; }
+  else if (ov) console.log(`  ⚠ profanity ${total}/${max}: over the usual 1, signed off by ${ov.approvedBy}`); }
 const fmt = validateItem(item, exp), cont = kind === "pilot" ? { errors: [], warnings: [] } : continuityCheck(item, exp, undefined, { designReview: !!flag("--stills") && !flag("--test") });
 for (const w of [...fmt.warnings, ...cont.warnings]) console.log(`  ⚠ ${w}`);
 for (const e of [...fmt.errors, ...cont.errors]) console.error(`  ✖ ${e}`);

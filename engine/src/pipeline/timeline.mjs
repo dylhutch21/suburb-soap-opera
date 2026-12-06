@@ -7,7 +7,7 @@ import { alignLine, envelope, ENV_RATE } from "../tts/align.mjs";
 import { writeWav, readWav } from "../audio/wav.mjs";
 import { planShots } from "./director.mjs";
 import { buildCaptions, toSRT } from "./captions.mjs";
-import { stingFile, buzzFile } from "../audio/sting.mjs";
+import { stingFile, buzzFile, knockFile } from "../audio/sting.mjs";
 import { execFileSync } from "node:child_process";
 
 // arm poses for holding props (see Performer: flex = forward raise, abd = outward, yaw = inward/outward swing, bend = elbow)
@@ -45,12 +45,13 @@ function repitch(a, p) {
 }
 
 // gesture name -> sound file in assets/sfx, its level relative to the loudest speech, and when it starts after the gesture
-const SFX = { hiss: { file: "hiss.wav", gain: 0.55, delay: 0.08, min: 0.5, max: 2.3 }, sting: { file: "sting.wav", gain: 0.7, delay: 0, min: 1.9, max: 1.9 }, buzz: { file: "buzz.wav", gain: 0.45, delay: 0, min: 1.05, max: 1.05 } };
+const SFX = { hiss: { file: "hiss.wav", gain: 0.55, delay: 0.08, min: 0.5, max: 2.3 }, sting: { file: "sting.wav", gain: 0.7, delay: 0, min: 1.9, max: 1.9 }, buzz: { file: "buzz.wav", gain: 0.45, delay: 0, min: 1.05, max: 1.05 }, knock: { file: "knock.wav", gain: 0.8, delay: 0.1, min: 1.0, max: 1.0 } };
 const sfxCache = {};
 function mixSfx(mix, sr, e, level) {
   const spec = SFX[e.name];
   if (e.name === "sting") stingFile(sr);
   if (e.name === "buzz") buzzFile(sr);
+  if (e.name === "knock") knockFile(sr);
   const clip = (sfxCache[e.name] ||= readWav(path.join(paths.root, "assets", "sfx", spec.file)));
   if (clip.sampleRate !== sr) throw new Error(`sfx ${spec.file} is ${clip.sampleRate} Hz, voices are ${sr} Hz`);
   const src = clip.samples;
@@ -140,7 +141,14 @@ export async function buildTimeline(ep, { log = console.log } = {}) {
     if (c) {
       const off = Math.round((t - c.speech.start) * sr); // clip sample 0 lands here
       const s0 = Math.max(0, Math.round((c.speech.start - 0.04) * sr)), s1 = Math.min(c.samples.length, Math.round((c.speech.end + 0.08) * sr));
-      for (let s = s0; s < s1; s++) { const k = off + s; if (k >= 0 && k < mix.length) mix[k] += c.samples[s] * (b.gain ?? 1); }
+      // "muffle": heard through a closed door: two one-pole low-passes (~1 kHz), then brought back up to the dry line's
+      // loudness (RMS) so it's as easy to follow as anyone in the corridor (only the tone changes)
+      let src = c.samples;
+      if (b.muffle) { src = new Float32Array(c.samples.length); const a = 1 - Math.exp(-2 * Math.PI * 1000 / sr); let y1 = 0, y2 = 0, e0 = 0, e1 = 0;
+        for (let s = 0; s < src.length; s++) { y1 += a * (c.samples[s] - y1); y2 += a * (y1 - y2); src[s] = y2; e0 += c.samples[s] ** 2; e1 += y2 * y2; }
+        if (e1 > 0) { const k = Math.sqrt(e0 / e1); for (let s = 0; s < src.length; s++) src[s] *= k; } }
+      const g = b.gain ?? 1;
+      for (let s = s0; s < s1; s++) { const k = off + s; if (k >= 0 && k < mix.length) mix[k] += src[s] * g; }
       const shift = t - c.speech.start;
       const words = c.words.map((w) => ({ text: w.text, start: +(w.start + shift).toFixed(3), end: +(w.end + shift).toFixed(3) }));
       const line = { index: i, speaker, listener, text: b.text, start: +t.toFixed(3), end: +(t + d).toFixed(3), words };

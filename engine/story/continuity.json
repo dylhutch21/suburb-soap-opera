@@ -662,6 +662,91 @@
       "approvedOn": "2026-12-06"
     },
     {
+      "id": "a1-room-214",
+      "arc": "arc1",
+      "episode": "s1e06",
+      "status": "approved",
+      "fact": "Janet texts Martin's burner \"Room 214\". Sandra (who has the burner) and Kevin go to the Premier Inn at night to confront them.",
+      "knownBy": {
+        "sandra": "s1e06",
+        "kevin": "s1e06",
+        "janet": "s1e06",
+        "martin": "s1e06"
+      },
+      "audience": "s1e06",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a1-kevin-bq",
+      "arc": "arc1",
+      "episode": "s1e06",
+      "status": "approved",
+      "fact": "Kevin claims he's done security training; Sandra says he checked receipts at B&Q.",
+      "knownBy": {
+        "sandra": "s1e06",
+        "kevin": "s1e06"
+      },
+      "audience": "s1e06",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a1-damaged-stock",
+      "arc": "arc1",
+      "episode": "s1e06",
+      "status": "approved",
+      "fact": "Through the door of 214: half the stock has turned up damaged. Martin suggests new boxes; Janet: \"You idiot. New boxes change nothing.\"",
+      "knownBy": {
+        "janet": "s1e06",
+        "martin": "s1e06",
+        "sandra": "s1e06",
+        "kevin": "s1e06"
+      },
+      "audience": "s1e06",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a1-we-re-done-for",
+      "arc": "arc1",
+      "episode": "s1e06",
+      "status": "approved",
+      "fact": "Janet: if Sandra and Kevin find out what they've been doing, they're done for. Martin says they won't.",
+      "knownBy": {
+        "janet": "s1e06",
+        "martin": "s1e06",
+        "sandra": "s1e06",
+        "kevin": "s1e06"
+      },
+      "audience": "s1e06",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a1-the-knock",
+      "arc": "arc1",
+      "episode": "s1e06",
+      "status": "approved",
+      "fact": "Sandra knocks on 214 and Martin answers, with Janet behind him. Janet thought Sandra knew about the money. Sandra looks into the room and sees what they've been doing (shown in s1e07).",
+      "knownBy": {
+        "sandra": "s1e06",
+        "kevin": "s1e06",
+        "janet": "s1e06",
+        "martin": "s1e06"
+      },
+      "audience": "s1e06",
+      "approvedOn": "2026-12-06"
+    },
+    {
+      "id": "a2-bella-300",
+      "arc": "arc2",
+      "episode": "s1e06",
+      "status": "approved",
+      "fact": "Tease: in the hotel corridor, Bella_VIP texts Kevin \"Baby, can you send me another £300? xx\". He pockets the phone; nobody else sees.",
+      "knownBy": {
+        "kevin": "before s1e06"
+      },
+      "audience": "s1e06",
+      "approvedOn": "2026-12-06"
+    },
+    {
       "id": "a1-lip-oil",
       "arc": "arc1",
       "episode": "s1e07",
@@ -697,7 +782,8 @@
         "janet": "s1e07",
         "kevin": "before s1e01"
       },
-      "audience": "s1e07"
+      "audience": "s1e06",
+      "note": "Audience first sees Bella_VIP texting Kevin in s1e06 (tease approved by Dylan 2026-12-06); Janet still finds the contact in s1e07."
     },
     {
       "id": "a2-bella-scam",

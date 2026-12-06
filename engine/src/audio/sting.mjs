@@ -53,3 +53,26 @@ export function buzzFile(sr = 24000) {
   if (!fs.existsSync(file)) { fs.mkdirSync(path.dirname(file), { recursive: true }); writeWav(file, buzzSamples(sr), sr); }
   return file;
 }
+
+// Three firm knocks on a hotel-room door: a low woody thump (damped sine + a short filtered click) per knock.
+export function knockSamples(sr = 24000) {
+  const n = Math.round(1.0 * sr), out = new Float32Array(n);
+  let seed = 23; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) * 2 - 1;
+  for (const [t0, amp] of [[0, 0.9], [0.24, 1], [0.48, 0.95]]) {
+    const s0 = Math.round(t0 * sr); let lp = 0;
+    for (let i = 0; i < 0.2 * sr && s0 + i < n; i++) {
+      const t = i / sr;
+      const body = Math.sin(2 * Math.PI * (150 - 60 * t) * t) * Math.exp(-t / 0.035) + 0.5 * Math.sin(2 * Math.PI * 310 * t) * Math.exp(-t / 0.018);
+      lp += 0.35 * (rnd() - lp); const click = lp * Math.exp(-t / 0.006) * 0.8;
+      out[s0 + i] += (body + click) * amp;
+    }
+  }
+  let pk = 0; for (const v of out) pk = Math.max(pk, Math.abs(v));
+  for (let i = 0; i < n; i++) out[i] = (out[i] / pk) * 0.95;
+  return out;
+}
+export function knockFile(sr = 24000) {
+  const file = path.join(paths.root, "assets", "sfx", sr === 24000 ? "knock.wav" : `knock-${sr}.wav`);
+  if (!fs.existsSync(file)) { fs.mkdirSync(path.dirname(file), { recursive: true }); writeWav(file, knockSamples(sr), sr); }
+  return file;
+}

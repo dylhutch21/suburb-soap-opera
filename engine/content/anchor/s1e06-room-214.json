@@ -1,0 +1,112 @@
+{
+  "id": "s1e06-room-214",
+  "kind": "anchor",
+  "title": "Room 214",
+  "tags": {"absurdity": 4, "darkness": 4, "relatability": 6, "mechanism": "escalation", "dynamic": "Sandra and Kevin", "subject": "secrets and lies", "hook": "accusation", "punchline": "reveal"},
+  "meta": {
+    "series": 1, "episode": 6, "arc": "arc1", "arcEpisode": 6,
+    "theme": "secrets", "conflict": "Sandra and Kevin listen at Room 214, then knock",
+    "hook": "accusation", "rehook": "Bella_VIP texts Kevin for another £300", "payoff": "reveal", "cliffhanger": "new evidence", "comedy": "dramatic irony",
+    "question": "What are Martin and Janet doing in Room 214?", "newQuestion": "What has Sandra just seen?",
+    "cta": { "type": "follow", "text": "Tomorrow. The truth." }
+  },
+  "rules": { "maxProfanity": { "max": 3, "approvedBy": "Dylan, 2026-12-06 (E06 keeps all three f-words)" } },
+  "scenes": [
+    { "environment": { "type": "hotel", "options": { "night": true, "turn": 0.35 } },
+      "openShots": [ { "start": 0, "type": "wide" } ], "openUntil": "phone",
+      "cast": {
+        "sandra": { "character": "sandra", "seat": "standLeft", "emotion": "angry", "hold": { "right": "phone" } },
+        "kevin": { "character": "kevin", "seat": "standRight", "emotion": "suspicious" }
+      },
+      "beats": [
+        { "speaker": "sandra", "listener": "kevin", "text": "Your wife's in there with my husband.", "emotion": "angry",
+          "phone": { "from": "Janet", "messages": ["Room 214"] } },
+        { "speaker": "kevin", "listener": "sandra", "text": "Let me do the talking. I've done security training.", "emotion": "smug", "gesture": "explain" },
+        { "speaker": "sandra", "listener": "kevin", "text": "You checked receipts at B&Q. Janet texted him 'Room two fourteen.'", "emotion": "deadpan" }
+      ]
+    },
+    { "environment": { "type": "corridor" },
+      "openShots": [ { "start": 0, "type": "wide" } ], "openUntil": 2.0,
+      "cast": {
+        "sandra": { "character": "sandra", "seat": "doorLeft", "emotion": "suspicious" },
+        "kevin": { "character": "kevin", "seat": "doorRight", "emotion": "suspicious" },
+        "janet": { "character": "janet", "seat": "inLeft", "emotion": "angry" },
+        "martin": { "character": "martin", "seat": "inRight", "emotion": "nervous" }
+      },
+      "beats": [
+        { "speaker": "janet", "listener": "sandra", "text": "Half the stock's turned up damaged.", "emotion": "angry", "muffle": true, "shot": "wide" },
+        { "speaker": "martin", "listener": "kevin", "text": "Can we put it in new boxes?", "emotion": "nervous", "muffle": true, "shot": "mcu", "shotTarget": "kevin" },
+        { "speaker": "janet", "listener": "sandra", "text": "The stock's damaged, Martin. You idiot. New boxes change nothing.", "emotion": "angry", "muffle": true, "shot": "mcu", "shotTarget": "sandra" },
+        { "speaker": "kevin", "listener": "sandra", "text": "What the hell did they order?", "emotion": "shocked" }
+      ]
+    },
+    { "confessional": "kevin",
+      "beats": [
+        { "text": "In a marriage, you should be able to hand your phone over", "emotion": "smug", "gesture": "explain" },
+        { "text": "without having to delete a single thing.", "emotion": "innocent" }
+      ]
+    },
+    { "environment": { "type": "corridor" },
+      "cast": {
+        "sandra": { "character": "sandra", "seat": "doorLeft", "emotion": "suspicious" },
+        "kevin": { "character": "kevin", "seat": "doorRight", "emotion": "innocent", "hold": { "right": "phone" } }
+      },
+      "beats": [
+        { "hold": 0.9, "speaker": "kevin", "action": "stare", "shot": "mcu", "emotion": "innocent" },
+        { "hold": 2.3, "phone": { "from": "Bella_VIP", "messages": ["Baby, can you send me another £300? xx"] } },
+        { "hold": 1.1, "speaker": "kevin", "action": "stare", "shot": "mcu", "emotion": "shocked" }
+      ]
+    },
+    { "environment": { "type": "corridor" },
+      "cast": {
+        "sandra": { "character": "sandra", "seat": "doorLeft", "emotion": "suspicious" },
+        "kevin": { "character": "kevin", "seat": "doorRight", "emotion": "nervous" },
+        "janet": { "character": "janet", "seat": "inLeft", "emotion": "nervous" },
+        "martin": { "character": "martin", "seat": "inRight", "emotion": "smug" }
+      },
+      "beats": [
+        { "speaker": "janet", "listener": "sandra", "text": "If Sandra and Kevin find out what we've been doing, we're fucked.", "emotion": "nervous", "muffle": true, "shot": "wide" },
+        { "speaker": "martin", "listener": "kevin", "text": "They won't.", "emotion": "smug", "muffle": true, "shot": "mcu", "shotTarget": "kevin" },
+        { "hold": 1.1, "speaker": "sandra", "action": "stare", "shot": "mcu", "emotion": "angry" },
+        { "speaker": "kevin", "listener": "sandra", "text": "Wait. We should agree a signal.", "emotion": "nervous", "gain": 0.7 },
+        { "hold": 1.3, "speaker": "sandra", "action": "stare", "shot": "wide", "sfx": "knock", "emotion": "angry" }
+      ]
+    },
+    { "environment": { "type": "corridor", "options": { "open": true } },
+      "cast": {
+        "sandra": { "character": "sandra", "seat": "doorLeft", "emotion": "angry" },
+        "kevin": { "character": "kevin", "seat": "doorRight", "emotion": "nervous" },
+        "martin": { "character": "martin", "seat": "doorway", "emotion": "shocked" },
+        "janet": { "character": "janet", "seat": "behind", "emotion": "nervous" }
+      },
+      "beats": [
+        { "speaker": "martin", "listener": "sandra", "text": "What are you doing here?", "emotion": "shocked" },
+        { "speaker": "sandra", "listener": "martin", "text": "You spent our money and booked a room with his wife.", "emotion": "angry", "gesture": "point" },
+        { "speaker": "sandra", "listener": "martin", "text": "What the fuck do you think?", "emotion": "angry" },
+        { "speaker": "kevin", "listener": "martin", "text": "I'll take it from here.", "emotion": "smug", "gesture": "explain" },
+        { "speaker": "sandra", "listener": "kevin", "text": "No, you won't.", "emotion": "angry" },
+        { "speaker": "janet", "listener": "martin", "text": "Martin, move. You told me she knew about the money.", "emotion": "angry" },
+        { "speaker": "sandra", "listener": "janet", "text": "He told me he was at a conference.", "emotion": "angry" },
+        { "speaker": "sandra", "listener": "martin", "text": "I want to see what he spent it on.", "emotion": "angry", "gesture": "point" }
+      ]
+    },
+    { "environment": { "type": "corridor", "options": { "open": true, "reverse": true } },
+      "cast": {
+        "sandra": { "character": "sandra", "seat": "threshold", "emotion": "angry" },
+        "kevin": { "character": "kevin", "seat": "thresholdSide", "emotion": "shocked" }
+      },
+      "beats": [
+        { "hold": 1.1, "speaker": "sandra", "action": "stare", "shot": "cu", "emotion": "angry" },
+        { "hold": 0.8, "speaker": "sandra", "action": "stare", "shot": "cu", "emotion": "shocked" },
+        { "speaker": "sandra", "listener": "kevin", "text": "What the actual fuck is this?", "emotion": "shocked", "look": "camera", "shot": "cu" },
+        { "hold": 1.2, "speaker": "kevin", "enter": true, "action": "stare", "shot": "cu", "shotTarget": "sandra", "emotion": "shocked" }
+      ]
+    }
+  ],
+  "continuity": {
+    "references": ["a1-burner-phone", "a1-conference-lie", "a1-premier-inn", "a1-delivery-problem", "a1-joint-account-stock" ],
+    "reveals": ["a1-room-214", "a1-kevin-bq", "a1-damaged-stock", "a1-we-re-done-for", "a1-the-knock", "a2-bella-300"],
+    "introduces": ["Sandra and Kevin confront Martin and Janet at Room 214", "Viewers see Bella_VIP asking Kevin for £300"]
+  },
+  "status": { "script": "approved", "approvedOn": "2026-12-06", "source": "Dylan's script (E06, pasted in chat 2026-12-06), converted line for line. Dylan's calls: keep all three f-words; open on the burner text and cut the reception line; approve the Bella_VIP tease." }
+}
