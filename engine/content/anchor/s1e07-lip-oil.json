@@ -13,22 +13,22 @@
   "rules": { "maxProfanity": { "max": 2, "approvedBy": "Dylan, 2026-12-06 (E07 keeps Janet's two f-words)" } },
   "scenes": [
     { "environment": { "type": "hotelRoom" },
-      "openShots": [ { "start": 0, "type": "insert", "target": "tubes" }, { "start": 1.7, "type": "mcu", "target": "sandra", "other": "martin" } ], "openUntil": 3.9,
+      "openShots": [ { "start": 0, "type": "insert", "target": "tubes" }, { "start": 1.7, "type": "cu", "target": "sandra", "other": "martin" } ], "openUntil": 3.9,
       "cast": {
         "martin": { "character": "martin", "seat": "left", "emotion": "nervous" },
-        "janet": { "character": "janet", "seat": "midLeft", "emotion": "sad" },
-        "sandra": { "character": "sandra", "seat": "midRight", "emotion": "shocked" },
+        "janet": { "character": "janet", "seat": "midLeft", "emotion": "sad", "nudge": [0, 0.15] },
+        "sandra": { "character": "sandra", "seat": "midRight", "emotion": "shocked", "nudge": [0.05, -0.35] },
         "kevin": { "character": "kevin", "seat": "right", "emotion": "shocked" }
       },
       "beats": [
-        { "speaker": "sandra", "listener": "martin", "text": "I thought you were shagging Janet. You're selling fake lip oil?", "emotion": "shocked" },
+        { "speaker": "sandra", "listener": "martin", "text": "I thought you were shagging Janet. You're selling fake lip oil?", "emotion": "shocked", "shot": "cu" },
         { "speaker": "janet", "listener": "sandra", "text": "They're not fake, they're luxury dupes. We sell them on TikTok Shop.", "emotion": "sad", "gesture": "explain" },
         { "speaker": "kevin", "listener": "janet", "text": "So you haven't slept with Martin?", "emotion": "happy" },
         { "speaker": "janet", "listener": "kevin", "text": "No, Kevin. I've barely slept at all.", "emotion": "deadpan" },
-        { "speaker": "sandra", "listener": "martin", "text": "Then why the hotel? Why the burner phone?", "emotion": "suspicious" },
+        { "speaker": "sandra", "listener": "martin", "text": "Then why the hotel? Why the burner phone?", "emotion": "suspicious", "shot": "cu" },
         { "speaker": "martin", "listener": "sandra", "text": "The phone was for orders.", "emotion": "innocent", "gesture": "explain" },
         { "speaker": "martin", "listener": "sandra", "text": "We packed and went on TikTok LIVE here so you wouldn't see us.", "emotion": "smug", "gesture": "shrug" },
-        { "speaker": "sandra", "listener": "martin", "text": "Sneaky bastards.", "emotion": "deadpan" }
+        { "speaker": "sandra", "listener": "martin", "text": "Sneaky bastards.", "emotion": "deadpan", "shot": "cu" }
       ]
     },
     { "confessional": "martin",
@@ -41,16 +41,16 @@
     { "environment": { "type": "hotelRoom" },
       "cast": {
         "martin": { "character": "martin", "seat": "left", "emotion": "smug" },
-        "janet": { "character": "janet", "seat": "midLeft", "emotion": "sad" },
-        "sandra": { "character": "sandra", "seat": "midRight", "emotion": "suspicious" },
+        "janet": { "character": "janet", "seat": "midLeft", "emotion": "sad", "nudge": [0, 0.15] },
+        "sandra": { "character": "sandra", "seat": "midRight", "emotion": "suspicious", "nudge": [0.05, -0.35] },
         "kevin": { "character": "kevin", "seat": "right", "emotion": "smug" }
       },
       "beats": [
         { "speaker": "martin", "listener": "sandra", "text": "We've sold fourteen grand's worth.", "emotion": "smug", "gesture": "explain" },
-        { "speaker": "sandra", "listener": "janet", "text": "And what did you make in profit?", "emotion": "suspicious" },
+        { "speaker": "sandra", "listener": "janet", "text": "And what did you make in profit?", "emotion": "suspicious", "shot": "cu" },
         { "speaker": "janet", "listener": "sandra", "text": "Fuck all.", "emotion": "deadpan" },
-        { "speaker": "sandra", "listener": "martin", "text": "I'm glad you weren't shagging her.", "emotion": "sad" },
-        { "speaker": "sandra", "listener": "martin", "text": "You still lied to my face and spent our money.", "emotion": "angry", "gesture": "point" },
+        { "speaker": "sandra", "listener": "martin", "text": "I'm glad you weren't shagging her.", "emotion": "sad", "shot": "cu" },
+        { "speaker": "sandra", "listener": "martin", "text": "You still lied to my face and spent our money.", "emotion": "angry", "gesture": "point", "shot": "cu" },
         { "speaker": "martin", "listener": "sandra", "text": "We'll make it back, I promise.", "emotion": "nervous", "gesture": "hands_up" },
         { "speaker": "kevin", "listener": "martin", "text": "Imagine nearly losing your wife over lip gloss. Pathetic.", "emotion": "happy", "gesture": "point" },
         { "speaker": "martin", "listener": "kevin", "text": "It's lip oil, Kevin.", "emotion": "deadpan" }
@@ -59,8 +59,8 @@
     { "environment": { "type": "hotelRoom" },
       "cast": {
         "martin": { "character": "martin", "seat": "left", "emotion": "deadpan" },
-        "janet": { "character": "janet", "seat": "midLeft", "emotion": "innocent", "hold": { "right": "phone" } },
-        "sandra": { "character": "sandra", "seat": "midRight", "emotion": "suspicious" },
+        "janet": { "character": "janet", "seat": "midLeft", "emotion": "innocent", "hold": { "right": "phone" }, "nudge": [0, 0.15] },
+        "sandra": { "character": "sandra", "seat": "midRight", "emotion": "suspicious", "nudge": [0.05, -0.35] },
         "kevin": { "character": "kevin", "seat": "right", "emotion": "smug" }
       },
       "beats": [
