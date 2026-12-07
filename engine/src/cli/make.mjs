@@ -118,17 +118,17 @@ const out = path.join(outDir, `${item.id}${test ? "-test" : ""}.mp4`);
 const pieces = [], blocked = [];
 for (const b of built) {
   const seen = stagingWarnings.length;
-  const piece = built.length === 1 && kind !== "anchor" ? out : path.join(paths.build, item.id, `scene-${b.k + 1}.mp4`);
+  const piece = built.length === 1 && !exp.endCard ? out : path.join(paths.build, item.id, `scene-${b.k + 1}.mp4`);
   if (built.length > 1) console.log(`  scene ${b.k + 1}/${built.length} (${b.timeline.duration.toFixed(2)}s)`);
   await renderVideo(b.timeline, b.audioFile, piece);
   for (const w of stagingWarnings.slice(seen)) blocked.push(`scene ${b.k + 1}: ${w.replace(/^camera: /, "")}`);
   pieces.push({ file: piece, timeline: b.timeline, outDir: b.outDir });
 }
 console.log("3/3 packaging");
-if (kind === "anchor") {
+if (exp.endCard) {
   const card = await renderEndCard(exp.endCard, path.join(paths.build, item.id, "endcard.mp4"), scenes[0].format);
   joinPieces([...pieces.map((p) => p.file), card], out);
-}
+} else if (pieces.length > 1) joinPieces(pieces.map((p) => p.file), out, { silent: kind === "meme" }); // meme montage
 // captions: every scene's chunks on one clock (actual piece lengths), as one SRT
 let offset = 0; const chunks = [];
 for (const p of pieces) {

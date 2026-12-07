@@ -91,7 +91,7 @@ export function validateEpisode(ep, rules = RULES) {
   if (kind === "confessional" && cast.filter((c) => !isCat(c)).length !== 1) errors.push("a confessional has exactly one character");
   const stats = () => ({ holdSecs: +holdSecs.toFixed(1), words: totalWords, lines: dialogue.length, profanity: swears, estSpeech: +(totalWords / rules.wordsPerSecond).toFixed(1) });
   if (kind === "scene" || (kind === "meme" && !dialogue.length)) return { errors, warnings, stats: stats() }; // natural length / reaction only: timing is checked on the whole item
-  if (!pilot) rules = { ...rules, minDuration: 0, lengths: [ep.format?.duration], leadAndTail: 1.2 }; // meme / confessional: duration range checked by formats.mjs
+  if (!pilot) rules = { ...rules, minDuration: 0, lengths: [ep.format?.duration], leadAndTail: ep.format?.maxTail != null && ep.format.maxTail < 0.5 ? 0.4 : 1.2 }; // a scene that cuts straight to an end card has almost no tail // meme / confessional: duration range checked by formats.mjs
   const duration = ep.format?.duration ?? rules.minDuration;
   if (duration < rules.minDuration) errors.push(`duration ${duration}s is under the ${rules.minDuration}s minimum (use ${rules.lengths.join(", ")}s)`);
   else if (!rules.lengths.includes(duration)) warnings.push(`duration ${duration}s isn't a standard length (${rules.lengths.join(", ")}s)`);

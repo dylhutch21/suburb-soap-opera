@@ -1,0 +1,21 @@
+{
+  "id": "c002-sandra-just-watching",
+  "kind": "confessional",
+  "title": "Sandra: I'm just watching (Series 1 launch teaser)",
+  "character": "sandra",
+  "duration": 16.5,
+  "strap": { "sub": "Wife. Not paranoid." },
+  "startEmotion": "deadpan",
+  "beats": [
+    { "text": "Everyone on this street thinks they know their neighbours.", "emotion": "deadpan", "gesture": "explain" },
+    { "text": "Take my husband, Martin.", "emotion": "neutral" },
+    { "text": "Every Friday, he goes to the gym.", "emotion": "deadpan", "gesture": "nod" },
+    { "text": "He has never once come home sweaty.", "emotion": "suspicious", "pauseAfter": 1.0, "pauseFixed": true },
+    { "text": "I'm not saying anything.", "emotion": "suspicious", "shot": "zoom" },
+    { "text": "I'm just watching.", "emotion": "deadpan", "look": "camera", "pauseAfter": 0.15 }
+  ],
+  "endCard": { "kicker": "SERIES 1 • WEDNESDAY 5PM", "text": "FOLLOW TO\\nKEEP UP", "footer": "SUBURB SOAP OPERA", "duration": 2.5 },
+  "meta": { "mode": "confessional", "topic": "Sandra is quietly suspicious of Martin's Friday gym trips", "hook": "suspicious object", "comedy": "deadpan" },
+  "continuity": { "asOf": "before-s1e01", "references": ["a1-never-sweaty"], "reveals": [] },
+  "status": { "script": "approved", "approvedOn": "2026-12-07", "publish": { "plannedAt": null } }
+}

@@ -1,0 +1,4 @@
+{ "label": "Doris, shocked on her scooter", "character": "doris",
+  "environment": { "type": "livingRoom", "options": { "scooter": true, "standing": true } }, "seat": "scooter", "startEmotion": "shocked",
+  "beats": [ { "emotion": "shocked", "weight": 1 } ],
+  "shots": [ { "at": 0, "type": "cu", "frame": 0 } ] }

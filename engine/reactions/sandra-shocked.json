@@ -1,0 +1,4 @@
+{ "label": "Sandra, shocked", "character": "sandra",
+  "environment": { "type": "livingRoom" }, "seat": "sofa", "startEmotion": "shocked",
+  "beats": [ { "emotion": "shocked", "weight": 1 } ],
+  "shots": [ { "at": 0, "type": "cu", "frame": 0 } ] }

@@ -43,11 +43,12 @@ export async function renderEndCard(card, outFile, t = { width: 1080, height: 19
 }
 
 /** Join same-format pieces without re-encoding video; audio is re-normalised once across the whole episode. */
-export function joinPieces(files, outFile) {
+export function joinPieces(files, outFile, { silent = false } = {}) {
   const list = outFile.replace(/\.mp4$/, ".concat.txt");
   fs.writeFileSync(list, files.map((f) => `file '${f.replace(/'/g, "'\\''")}'`).join("\n") + "\n");
+  // silent pieces (memes) keep their silent track as it is; loudnorm has nothing to measure
   const r = spawnSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", list, "-c:v", "copy",
-    "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", outFile], { stdio: "inherit" });
+    ...(silent ? [] : ["-af", "loudnorm=I=-14:TP=-1.5:LRA=11"]), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", outFile], { stdio: "inherit" });
   fs.unlinkSync(list);
   if (r.status !== 0) throw new Error("joining scenes failed");
   return outFile;

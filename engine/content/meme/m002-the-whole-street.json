@@ -1,0 +1,26 @@
+{
+  "id": "m002-the-whole-street",
+  "kind": "meme",
+  "title": "The whole street (Series 1 launch teaser)",
+  "duration": 9,
+  "reactions": [
+    { "reaction": "sandra-shocked", "duration": 1.1 },
+    { "reaction": "martin-shocked", "duration": 1.1 },
+    { "reaction": "janet-shocked", "duration": 1.1 },
+    { "reaction": "kevin-shocked", "duration": 1.1 },
+    { "reaction": "doris-shocked", "duration": 1.1 },
+    { "reaction": "david-shocked", "duration": 1.1 },
+    { "reaction": "sandra-disappointed-stare", "shots": [ { "at": 0, "type": "mcu", "frame": 0 }, { "at": 0.5, "type": "zoom", "frame": 0 } ] }
+  ],
+  "overlay": { "text": "Britain's most unhinged animated show. New series Wednesday." },
+  "audio": {
+    "requirement": "Pick in-app: a dramatic UK reality-TV or soap-style sound with a hit on every cut. Cuts land at 1.1, 2.2, 3.3, 4.4, 5.5 and 6.6s; the final stare holds from 6.6s and zooms in at about 7.8s, so the biggest hit or drop should land there. Check the sound is available for reuse on each platform separately.",
+    "source": "platform-native"
+  },
+  "loop": true,
+  "canon": "non-canonical",
+  "meta": { "theme": "Series 1 launch", "hook": "absurd premise", "comedy": "escalation" },
+  "continuity": { "asOf": null, "references": [] },
+  "thumbnail": { "text": "NEW SERIES WEDNESDAY" },
+  "status": { "script": "approved", "approvedOn": "2026-12-07", "publish": {} }
+}

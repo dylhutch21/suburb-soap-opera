@@ -75,6 +75,16 @@ Detailed props are modelled in Blender in the same low-poly, flat-shaded style a
 - **Fallback:** if a `.glb` is missing or fails to load, the prop uses its original procedural build, so nothing breaks.
 - **Tested:** side-by-side stills against the procedural versions; stills of every affected scene; full re-renders of S1E01–E03 (runtimes and captions unchanged, QA passes).
 
+## Launch trailers: montages, end cards and the trailer cutter (added 2026-12-07)
+
+Built for the Series 1 launch day (13:00 montage, 17:00 trailer, 19:00 Sandra confessional).
+
+- **Meme montage.** A meme can list `reactions: [{ reaction, duration?, shots? }]` instead of one `reaction`. Each is rendered as its own piece and joined with hard cuts; the overlay runs across the cuts. Unset durations share what's left of `duration`. Montage pieces have no settling tail. New reactions: `<character>-shocked` for all six characters (Kevin in his Audi, Doris on her scooter).
+- **Lower framing.** Any `mcu`/`cu`/`xcu`/`zoom` shot takes `frame` (default 0.36–0.42 by shot type; 0 centres the head) to sit the face lower, e.g. under a meme overlay. `web/engine/camera/Director.js`; episode framing is unchanged.
+- **Confessional end card.** A confessional may carry `endCard: { kicker, text, footer, duration }` (the anchor card's look and sting). `duration` is then the whole video including the card; the scene cuts to the card right after the last word.
+- **Trailer cutter.** `node src/cli/trailer.mjs content/trailer/<id>.json [--test]` cuts whole lines out of finished anchors (found in `output/anchor/<id>.srt`), with a 0.3s beat of black and a generated low boom between clips, a `label` pill over everything and an end card. Nothing is re-voiced. A full render needs `status.script: "approved"` and goes to `output/trailer/`. Trailers aren't in the manifest and `qa.mjs` doesn't know them: check format and loudness by hand.
+- **Tested:** `m002-the-whole-street`, `c002-sandra-just-watching` (QA pass) and `t001-series-1-trailer` (1080×1920 30fps H.264/AAC, −14.0 LUFS). All existing content re-checked with no new errors. The boom and fades were checked by level, not by ear.
+
 ## Known limitations
 
 - **Graham has no character model** yet. (Doris has one, plus her set and her scooter.)

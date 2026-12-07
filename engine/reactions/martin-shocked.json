@@ -1,0 +1,4 @@
+{ "label": "Martin, shocked", "character": "martin",
+  "environment": { "type": "livingRoom" }, "seat": "armchair", "startEmotion": "shocked",
+  "beats": [ { "emotion": "shocked", "weight": 1 } ],
+  "shots": [ { "at": 0, "type": "cu", "frame": 0 } ] }

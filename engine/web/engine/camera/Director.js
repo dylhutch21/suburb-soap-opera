@@ -78,7 +78,7 @@ export class Director {
       pos.copy(A).addScaledVector(dir, dist); pos.y = A.y + 0.04;
       fov = cfg.fov;
       const half = Math.tan(THREE.MathUtils.degToRad(fov / 2)) * dist;
-      look.copy(A).addScaledVector(UP, -cfg.frame * half); // head sits in the upper third, captions below
+      look.copy(A).addScaledVector(UP, -(s.frame ?? cfg.frame) * half); // head sits in the upper third, captions below (s.frame lowers it, e.g. under a meme overlay)
     }
     // gentle handheld drift
     const k = 0.012;

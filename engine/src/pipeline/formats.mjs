@@ -44,31 +44,45 @@ export function expand(item) {
   if (kind === "pilot") return { kind, id: item.id, item, scenes: [{ ...item, kind: "pilot" }] };
 
   if (kind === "meme") {
-    const r = reaction(item.reaction), who = item.character || r.character, dur = item.duration;
-    const holdTotal = dur - 0.1, wsum = r.beats.reduce((s, b) => s + (b.weight ?? 1), 0);
-    const beats = (item.beats || r.beats.map((b) => ({ ...b }))).map((b) => {
-      const out = { speaker: who, look: "camera", pauseAfter: 0, pauseFixed: true, ...b };
-      if (!out.text) out.hold = +(((b.weight ?? 1) / wsum) * holdTotal).toFixed(3);
-      if (b.look === "away") delete out.look;
-      delete out.weight; return out;
-    });
+    // one reaction (item.reaction), or a montage: item.reactions = [{ reaction, duration?, shots? }, ...] rendered as
+    // separate pieces and joined with hard cuts. The overlay runs unbroken across the cuts. Durations default to an even
+    // split of item.duration; any that are set are taken first.
     const o = FORMAT.meme.overlay;
-    return { kind, id: item.id, item, scenes: [{
-      ...base, id: item.id, title: item.title, kind,
-      format: { ...base.format, duration: dur, maxTail: 0.1 },
-      environment: item.environment || r.environment,
-      cast: { [who]: { character: who, seat: item.seat || r.seat, emotion: r.startEmotion || "neutral", lookAt: "camera" } },
-      beats, shots: item.shots || r.shots,
-      overlays: item.overlay ? [{ type: "text", text: item.overlay.text ?? item.overlay, from: 0, until: "end", fade: 0.001, style: { top: o.top, size: o.size } }] : [],
-      captionStyle: { top: FORMAT.meme.captions.top },
-      music: item.audio?.file ? { file: item.audio.file, gain: item.audio.gain, offset: item.audio.offset } : undefined,
-      sfx: item.sfx,
-    }] };
+    const reel = item.reactions || [{ reaction: item.reaction, character: item.character, seat: item.seat, environment: item.environment, beats: item.beats, shots: item.shots, duration: item.duration }];
+    const fixed = reel.reduce((s, x) => s + (x.duration || 0), 0), free = reel.filter((x) => !x.duration).length;
+    const scenes = reel.map((x, k) => {
+      const r = reaction(x.reaction), who = x.character || r.character;
+      const dur = x.duration || +((item.duration - fixed) / free).toFixed(3);
+      const montage = reel.length > 1; // montage pieces cut straight on: no settling tail, the holds fill the piece
+      const holdTotal = dur - (montage ? 0.06 : 0.1), wsum = r.beats.reduce((s, b) => s + (b.weight ?? 1), 0);
+      const beats = (x.beats || r.beats.map((b) => ({ ...b }))).map((b) => {
+        const out = { speaker: who, look: "camera", pauseAfter: 0, pauseFixed: true, ...b };
+        if (!out.text) out.hold = +(((b.weight ?? 1) / wsum) * holdTotal).toFixed(3);
+        if (b.look === "away") delete out.look;
+        delete out.weight; return out;
+      });
+      return {
+        ...base, id: reel.length > 1 ? `${item.id}--r${k + 1}` : item.id, title: item.title, kind: reel.length > 1 ? "scene" : kind, parent: reel.length > 1 ? item.id : undefined,
+        format: { ...base.format, duration: dur, maxTail: montage ? 0.02 : 0.1, ...(montage ? { minTail: 0.02 } : {}) },
+        environment: x.environment || r.environment,
+        cast: { [who]: { character: who, seat: x.seat || r.seat, emotion: r.startEmotion || "neutral", lookAt: "camera" } },
+        beats, shots: x.shots || r.shots,
+        overlays: item.overlay ? [{ type: "text", text: item.overlay.text ?? item.overlay, from: 0, until: "end", fade: 0.001, style: { top: o.top, size: o.size } }] : [],
+        captionStyle: { top: FORMAT.meme.captions.top },
+        music: k === 0 && item.audio?.file ? { file: item.audio.file, gain: item.audio.gain, offset: item.audio.offset } : undefined,
+        sfx: k === 0 ? item.sfx : undefined,
+      };
+    });
+    return { kind, id: item.id, item, scenes };
   }
 
   if (kind === "confessional") {
     const who = item.character;
-    return { kind, id: item.id, item, scenes: [confessionalScene(item, who, { ...base, id: item.id, title: item.title, kind, format: { ...base.format, duration: item.duration } }, true)] };
+    // optional end card (e.g. a launch teaser advertising the series): the anchor card's look and sting, the item's words
+    const endCard = item.endCard ? { ...FORMAT.anchor.endCard, kicker: "", footer: "", ...item.endCard } : undefined;
+    // with a card, item.duration is the whole video: the scene ends right after the last word and the card cuts straight in
+    const format = endCard ? { ...base.format, duration: +(item.duration - endCard.duration).toFixed(3), minTail: 0.15, maxTail: 0.25 } : { ...base.format, duration: item.duration };
+    return { kind, id: item.id, item, endCard, scenes: [confessionalScene(item, who, { ...base, id: item.id, title: item.title, kind, format }, true)] };
   }
 
   if (kind === "anchor") {
@@ -154,6 +168,6 @@ export function estimateRuntime(exp, wps = 3.1) {
     t += lines.reduce((a, b) => a + b.text.split(/\s+/).length / wps, 0) + s.beats.reduce((a, b) => a + (b.text ? 0 : b.hold || (b.action ? 1 : 0)) + (b.pauseAfter ?? 0.3), 0) + 0.4;
   }
   if (exp.kind === "anchor") t += exp.endCard.duration;
-  if (exp.kind !== "anchor") return +(exp.scenes[0].format.duration || t).toFixed(1);
+  if (exp.kind !== "anchor") return +((exp.scenes.every((s) => s.format.duration > 0) ? exp.scenes.reduce((a, s) => a + s.format.duration, 0) : t) + (exp.endCard?.duration ?? 0)).toFixed(1); // card included // memes, confessionals: their set length (a montage: the sum)
   return +t.toFixed(1);
 }

@@ -1,0 +1,20 @@
+{
+  "id": "t001-series-1-trailer",
+  "kind": "trailer",
+  "title": "Series 1 trailer",
+  "label": "SERIES 1 • TRAILER",
+  "gap": 0.3,
+  "clips": [
+    { "episode": "s1e01-the-burner-phone", "from": "It was inside a sock.", "to": "To stop it rattling." },
+    { "episode": "s1e01-the-burner-phone", "from": "Janet? As in, Janet from next door?" },
+    { "episode": "s1e02-just-a-friend", "from": "In Swindon?", "to": "One's coming from Slough." },
+    { "episode": "s1e02-just-a-friend", "from": "So why are you seeing Janet in a Premier Inn? Are you cheating on me?" },
+    { "episode": "s1e03-three-fridays", "from": "Is that my Janet?", "to": "How many Janets have you got?" },
+    { "episode": "s1e03-three-fridays", "from": "What's he got that I haven't?", "to": "Hair, you bald muppet." },
+    { "episode": "s1e04-operation-martin", "from": "Operation Catch Martin. I'm in charge.", "to": "You're in charge of driving and nothing else." },
+    { "episode": "s1e06-room-214", "from": "If Sandra and Kevin find out what we've been doing, we're fucked.", "tail": 0.12 }
+  ],
+  "endCard": { "kicker": "SERIES 1 • WEDNESDAY 5PM", "text": "FOLLOW TO\\nKEEP UP", "footer": "SUBURB SOAP OPERA", "duration": 3 },
+  "continuity": { "references": ["a1-burner-phone", "a1-sandra-knows-contact", "a1-conference-lie", "a1-premier-inn", "a1-three-fridays"], "reveals": [] },
+  "status": { "script": "approved", "approvedOn": "2026-12-07" }
+}

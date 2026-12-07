@@ -1,0 +1,4 @@
+{ "label": "Kevin, shocked in his Audi", "character": "kevin",
+  "environment": { "type": "audi" }, "seat": "driver", "startEmotion": "shocked",
+  "beats": [ { "emotion": "shocked", "weight": 1 } ],
+  "shots": [ { "at": 0, "type": "cu", "frame": 0 } ] }

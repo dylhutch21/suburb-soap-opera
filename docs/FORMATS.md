@@ -20,6 +20,7 @@ A reusable character reaction plus a relatable text overlay. It has to work for 
 - **Reaction:** one of `engine/reactions/*.json`. These are reusable: character, set, seat, emotion beats with relative weights, and shots placed as fractions of the run. Current reactions: `sandra-disappointed-stare`, `martin-looking-guilty`, `kevin-getting-defensive`, `janet-disgusted`, `david-unimpressed`. Add more as needed.
 - **Overlay:** required, 70 characters or fewer, top of frame. "POV:" and "when he says…" framings travel best. Must be readable and funny with the sound off.
 - **Audio:** the render is silent. Each meme carries an `audio.requirement`: what kind of sound, and where its punch should land (the shot change). The sound is chosen in the TikTok or Instagram app at upload. Never claim a sound is trending without checking it in-app on the day, and check reuse rights on each platform. A licensed local file can be mixed in instead with `audio.file`.
+- **Montage:** `reactions: [...]` cuts several reactions together (see `docs/ENGINE.md`, "Launch trailers"). Use shot `frame` to keep faces under the overlay.
 - **Rules:** no episode number. Never reveals story (`continuity.reveals` must be empty). References only events the audience has already seen. Should loop cleanly (`loop: true`).
 
 ```json
@@ -43,6 +44,12 @@ One character talking to camera in their own set, reality-TV style. It builds at
 - **Modes** (`meta.mode`): confessional, statement, comment response, rant, opinion, denial, advice, mock interview, reaction, announcement, review.
 - **Continuity:** `continuity.asOf` (the last anchor the audience has seen when it airs) is required. A character may only talk about what they know by then; the checker warns if not.
 - **Comment responses:** only answer real comments that Dylan supplies. Never invent a viewer comment.
+
+- **End card (optional):** `endCard: { kicker, text, footer, duration }` for a teaser that advertises the series. `duration` then includes the card.
+
+## Trailer
+
+Cut from finished anchor episodes with `src/cli/trailer.mjs` (`content/trailer/<id>.json`): whole lines only, a beat of black and a boom between clips, a "SERIES 1 • TRAILER" pill throughout, and an end card. No new lines and no new canon. Caption files start `Series 1 Trailer┃`.
 
 ## Anchor (render profile ANCHOR)
 

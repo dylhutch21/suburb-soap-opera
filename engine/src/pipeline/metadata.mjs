@@ -15,7 +15,7 @@ export function contentFiles() {
   const out = [];
   for (const f of fs.readdirSync(paths.episodes).filter((x) => /^ep\d+.*\.json$/.test(x)).sort()) out.push(path.join(paths.episodes, f));
   if (fs.existsSync(CONTENT_DIR)) for (const k of fs.readdirSync(CONTENT_DIR).sort()) {
-    const d = path.join(CONTENT_DIR, k); if (!fs.statSync(d).isDirectory()) continue;
+    const d = path.join(CONTENT_DIR, k); if (!fs.statSync(d).isDirectory() || k === "trailer") continue; // trailers: cut from finished episodes by src/cli/trailer.mjs
     for (const f of fs.readdirSync(d).filter((x) => x.endsWith(".json")).sort()) out.push(path.join(d, f));
   }
   return out;

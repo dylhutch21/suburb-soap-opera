@@ -1,0 +1,4 @@
+{ "label": "Janet, shocked", "character": "janet",
+  "environment": { "type": "garden", "options": { "washingLine": false } }, "seat": "fenceLeft", "startEmotion": "shocked",
+  "beats": [ { "emotion": "shocked", "weight": 1 } ],
+  "shots": [ { "at": 0, "type": "cu", "frame": 0 } ] }

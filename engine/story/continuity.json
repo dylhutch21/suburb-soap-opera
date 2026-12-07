@@ -440,6 +440,19 @@
       "approvedOn": "2026-12-06"
     },
     {
+      "id": "a1-never-sweaty",
+      "arc": "arc1",
+      "episode": "before-s1e01",
+      "source": "c002-sandra-just-watching",
+      "status": "canon",
+      "fact": "Before the series, Sandra notices Martin goes to the gym every Friday but never once comes home sweaty. She suspects something but says nothing (launch confessional, aired before E01; consistent with a1-gym-lie).",
+      "knownBy": {
+        "sandra": "before-s1e01"
+      },
+      "audience": "before-s1e01",
+      "approvedOn": "2026-12-07"
+    },
+    {
       "id": "a1-kevin-knows",
       "arc": "arc1",
       "episode": "s1e03",
