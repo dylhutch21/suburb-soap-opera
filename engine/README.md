@@ -4,7 +4,7 @@ Script in, vertical MP4 out. Everything runs locally and is free: Three.js (rend
 
 ```bash
 npm install
-node src/cli/make.mjs episodes/ep001-biscuit.json            # -> output/ep001-biscuit.mp4 + .srt
+node src/cli/make.mjs episodes/ep001-biscuit.json            # -> output/pilot/ep001-biscuit.mp4 + .srt
 node src/cli/make.mjs episodes/ep001-biscuit.json --stills    # one review still per shot
 node src/cli/make.mjs episodes/ep001-biscuit.json --stills 3.2,9 --cam 0.05,1,2.3,0.05,0.62,-0.6,44 --name freecam
 node src/server/serve.mjs                                     # live preview: http://127.0.0.1:5178/?ep=ep001-biscuit

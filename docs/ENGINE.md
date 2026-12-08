@@ -15,6 +15,18 @@ node src/cli/story.mjs [check|status]       # continuity report / check all cont
 node src/cli/analytics.mjs <cmd>            # see docs/ANALYTICS.md
 ```
 
+## Where finished files are (`engine/output/`)
+
+| Folder | What's in it |
+|---|---|
+| `anchor/`, `meme/`, `confessional/`, `trailer/` | Series 1, the current version of each item. Post the `.mp4` with its `.txt` caption and `.jpg` cover. |
+| `pilot/` | The 21-video pilot (`ep001`–`ep021`) and its `15s/` cut-downs |
+| `branding/` | Profile pictures |
+| `archive/` | Older versions that were replaced. Never post from here. |
+| `analytics/`, `performance/`, `catalogue.*`, `manifest.json` | Data, not videos. Alfred reads `manifest.json`, so it stays at the top. |
+
+When a finished item is re-rendered, move the old files into `archive/<date>-<reason>/` first.
+
 ## Render profiles
 
 | | MEME | CONFESSIONAL | ANCHOR |

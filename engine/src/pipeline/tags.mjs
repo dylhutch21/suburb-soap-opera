@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { paths } from "../config.mjs";
 import { SERIES } from "../series.mjs";
+import { outDirFor } from "./formats.mjs";
 
 // Tag vocabulary comes from series.json (dynamics, subjects) plus shared defaults (mechanisms, hooks, punchlines): src/series.mjs
 export const MECHANISMS = SERIES.tags.mechanisms;
@@ -39,7 +40,7 @@ export function categorise(ep, file) {
   const env = ep.environment?.type || "livingRoom", opts = ep.environment?.options || {};
   const num = Number((ep.id.match(/^ep(\d+)/) || [])[1]);
   const t = ep.tags || {};
-  const id = ep.id, out = path.join(paths.output, `${id}.mp4`);
+  const id = ep.id, out = path.join(outDirFor("pilot"), `${id}.mp4`);
   return {
     episode: num, id, title: ep.title,
     cast: ids.map(name).join(" + "),                                // e.g. "Martin + Sandra + Brian"
@@ -58,7 +59,7 @@ export function categorise(ep, file) {
     firstLine: (ep.beats || []).find((b) => b.text)?.text || "", lastLine: (ep.beats || []).filter((b) => b.text).at(-1)?.text || "",
     fbomb: (text.match(PROFANITY) || []).length > 0, mildSwears: (text.match(MILD) || []).length,
     malfunction: (ep.beats || []).some((b) => b.action === "glitch"), // a character's "glitch" action beat
-    rendered: fs.existsSync(out), caption: fs.existsSync(path.join(paths.output, `${id}.txt`)),
+    rendered: fs.existsSync(out), caption: fs.existsSync(path.join(outDirFor("pilot"), `${id}.txt`)),
     file: path.relative(paths.root, file),
   };
 }

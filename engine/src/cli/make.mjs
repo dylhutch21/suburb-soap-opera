@@ -7,7 +7,7 @@
 //   node src/cli/make.mjs <file.json> --thumb [sec]    render the thumbnail only (cover frame + format badge)
 //   node src/cli/make.mjs <file.json> --test           pipeline test: full render into build/<id>/, allowed on drafts, never publishable
 //   node src/cli/make.mjs <file.json> --voice-only
-// Pilot episodes write output/<id>.*; Series 1 formats write output/<kind>/<id>.* (+ .meta.json for Alfred).
+// Pilot episodes write output/pilot/<id>.*; Series 1 formats write output/<kind>/<id>.* (+ .meta.json for Alfred).
 import fs from "node:fs";
 import path from "node:path";
 import { paths } from "../config.mjs";

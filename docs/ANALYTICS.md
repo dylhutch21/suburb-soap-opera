@@ -31,10 +31,9 @@ Never rank formats against each other on raw views.
 
 Buffer does not provide: follows per post, profile visits, non-follower reach, retention curves (only average watch time, so "completion" is a proxy that can exceed 100% with rewatches), returning viewers, search traffic, demographics or TikTok saves. Read these in the TikTok and Instagram apps. Follower counts come only from manual `followers` entries.
 
-## Current issues (2026-12-05)
+## Current issues (2026-12-08)
 
-- **The launchd jobs point at the old folder** (`~/Repositories/3D Content/engine`), so collect and daily fail with MODULE_NOT_FOUND. The last good fetch was 2026-12-03. Fix (needs Dylan's go-ahead), run in `engine/`:
-  `node --no-warnings src/cli/analytics.mjs schedule install --export-dir "<the existing export folder>"`
+- **Fixed 2026-12-08: the launchd jobs pointed at the old `3D Content` folder.** They failed with MODULE_NOT_FOUND from 2026-12-03 to 2026-12-08, so readings due in that gap are missing for good (they show as `missed`). They were reinstalled from this repo with `schedule install`, and the first collection fetched all 42 posts.
 - **Instagram posts for Eps 4–6 show no numbers** after more than 70h. Check in Buffer that they actually went out.
 
 ## Alfred (social media HQ)

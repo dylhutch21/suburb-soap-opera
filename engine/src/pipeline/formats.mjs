@@ -29,7 +29,7 @@ export const VOCAB = {
 };
 
 const pad2 = (n) => String(n).padStart(2, "0");
-export const outDirFor = (kind) => (kind && kind !== "pilot" ? path.join(paths.output, kind) : paths.output);
+export const outDirFor = (kind) => path.join(paths.output, kind || "pilot");
 
 function reaction(name) {
   const f = path.join(paths.root, "reactions", `${name}.json`);

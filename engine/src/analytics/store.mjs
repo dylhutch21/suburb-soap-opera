@@ -83,7 +83,7 @@ function matchEpisode(p, eps, existing) {
   if (byFile) return { id: byFile.id, method: "file name" };
   const text = norm(p.text);
   for (const e of eps) {
-    const cap = path.join(paths.output, `${e.id}.txt`);
+    const cap = path.join(outDirFor("pilot"), `${e.id}.txt`);
     if (!fs.existsSync(cap)) continue;
     const first = norm(fs.readFileSync(cap, "utf8").split("\n")[0]);
     if (first && text.startsWith(first)) return { id: e.id, method: "caption" };

@@ -36,7 +36,7 @@ All are drafts. Nothing is canon.
 4. **Canon flags:** Martin's "forty boxes of lip oil in the loft" (Demo B); Brian's role in Series 1 (currently "use sparingly").
 5. **Two kitchen confessionals:** Martin (family kitchen) and Sandra (island) now both sit in kitchens. Keep, or move one?
 6. **Tone:** the pilot guide's "dark, sometimes cruel" direction against the brief's broad, younger audience. CLAUDE.md now says broad-audience wins; confirm.
-7. **Analytics fix (needs your go-ahead):** the launchd jobs still point at the old `3D Content` folder and have failed since 2026-12-03. Fix: `schedule install` from the new folder.
+7. **Analytics fix (done 2026-12-08):** the launchd jobs pointed at the old `3D Content` folder and failed from 2026-12-03. They were reinstalled from this repo with `schedule install`.
 8. **Instagram Eps 4–6** show no numbers after more than 70h. Check in Buffer that they actually posted.
 
 ## Next phase: testing and refinement
